@@ -47,6 +47,8 @@ func _ready() -> void:
 	indice = int(_arg("indice", "1"))
 	n_salas = int(_arg("salas", "5"))
 	com_cabo = _arg("cabo", "") != ""
+	if _arg("movimento", "") == "reduzido":
+		Opcoes.movimento = 1
 	if DisplayServer.get_name() == "headless":
 		printerr("FAIL a prova visual precisa de janela (xvfb-run), o --headless não devolve imagem")
 		get_tree().quit(2)

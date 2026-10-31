@@ -45,3 +45,6 @@ Sobram cerca de 29 linhas que a regra de palavras 3D do portão de arte não cob
 - **Depois:** o portão de arte acusa só as 3 linhas de `itens.gd` (fora desta ficha).
 - **Para a mão dela ou do André:** com um DualSense, O Impacto e A Prova: a luz da pergunta (verde, azul) não se
   confunde com a luz do lugar.
+- **Conferida no voo/salas:** o conflito das cores das perguntas com as dos lugares P1 e P4 já estava curado (verde, azul,
+  violeta, branco; `Tema.PERGUNTA`), e `_prova_das_cores_da_pergunta()` segue na prova do jogo. O que o portão de arte
+  ainda acusa (25 avisos, `Color.WHITE` e cores de itens, créditos e malha) não é desta ficha.

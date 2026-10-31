@@ -83,6 +83,7 @@ func _ready() -> void:
 	_prova_do_virar_pura()
 	await _prova_da_noite_da_fita()
 	_prova_das_cores_da_pergunta()
+	_prova_da_amplitude_da_espera()
 	if slot_da_ficha != "":
 		await _prova_da_ficha(slot_da_ficha)
 	await _calar_o_som_antes_de_sair()
@@ -3317,6 +3318,18 @@ func _prova_do_tempo_de_musica() -> void:
 		"coop: vencedor -1, destaque P%d (%s)" % [int(fim.get("destaque", -1)) + 1, fim])
 	_esperar(mg.frase_do_resultado() == ("Todos venceram!" if mg.coop_venceu else "A forja apagou."), "coop: a frase do resultado")
 	await _volta_ao_salao("tempo de música")
+
+
+func _prova_da_amplitude_da_espera() -> void:
+	var sala := SalaImpacto.new()
+	var antes := Opcoes.movimento
+	Opcoes.movimento = 0
+	_esperar(is_equal_approx(sala.amplitude_da_espera(), 1.0), "espera: com o movimento inteiro a amplitude é 1")
+	Opcoes.movimento = 1
+	var reduzida := sala.amplitude_da_espera()
+	_esperar(reduzida > 0.0 and reduzida < 1.0, "espera: com o movimento reduzido a espera continua viva, menor (%.2f)" % reduzida)
+	Opcoes.movimento = antes
+	sala.free()
 
 
 func _prova_das_cores_da_pergunta() -> void:
