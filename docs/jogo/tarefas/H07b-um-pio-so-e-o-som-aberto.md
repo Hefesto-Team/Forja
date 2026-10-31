@@ -88,3 +88,8 @@ A prova reprovou nos dois servidores:
 
 **Para o André (local):** a lista da ficha continua valendo: com os quatro DualSense, cada um entra e ouve **um** pio
 no próprio controle, e o tique da construção e o primeiro som da sala saem sem silêncio de troca de tela.
+
+## O que foi feito (conferência na leva retoques)
+
+O código já estava na base. Conferi com `tests/prova_do_jogo.sh` verde: um pio gravado por entrada, no controle de quem entrou, nenhum `pio:` sintetizado no registro e nenhum `som_encerrar` do título ao pódio. Nada a mudar; a ficha passa a feita.
+
