@@ -452,7 +452,7 @@ const EN_PADROES := [
 	["^DualSense simulado (\\d)$", "Simulated DualSense $1"],
 	["^Partida · sala (\\d+) de (\\d+)$", "Match · room $1 of $2"],
 	["^Prova de Fogo · sala (\\d+) de (\\d+)$", "Trial by Fire · room $1 of $2"],
-	["^P(\\d) venceu a noite$", "P$1 won the night"],
+	["^(\\d+) pontos? na noite$", "$1 points tonight"],
 	["^P(\\d) venceu!$", "P$1 wins!"],
 	["^(.+) venceu!$", "$1 wins!"],
 	["^P(\\d) e P(\\d) empatam!$", "P$1 and P$2 tie!"],

@@ -1215,7 +1215,7 @@ func _prova_das_contas_da_partida() -> void:
 	for item in podio:
 		degraus[int(item.degrau)] = true
 	_esperar(degraus.size() == 4, "partida: nenhum degrau dividido — alguém sempre ganha")
-	_esperar(Placar.frase_do_vencedor(podio) == "P3 venceu a noite", "partida: a frase do pódio")
+	_esperar(Placar.frase_do_vencedor(podio) == "%d pontos na noite" % int(podio[0].total), "partida: a frase do pódio diz os pontos, não repete o título")
 	var q := Partida.nova(3, false, 7, ordem)
 	q.registrar("centelha", [10, 10, 10, 10], [0, 1, 2, 3])
 	var pq := q.podio([0, 1, 2, 3])
@@ -1266,7 +1266,7 @@ func _prova_da_partida() -> void:
 	_esperar(jogo.estado == "podio" and jogo.placar.visible and jogo.placar.no_podio, "partida: o pódio no fim")
 	var lista: Array = jogo.partida.podio(jogo.partida.presentes())
 	_esperar(int(lista[0].lugar) == 1 and int(lista[0].total) == 12, "partida: P2 venceu a noite com 12 (%s)" % [lista])
-	_esperar(Placar.frase_do_vencedor(lista) == "P2 venceu a noite", "partida: a frase diz quem venceu")
+	_esperar(Placar.frase_do_vencedor(lista) == "12 pontos na noite", "partida: a frase do pódio diz os pontos da noite")
 	for l in 4:
 		_esperar(not jogo.jogadores[l].controlavel, "partida: no pódio, o P%d fica no pedestal" % (l + 1))
 	_esperar(Forja.som_pronto(), "partida: no pódio, a placa de áudio continua aberta")

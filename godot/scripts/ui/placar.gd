@@ -96,7 +96,8 @@ func _sons() -> void:
 static func frase_do_vencedor(lista: Array) -> String:
 	if lista.is_empty():
 		return ""
-	var frase := "P%d venceu a noite" % (int(lista[0].lugar) + 1)
+	var pontos := int(lista[0].get("total", 0))
+	var frase := "%d ponto%s na noite" % [pontos, "" if pontos == 1 else "s"]
 	var criterio := str(lista[0].get("criterio", ""))
 	if criterio != "":
 		frase += " · desempate: " + criterio
