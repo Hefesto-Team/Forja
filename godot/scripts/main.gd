@@ -737,7 +737,7 @@ func _ir_para_o_podio() -> void:
 	placar.abrir(partida, true)
 	placar.visible = true
 	var frase := Placar.frase_do_vencedor(lista)
-	Forja.registrar("Partida: terminou — %s" % frase)
+	Forja.registrar("Partida: terminou — P%d venceu, %s" % [int(lista[0].lugar) + 1, frase] if not lista.is_empty() else "Partida: terminou")
 	Forja.evento("sala", 0, {"evento": "partida", "o": "terminou", "podio": lista.map(func(e): return int(e.lugar) + 1)})
 	Forja.gravar_relatorio()
 
