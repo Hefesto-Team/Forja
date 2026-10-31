@@ -207,7 +207,7 @@ func _roteiro_das_salas() -> Array:
 			["caminhos_treino", p1.call(func(_sala, e) -> bool: return e.estado == SalaCaminhos.TREINO and e.treino == 1 and e.t > 0.9)],
 			["caminhos_anda", p1.call(func(_sala, e) -> bool: return e.estado == SalaCaminhos.ANDA and e.rodada >= 1 and e.passos >= 2)],
 			["caminhos_revela", p1.call(func(_sala, e) -> bool: return e.estado == SalaCaminhos.REVELA and e.rodada >= 3 and e.t > 0.3)],
-			["caminhos_fim_cedo", na_sala.call(func(sala) -> bool: return sala.fase == "fim" and sala.t_fase > 0.15)],
+			["caminhos_fim_cedo", fase.call("fim", 0.15)],
 		],
 		"prova": [
 			["prova_contagem", na_sala.call(func(sala) -> bool: return sala.etapa == SalaProva.CONTAGEM and sala.t_etapa > 1.3)],
