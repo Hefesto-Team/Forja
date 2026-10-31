@@ -207,6 +207,7 @@ func _roteiro_das_salas() -> Array:
 			["caminhos_treino", p1.call(func(_sala, e) -> bool: return e.estado == SalaCaminhos.TREINO and e.treino == 1 and e.t > 0.9)],
 			["caminhos_anda", p1.call(func(_sala, e) -> bool: return e.estado == SalaCaminhos.ANDA and e.rodada >= 1 and e.passos >= 2)],
 			["caminhos_revela", p1.call(func(_sala, e) -> bool: return e.estado == SalaCaminhos.REVELA and e.rodada >= 3 and e.t > 0.3)],
+			["caminhos_fim_cedo", na_sala.call(func(sala) -> bool: return sala.fase == "fim" and sala.t_fase > 0.15)],
 		],
 		"prova": [
 			["prova_contagem", na_sala.call(func(sala) -> bool: return sala.etapa == SalaProva.CONTAGEM and sala.t_etapa > 1.3)],
@@ -262,6 +263,8 @@ func _roteiro_da_partida() -> Array:
 		return jogo.overlay == "placar" and jogo.placar._t > Placar.T_PRONTO + 0.2
 	var no_podio := func() -> bool:
 		return jogo.estado == "podio" and not jogo._trocando and jogo.placar._t > 2.0
+	var no_intervalo := func() -> bool:
+		return jogo.estado == "intervalo" and jogo._intervalo_ms > 700.0
 	var r: Array = [
 		["ate", no_salao],
 		["posiciona", 0, Vector3(0.0, 0.05, 2.1), PI], ["espera", 40], ["foto", "partida_bigorna"],
@@ -280,6 +283,8 @@ func _roteiro_da_partida() -> Array:
 			r.append_array([["foto", "partida_sala"]])
 		r.append_array([["termina"], ["ate", func() -> bool: return jogo.overlay == "placar" and jogo.placar._t > 0.9],
 			["foto", "partida_placar_%d_contando" % (i + 1)], ["ate", no_placar], ["foto", "partida_placar_%d" % (i + 1)]])
+		if i == 1:
+			r.append_array([["ate", no_intervalo], ["foto", "partida_intervalo"]])
 	r.append_array([["ate", no_podio], ["foto", "partida_podio"], ["fim"]])
 	return r
 
