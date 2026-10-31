@@ -91,6 +91,7 @@ func montar() -> void:
 		if n is Node3D and (n as Node3D).position.z > 9.0:
 			_some_no_fim.append(n)
 	atmosfera(Tema.AR["prova"], Tema.TUNGSTENIO, true, 40, 24.0, -9.8)
+	respiro_da_espera = 0.4
 	Efeitos.poeira(self, Vector3(0, 1.8, 0), Vector3(24, 3.5, 9), Tema.VIOLETA, 30)
 	luzes([Vector3(-10, 3.0, -6), Vector3(10, 3.0, -6), Vector3(-10, 3.0, 6), Vector3(10, 3.0, 6)])
 	_montar_chao()

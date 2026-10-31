@@ -156,6 +156,20 @@ func atmosfera(cor_ar: Color, cor_neon: Color, brasas := false, n := 48, largura
 
 
 var _tubos: Array[ShaderMaterial] = []
+var respiro_da_espera := 0.0
+var _base_do_respiro := -1.0
+var _pulso_de_luz: Tween = null
+
+
+func _respirar() -> void:
+	if respiro_da_espera <= 0.0 or _preenchimento == null or not Opcoes.flashes:
+		return
+	if _pulso_de_luz != null and _pulso_de_luz.is_valid() and _pulso_de_luz.is_running():
+		return
+	if _base_do_respiro < 0.0:
+		_base_do_respiro = _preenchimento.light_energy
+	var sobe := respiro_da_espera * amplitude_da_espera() * pulso_da_batida() if fase == "jogo" else 0.0
+	_preenchimento.light_energy = _base_do_respiro + sobe
 
 
 func _tubos_no_tempo_1(_n: int) -> void:
@@ -177,12 +191,14 @@ func _exit_tree() -> void:
 func pulso_de_luz(cor: Color, forca := 2.2) -> void:
 	if _preenchimento == null or not Opcoes.flashes:
 		return
+	_base_do_respiro = -1.0
 	var original := _preenchimento.light_color
 	_preenchimento.light_color = cor
 	_preenchimento.light_energy = _energia_preenchimento + forca
 	var tw := create_tween()
 	tw.tween_property(_preenchimento, "light_energy", _energia_preenchimento, 0.9).set_trans(Tween.TRANS_QUAD)
 	tw.tween_callback(func() -> void: _preenchimento.light_color = original)
+	_pulso_de_luz = tw
 
 
 func congelar(sim: bool) -> void:
@@ -200,6 +216,7 @@ func congelar(sim: bool) -> void:
 
 func _process(dt: float) -> void:
 	super(dt)
+	_respirar()
 	if congelada:
 		return
 	if fase == "jogo" and _esperar_o_controle():
@@ -372,7 +389,7 @@ func tempo_acabou() -> bool:
 	return duracao > 0.0 and tempo_jogado() >= duracao
 
 
-const AMPLITUDE_REDUZIDA := 0.4
+const AMPLITUDE_REDUZIDA := 0.6
 
 
 func batida_da_sala() -> float:

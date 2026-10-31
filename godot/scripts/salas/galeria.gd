@@ -52,6 +52,7 @@ func montar() -> void:
 	n_alvos = N_ALVOS + variante
 	Kit.arena(self, 5, 3)
 	atmosfera(Tema.AR["galeria"], Tema.VIOLETA, false, 50)
+	respiro_da_espera = 0.5
 	luzes([Vector3(-9, 2.6, -5), Vector3(9, 2.6, -5), Vector3(0, 3.0, 5)])
 	for p in jogadores:
 		var l: int = p.lugar

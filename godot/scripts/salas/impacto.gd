@@ -59,6 +59,7 @@ func _init() -> void:
 func montar() -> void:
 	Kit.arena(self, 5, 3)
 	atmosfera(Tema.AR["impacto"], Tema.VIOLETA, false, 30, 22.0, -7.8, 0.1)
+	respiro_da_espera = 0.25
 	var frio := OmniLight3D.new()
 	frio.position = Vector3(0, 8.0, 3.0)
 	frio.light_energy = 0.45
