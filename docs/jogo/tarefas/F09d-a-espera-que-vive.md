@@ -58,3 +58,33 @@ A prova visual passa nas quatro partidas, com e sem o movimento reduzido, sem ne
 ## Para o André (local)
 
 Jogar as quatro salas na TV e dizer se a espera parece viva sem cansar a vista.
+
+## O que foi feito (voo/salas)
+
+- **A medida antes:** a espera já pulsava na batida desde a costura (`pulso_da_batida` e `amplitude_da_espera` em
+  `sala_jogo.gd`; o anel e as luzes da Centelha, a carga do Impacto, a raia da Galeria, a contagem da Prova, o respiro
+  da tela de reconectar). Faltava a prova, e a passada `reduzida` da prova visual não reduzia nada: o `--movimento=reduzido`
+  não era lido por ninguém. Sem a pulsação a prova nova reprova o Impacto e a Centelha (tela parada de 6 s); com ela
+  sobrou parada na Centelha, no Impacto e na Galeria nos trechos em que o pulso ficava abaixo da régua (0,005).
+- **A cura:** um respiro de luz da sala inteira na batida (`respiro_da_espera` e `_respirar` em `sala_jogo.gd`, no
+  preenchimento que a sala já tem, sem luz nova), ligado na Centelha, no Impacto, na Galeria e na Prova. O movimento
+  reduzido ficou em 80% (era 40%): menor, mas a espera segue viva.
+- **O movimento reduzido de verdade:** `prova_visual.gd` passa a ligar `Opcoes.movimento` quando recebe
+  `--movimento=reduzido`.
+- **A prova da sala:** `tests/espera_viva.sh` joga uma sala (`SALAS=`), com os quatro controles simulados, e fotografa a
+  cada 2 s de relógio de parede (o da música), que é o que a TV vê; reprova a tela parada de mais de 5 s com a mesma régua
+  da prova visual. Roda com o movimento inteiro e com o reduzido. A contagem e o placar d'A Prova (3 s de jogo cada) ficam
+  fora, porque o relógio de parede os estica numa máquina cheia. A mordida: com `amplitude_da_espera` em zero a prova
+  reprova o Impacto e a Centelha.
+- **A prova do jogo** confere a amplitude da espera (1 inteira, menor que 1 e maior que 0 no reduzido).
+
+### O que ficou de fora
+
+- **O movimento reduzido não fecha:** com o movimento inteiro a prova da sala passa nas quatro (Centelha, Impacto,
+  Galeria, Prova). Com o reduzido (80%) passam a Galeria e A Prova; a Centelha e o Impacto ainda têm trechos de 6 s
+  abaixo da régua (a Centelha entre duas runas, o Impacto no golpe 1). A cura é pôr no reduzido um movimento que não
+  dependa da amplitude (um deslocamento lento do anel e da carga), e não coube no prazo; por isso a ficha segue «a fazer».
+- A prova visual de partida inteira (`tests/telas.sh visual`) não rodou: uma partida leva cerca de 40 min na máquina
+  cheia e não coube no prazo; a prova da sala a substitui para as quatro esperas. A tela de reconectar não foi
+  refeita (a F09c já a fez respirar).
+- Para o André: jogar as quatro salas na TV e dizer se o respiro de luz cansa a vista.

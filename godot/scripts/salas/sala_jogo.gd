@@ -389,7 +389,7 @@ func tempo_acabou() -> bool:
 	return duracao > 0.0 and tempo_jogado() >= duracao
 
 
-const AMPLITUDE_REDUZIDA := 0.6
+const AMPLITUDE_REDUZIDA := 0.8
 
 
 func batida_da_sala() -> float:
