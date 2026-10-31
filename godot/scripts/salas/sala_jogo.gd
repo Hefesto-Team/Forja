@@ -168,7 +168,7 @@ func _respirar() -> void:
 		return
 	if _base_do_respiro < 0.0:
 		_base_do_respiro = _preenchimento.light_energy
-	var sobe := respiro_da_espera * amplitude_da_espera() * pulso_da_batida() if fase == "jogo" else 0.0
+	var sobe := respiro_da_espera * pulso_da_batida() if fase == "jogo" else 0.0
 	_preenchimento.light_energy = _base_do_respiro + sobe
 
 
@@ -389,7 +389,7 @@ func tempo_acabou() -> bool:
 	return duracao > 0.0 and tempo_jogado() >= duracao
 
 
-const AMPLITUDE_REDUZIDA := 0.8
+const AMPLITUDE_REDUZIDA := 0.4
 
 
 func batida_da_sala() -> float:
