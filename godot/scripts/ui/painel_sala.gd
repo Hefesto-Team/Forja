@@ -372,10 +372,10 @@ const VERBO_MIN := 160
 const VERBO_LARGURA := 1100.0
 const TREMOR := 8.0
 const TREMOR_QUADROS := 4
-const JCARD_KIT := Rect2(760, 90, 1064, 830)
-const JCARD_DE := 1100.0
-const CHIP := Vector2(400, 64)
-const CHIP_VAO := 16.0
+const JCARD_KIT := Rect2(560, 212, 1264, 658)
+const JCARD_DE := 1400.0
+const CHIP := Vector2(340, 56)
+const CHIP_VAO := 10.0
 const COMO_JOGAR_GLIFO := 64.0
 const GENERO_FRASE := {"tct": "Todos contra todos", "2v2": "Dupla contra dupla", "coop": "Todos juntos",
 	"corrida": "Corrida", "sobrevivencia": "Sobrevivência", "terror": "Terror", "sabotagem": "Sabotagem"}
@@ -511,6 +511,8 @@ func _jcard() -> void:
 	var lado := impresso.get_slice(" · ", 0)
 	var faixa := impresso.right(2)
 	var lombada := "%s%d · %s · %s" % ["S" if n > 0 else "T", n, Traducoes.traduzir(str(sala.nome)).to_upper(), lado]
+	if Desenho.largura(lombada, Tema.vt(), 46) > r.size.y - 80.0:
+		lombada = "%s%d · %s" % ["S" if n > 0 else "T", n, lado]
 	Desenho.jcard(self, r, tinta, Desenho.caber(lombada, Tema.vt(), 46, r.size.y - 80.0, 1))
 	Desenho.inclinar(self, r.get_center(), Desenho.JCARD_INCLINACAO)
 	var x0 := r.position.x + Desenho.JCARD_LOMBADA + 44.0
@@ -546,31 +548,33 @@ func _jcard() -> void:
 		Desenho.texto(self, Vector2(x1 - Desenho.largura(tr, fv, 40), y), tr, fv, 40, Tema.TINTA)
 	y += fv.get_descent(Tema.t(40)) + 6.0
 	var fc := Tema.archivo(600)
-	var y_chips := r.end.y - 44.0 - CHIP.y * 2.0 - CHIP_VAO
-	var y_comeca := y_chips - 12.0 - Desenho.LADO_DA_DICA
+	var x_chip := x1 - CHIP.x
+	var x_lista := x_chip - 28.0
+	var y_chips := y + 8.0
+	var y_comeca := r.end.y - 44.0 - Desenho.LADO_DA_DICA
 	var pares: Array = sala.ficha.get("como_jogar", [])
 	var linha := clampf((y_comeca - 10.0 - y) / maxf(1.0, pares.size()), COMO_JOGAR_GLIFO, COMO_JOGAR_GLIFO + 16.0)
 	for i in pares.size():
 		var par: Array = pares[i]
 		if i > 0:
-			draw_line(Vector2(x0, y), Vector2(x1, y), Tema.ETIQUETA_SOMBRA, 2.0)
+			draw_line(Vector2(x0, y), Vector2(x_lista, y), Tema.ETIQUETA_SOMBRA, 2.0)
 		var meio := y + linha * 0.5
 		var tex := Desenho.glifo(str(par[0]))
 		if tex:
 			draw_texture_rect(tex, Rect2(Vector2(x0, meio - COMO_JOGAR_GLIFO * 0.5), Vector2(COMO_JOGAR_GLIFO, COMO_JOGAR_GLIFO)), false, Tema.TINTA)
 		var xf := x0 + COMO_JOGAR_GLIFO + 20.0
-		Desenho.texto(self, Vector2(xf, meio + fc.get_ascent(Tema.t(44)) * 0.36), Desenho.caber(str(par[1]), fc, 44, x1 - xf, 1), fc, 44, Tema.TINTA)
+		Desenho.texto(self, Vector2(xf, meio + fc.get_ascent(Tema.t(44)) * 0.36), Desenho.caber(str(par[1]), fc, 44, x_lista - xf, 1), fc, 44, Tema.TINTA)
 		y += linha
 	if str(sala.fase) == "aviso":
 		var resta := maxi(1, ceili(SalaJogo.AVISO_MAX - float(sala.t_fase)))
 		Desenho.texto(self, Vector2(x0, y_comeca + Desenho.LADO_DA_DICA * 0.5 + fc.get_ascent(Tema.t(34)) * 0.36), "Começa em %d" % resta, fc, 34, Tema.TINTA)
 		var lp := Desenho.LADO_DA_DICA + 12.0 + Desenho.largura("Pronto", fc, 34)
-		Desenho.dica(self, Vector2(x1 - lp, y_comeca), "cruz", "Pronto", true)
+		Desenho.dica(self, Vector2(x_lista - lp, y_comeca), "cruz", "Pronto", true)
 	var i := 0
 	for l in 4:
 		if not Forja.ocupado(l):
 			continue
-		var pos := Vector2(x0 + (i % 2) * (CHIP.x + CHIP_VAO), y_chips + (i / 2) * (CHIP.y + CHIP_VAO))
+		var pos := Vector2(x_chip, y_chips + i * (CHIP.y + CHIP_VAO))
 		var pronto: bool = sala.prontos[l] if str(sala.fase) != "jogo" else bool(sala._treino_ok[l])
 		var palavra := "Pronto" if pronto else ("Treinando" if str(sala.fase) == "jogo" else "Aguardando")
 		Desenho.chip(self, Rect2(pos, CHIP), l, pronto, palavra)
