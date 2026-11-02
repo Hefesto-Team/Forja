@@ -2,6 +2,8 @@ class_name Salao
 extends Node3D
 
 const K := 2.0
+const WILLOW_CENARIO := "res://assets/willow/cenario/WBA_%s.fbx"
+const WILLOW_ATLAS := "res://assets/willow/Textures/WBA_GradientAtlas_Halloween_v1.png"
 
 const PORTOES := [
 	{"id": "centelha", "nome": "A Centelha", "lado": "oeste", "t": 3.0, "aberta": true},
@@ -35,6 +37,7 @@ var trofeus_no: Node3D
 var _cores_dos_trofeus: Array[Color] = []
 var _amb: AudioStreamPlayer3D
 var _mat_do_tubo: ShaderMaterial
+var _mat_willow: StandardMaterial3D
 var bigorna: Node3D
 var _cenas := {}
 var _tochas: Array[OmniLight3D] = []
@@ -85,6 +88,25 @@ func peca(nome: String, pos: Vector3, rot_y := 0.0, escala := K) -> Node3D:
 	if cena == null:
 		return Node3D.new()
 	var n: Node3D = cena.instantiate()
+	n.position = pos
+	n.rotation.y = rot_y
+	n.scale = Vector3.ONE * escala
+	add_child(n)
+	return n
+
+
+func willow(nome: String, pos: Vector3, rot_y := 0.0, escala := 1.0) -> Node3D:
+	var cena: PackedScene = load(WILLOW_CENARIO % nome)
+	if cena == null:
+		return Node3D.new()
+	var n: Node3D = cena.instantiate()
+	if _mat_willow == null:
+		_mat_willow = StandardMaterial3D.new()
+		_mat_willow.albedo_texture = Pintura.textura(WILLOW_ATLAS, "objeto")
+		_mat_willow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_mat_willow.roughness = 0.8
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).material_override = _mat_willow
 	n.position = pos
 	n.rotation.y = rot_y
 	n.scale = Vector3.ONE * escala
@@ -480,6 +502,11 @@ func _enfeites() -> void:
 	escudo.rotation.x = 0.0
 	peca("weapon-sword", Vector3(-11.0, 1.1, 2.0), PI * 0.5, K)
 	peca("weapon-spear", Vector3(-11.1, 0.0, 2.5), PI * 0.5, K)
+	willow("Witch_Cauldron_Large_01", Vector3(-8.2, 0, -7.0), 0.4, 3.0)
+	willow("Witch_Cauldron_Small_01", Vector3(8.9, 0, -7.3), 1.1, 3.0)
+	willow("Witch_Cauldron_Medium_01", Vector3(7.1, 0, 6.5), 2.0, 3.0)
+	willow("Witch_Broom_Set_01", Vector3(-7.2, 0, -7.9), 0.3, 2.0).rotation.x = -0.25
+	willow("Witch_Broom_Set_03", Vector3(7.6, 0, -7.9), -0.3, 2.0).rotation.x = -0.25
 
 
 func portao_perto(pos: Vector3, alcance := 2.4) -> String:

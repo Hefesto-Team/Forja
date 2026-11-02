@@ -5,8 +5,10 @@ const ST := ["peso", "passo", "folego", "faro"]
 const NOME_ST := ["Peso", "Passo", "Fôlego", "Faro"]
 const EMBLEMA := {"peso": "emb_bigorna", "passo": "emb_mola", "folego": "emb_brasa", "faro": "emb_lume"}
 const PARTES := ["cabeca", "superior", "inferior"]
-const PERSONAGENS := ["female-a", "female-b", "female-c", "female-d", "female-e", "female-f",
+const PERFIS := ["female-a", "female-b", "female-c", "female-d", "female-e", "female-f",
 	"male-a", "male-b", "male-c", "male-d", "male-e", "male-f"]
+const ELENCO := ["willow-bruxa", "willow-mumia", "willow-esqueleto", "willow-zumbi"]
+const PERSONAGENS := PERFIS + ELENCO
 const ITENS := ["martelo", "escudo", "fole", "lanterna", "diapasao", "ancora"]
 
 static var stats := [[3, 3, 3, 3], [3, 3, 3, 3], [3, 3, 3, 3], [3, 3, 3, 3]]
@@ -58,7 +60,23 @@ static func peca(parte: String, personagem: String) -> Dictionary:
 	if _pecas.is_empty():
 		for p in tabela("pecas"):
 			_pecas["%s|%s" % [p.parte, p.personagem]] = p
+		for e in tabela("elenco"):
+			for k in PARTES:
+				var d: Dictionary = _pecas.get("%s|%s" % [k, e.perfil], {}).duplicate()
+				if d.is_empty():
+					continue
+				d.personagem = e.personagem
+				d.nome = e[k]
+				d.id = "%s-%s" % [str(d.id).get_slice("-", 0), e.personagem]
+				_pecas["%s|%s" % [k, e.personagem]] = d
 	return _pecas.get("%s|%s" % [parte, personagem], {})
+
+
+static func perfil(personagem: String) -> String:
+	for e in tabela("elenco"):
+		if e.personagem == personagem:
+			return str(e.perfil)
+	return personagem
 
 
 static func item(id: String) -> Dictionary:
@@ -151,7 +169,7 @@ static func alcancaveis(st: Array) -> Array:
 
 static func troca_da_liga(personagens: Array, id: String) -> Dictionary:
 	for k in 3:
-		for nova in PERSONAGENS:
+		for nova in PERFIS:
 			if nova == personagens[k]:
 				continue
 			var t := personagens.duplicate()
@@ -191,17 +209,11 @@ static func pre_montado(lugar: int, ocupados: Dictionary, travado := {}) -> Dict
 			arqs_dos_outros.append(str(co.arquetipo.id))
 	var unica := regra("cabeca_unica_na_mesa") == "sim"
 	var candidatos: Array = []
-	for a in PERSONAGENS:
-		if travado.has(0) and travado[0] != a:
-			continue
+	for a in [travado[0]] if travado.has(0) else PERFIS:
 		if unica and a in cabecas_dos_outros:
 			continue
-		for b in PERSONAGENS:
-			if travado.has(1) and travado[1] != b:
-				continue
-			for c in PERSONAGENS:
-				if travado.has(2) and travado[2] != c:
-					continue
+		for b in [travado[1]] if travado.has(1) else PERFIS:
+			for c in [travado[2]] if travado.has(2) else PERFIS:
 				for id in ITENS:
 					if travado.has("item") and travado["item"] != id:
 						continue
