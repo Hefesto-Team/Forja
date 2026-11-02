@@ -33,6 +33,8 @@ func _ready() -> void:
 			roteiro = _roteiro_dos_extras()
 		"cavaleiro":
 			roteiro = _roteiro_do_cavaleiro()
+		"elenco":
+			roteiro = _roteiro_do_elenco()
 		"trailer":
 			roteiro = _roteiro_do_trailer()
 		"camera_luz":
@@ -137,6 +139,28 @@ func _roteiro_do_cavaleiro() -> Array:
 		["foto", "cav_forjar"],
 		["ate_pronto", 0], ["ate_pronto", 1], ["ate_pronto", 2],
 		["espera", 150], ["foto", "cav_salao"],
+		["fim"],
+	]
+
+
+func _roteiro_do_elenco() -> Array:
+	var b := "willow-bruxa"
+	var m := "willow-mumia"
+	var e := "willow-esqueleto"
+	var z := "willow-zumbi"
+	return [
+		["espera", 70],
+		["aperta", 0, Forja.CRUZ], ["espera", 60],
+		["ate", func() -> bool: return jogo.estado == "intro" and jogo.intro.t >= 3.0],
+		["aperta", 0, Forja.CRUZ], ["espera", 40],
+		["aperta", 1, Forja.CRUZ], ["aperta", 2, Forja.CRUZ], ["aperta", 3, Forja.CRUZ], ["espera", 40],
+		["vestir", 0, [b, b, b]], ["vestir", 1, [m, m, m]], ["vestir", 2, [e, e, e]], ["vestir", 3, [z, z, z]],
+		["espera", 45], ["foto", "elenco_inteiro"],
+		["vestir", 0, [b, "female-c", e]], ["vestir", 1, ["male-a", z, m]], ["vestir", 2, [z, "male-d", b]],
+		["vestir", 3, [m, e, "female-f"]],
+		["espera", 45], ["foto", "elenco_misturado"],
+		["ate_pronto", 0], ["ate_pronto", 1], ["ate_pronto", 2], ["ate_pronto", 3],
+		["espera", 150], ["foto", "elenco_salao"],
 		["fim"],
 	]
 
@@ -399,6 +423,9 @@ func _rodar() -> void:
 				var g: Dictionary = jogo.salao.portoes[p[2]]
 				var j: Node3D = jogo.jogadores[p[1]]
 				j.global_position = g.pos + g.frente * 1.4 + Vector3(0, 0.05, 0)
+			"vestir":
+				for k in 3:
+					jogo.lobby._encaixar(p[1], k, {"valor": p[2][k], "roleta": false})
 			"aperta":
 				Forja.ctl.simulador_botao(p[1], p[2], true)
 				await get_tree().process_frame

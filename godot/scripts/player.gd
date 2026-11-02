@@ -20,9 +20,14 @@ const BONECOS := [
 	{"nome": "Ruivo curto", "arquivo": "mini-characters/character-male-d", "intervalo": "quinta"},
 	{"nome": "Óculos de obra", "arquivo": "mini-characters/character-male-e", "intervalo": "quinta_baixo"},
 	{"nome": "Topete preto", "arquivo": "mini-characters/character-male-f", "intervalo": "oitava"},
+	{"nome": "Chapéu de bruxa", "arquivo": "mini-characters/character-female-b", "intervalo": "terca"},
+	{"nome": "Rosto de faixas", "arquivo": "mini-characters/character-male-b", "intervalo": "terca"},
+	{"nome": "Caveira", "arquivo": "mini-characters/character-male-d", "intervalo": "quinta"},
+	{"nome": "Topete roxo", "arquivo": "mini-characters/character-male-c", "intervalo": "quarta"},
 ]
 const PRIMEIRO_PERSONAGEM := 2
 const SH_CAVALEIRO := preload("res://shaders/cavaleiro.gdshader")
+const WILLOW := "res://assets/willow/"
 const CONTORNO_MONTAGEM := 1.6
 const CONTORNO_JOGO := 2.4
 const RUGOSO_CIMA := 0.85
@@ -490,9 +495,9 @@ func _runa(pai: Node3D, tamanho: Vector3, pos: Vector3, giro_z := 0.0, eixo := 2
 
 func _vestir(n: Node) -> void:
 	var esqueleto: Skeleton3D = n.find_child("Skeleton3D", true, false)
-	var colormap := _arquivo.get_base_dir() + "/Textures/colormap.png"
-	var pp := "personagem" if "/mini-characters/" in _arquivo else ""
-	n.set_meta("so_pano", pp != "")
+	var colormap_do_boneco := _arquivo.get_base_dir() + "/Textures/colormap.png"
+	var pp_do_boneco := "personagem" if "/mini-characters/" in _arquivo else ""
+	n.set_meta("so_pano", pp_do_boneco != "")
 	for filho in n.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = filho
 		var nome_da_malha := String(mi.name)
@@ -500,6 +505,12 @@ func _vestir(n: Node) -> void:
 		if not corpo and not nome_da_malha.begins_with("head"):
 			continue
 		var medidas := Pintura.preparar(mi, esqueleto)
+		var colormap := colormap_do_boneco
+		var pp := pp_do_boneco
+		var proprio := mi.mesh.surface_get_material(0) as StandardMaterial3D
+		if proprio and proprio.albedo_texture and proprio.albedo_texture.resource_path.begins_with(WILLOW):
+			colormap = proprio.albedo_texture.resource_path
+			pp = ""
 		for s in mi.mesh.get_surface_count():
 			var m := ShaderMaterial.new()
 			m.shader = SH_CAVALEIRO

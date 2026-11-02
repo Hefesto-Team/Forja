@@ -18,7 +18,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGEM = os.path.join(RAIZ, "docs", "jogo", "sistemas")
 DESTINO = os.path.join(RAIZ, "godot", "dados")
-TABELAS = ["pecas", "itens", "stats", "arquetipos", "nomes", "regras"]
+TABELAS = ["pecas", "elenco", "itens", "stats", "arquetipos", "nomes", "regras"]
 
 
 def main() -> int:

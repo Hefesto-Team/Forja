@@ -791,13 +791,14 @@ func _acender_a_parte(l: int, n: int) -> void:
 
 
 func _corpo_sorteado(l: int, rng: RandomNumberGenerator) -> Array:
-	var P := Cavaleiro.PERSONAGENS
+	var P := Cavaleiro.PERFIS
 	var cabecas_dos_outros: Array = []
 	for c in _ocupados(l).values():
 		cabecas_dos_outros.append(str(c.get("cabeca", "")))
 	var atuais: Array = jogadores[l].pecas
+	var u := P.size() - 1
 	for vez in 400:
-		var t := [P[rng.randi_range(0, 11)], P[rng.randi_range(0, 11)], P[rng.randi_range(0, 11)]]
+		var t := [P[rng.randi_range(0, u)], P[rng.randi_range(0, u)], P[rng.randi_range(0, u)]]
 		for k in 3:
 			if travada[l].has(k):
 				t[k] = atuais[k]

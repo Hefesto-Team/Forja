@@ -111,6 +111,9 @@ confere olhando a malha.
 - **Os auxílios** (`aid-glasses`, `aid-sunglasses`, `aid_hearing`, `aid-cane`): acabamento, sem stat.
 - **Os dois ficam livres desde a primeira noite.** Nenhum auxílio e nenhuma cadeira é prêmio da coleção.
 - **As raças** (orc, autômato, golem, raposa, em [arte/04](../arte/04-o-cavaleiro.md#as-raças)) são só aparência: nenhuma muda stat, colisão ou janela; o perfil da cabeça continua o das 12.
+- **O elenco da Willow** (bruxa, múmia, esqueleto, zumbi; G18) não tem número próprio: cada peça veste o perfil de
+  um dos 12 ([elenco.csv](elenco.csv)) e soma o que a peça dele soma. O pré-montado e o sorteio andam só pelos 12,
+  porque o elenco não abre conta nova.
 
 ## Os stats
 
@@ -386,6 +389,7 @@ O valor que a noite confirma passa de `proposta` a `medido` no CSV, com a data n
 | arquivo | o que guarda |
 | --- | --- |
 | [pecas.csv](pecas.csv) | as 36 peças: a parte, o personagem, o nome, os pontos e o emblema |
+| [elenco.csv](elenco.csv) | os personagens da Willow: o perfil dos 12 que cada um veste e o nome das três peças |
 | [stats.csv](stats.csv) | os 4 stats e os 7 ganchos: a conta, o valor de 1 a 5, o eixo e o oposto |
 | [itens.csv](itens.csv) | os 6 itens: o que pedem, a liga, o efeito, a troca e o que a liga tira |
 | [arquetipos.csv](arquetipos.csv) | os 6 arquétipos e os dois stats de cada um |
