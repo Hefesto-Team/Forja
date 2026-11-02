@@ -871,7 +871,6 @@ func _quadro_titulo(dt: float) -> void:
 	var pulso := _pulso_da_forja(batidas, clampf(_t_titulo / 2.0, 0.0, 1.0))
 	titulo.pulso = pulso
 	salao.pulso = pulso
-	titulo.contador_s = _t_titulo
 	if not Forja.modulo:
 		if titulo.play_desde < 0.0 and Forja.apertou(0, Forja.CRUZ):
 			_dar_play(0)
@@ -921,7 +920,7 @@ func _pulso_da_forja(batidas: float, entrada: float) -> float:
 func _dar_play(l: int) -> void:
 	Som.tocar("fx_play", null, -6.0)
 	Forja.sentir(l, "fita")
-	Forja.piscar(l, Tema.TUNGSTENIO, 0.4)
+	Forja.piscar(l, Tema.SECAO[0], 0.4)
 	get_tree().create_timer(0.15).timeout.connect(func() -> void: Som.no_controle(l, "fx_play", 0.7))
 	titulo.play_desde = _batidas_do_titulo()
 	play_ms = Time.get_ticks_msec()
@@ -1497,7 +1496,7 @@ func _enquadrar() -> void:
 func _mover_camera(dt: float) -> void:
 	_enquadrar()
 	var pose := _pose_da_camera()
-	var k := minf(1.0, dt * (1.2 if estado in ["titulo", "intro"] else 4.0))
+	var k := minf(1.0, dt * (intro.firmeza() if estado == "intro" else 1.2 if estado == "titulo" else 4.0))
 	if _cortou_o_fim(pose):
 		k = 1.0
 	_cam_pos = _cam_pos.lerp(pose[0], k)

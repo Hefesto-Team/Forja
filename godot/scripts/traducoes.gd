@@ -11,6 +11,7 @@ const EN := {
 	"Conecte um DualSense por USB ou Bluetooth.": "Connect a DualSense over USB or Bluetooth.",
 	"Jogar no teclado · Enter": "Play on the keyboard · Enter",
 	"Começar": "Start",
+	"Gravar": "Record",
 	"Créditos": "Credits",
 	"Voltar": "Back",
 	"Quem joga": "Who plays",
