@@ -42,7 +42,9 @@ Uma amiga mandou dois pacotes da WillowBoxArt para o elenco dos jogadores e para
 - **Os stats.** Nenhum número novo: cada personagem veste o perfil de um dos 12 ([elenco.csv](../sistemas/elenco.csv)):
   bruxa = female-b, múmia = male-b, esqueleto = male-d, zumbi = male-c. O pré-montado e o sorteio andam só pelos 12.
 - **A cor.** Cada malha da Willow tinge o próprio atlas pela `Pintura` (tecido, couro, personagem), com o néon do
-  lugar no contorno e no friso, como a Kenney.
+  lugar no contorno e no friso, como a Kenney. A malha da Willow tem faixa, costela e mecha soltas, e no Forward+ o
+  contorno riscava cada uma por dentro; o contorno dela recua 0.08 na profundidade (`recuo` no `contorno.gdshader`)
+  e só a silhueta acende.
 - **O cenário.** No salão, três caldeirões (os cadinhos da forja) e duas vassouras (a escória), tingidos como
   `objeto`: o verde da poção some e não briga com o lima do P3.
 - **A foto.** `ROTEIRO=elenco` no `captura_jogo.gd`: os quatro inteiros, os quatro misturados e o salão.
