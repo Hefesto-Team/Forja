@@ -67,7 +67,7 @@ static func peca(parte: String, personagem: String) -> Dictionary:
 					continue
 				d.personagem = e.personagem
 				d.nome = e[k]
-				d.id = "%s-%s" % [k, e.personagem]
+				d.id = "%s-%s" % [str(d.id).get_slice("-", 0), e.personagem]
 				_pecas["%s|%s" % [k, e.personagem]] = d
 	return _pecas.get("%s|%s" % [parte, personagem], {})
 
