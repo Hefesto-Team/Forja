@@ -2,7 +2,7 @@
 
 | Tamanho | Depende de | Estado |
 | --- | --- | --- |
-| M | G08, G13 | aberta |
+| M | G08, G13 | feita, falta o `ci-local --rapido` (o docker parado em 02/11) |
 
 ## Por quê
 
@@ -32,3 +32,34 @@ Uma amiga mandou dois pacotes da WillowBoxArt para o elenco dos jogadores e para
 - A construção do cavaleiro mostra os novos personagens nos quatro lugares; foto de cada um, sem `--fixed-fps`.
 - Uma sala com a decoração nova, foto antes e depois.
 - As provas do repositório (`scripts/ci-local.sh --rapido`) verdes.
+
+## O que se fez
+
+- **O elenco.** Bruxa, múmia, esqueleto e zumbi vêm em T, sem esqueleto. `testes/cortar_willow.gd` corta cada um em
+  cabeça, superior e inferior, prende cada triângulo a um dos 7 ossos da Kenney e encaixa cada parte no lugar dela
+  (quadril, pescoço, ombro). Saem `willow/pecas/willow-*.res`, no formato das 36 peças. Animam com as 32 animações
+  da Kenney e se misturam com as peças dela.
+- **Os stats.** Nenhum número novo: cada personagem veste o perfil de um dos 12 ([elenco.csv](../sistemas/elenco.csv)):
+  bruxa = female-b, múmia = male-b, esqueleto = male-d, zumbi = male-c. O pré-montado e o sorteio andam só pelos 12.
+- **A cor.** Cada malha da Willow tinge o próprio atlas pela `Pintura` (tecido, couro, personagem), com o néon do
+  lugar no contorno e no friso, como a Kenney.
+- **O cenário.** No salão, três caldeirões (os cadinhos da forja) e duas vassouras (a escória), tingidos como
+  `objeto`: o verde da poção some e não briga com o lima do P3.
+- **A foto.** `ROTEIRO=elenco` no `captura_jogo.gd`: os quatro inteiros, os quatro misturados e o salão.
+
+## O que ficou fora, e por quê
+
+- A planta-monstro: sem pernas, não cabe no esqueleto de 7 ossos.
+- O gato da bruxa e os 5 personagens posados: quadrúpede ou pose fixa, sem como animar.
+- A placa «TRICK OR TREAT», a abóbora, os baldes de doce e o morcego: são Halloween, e a Forja é uma forja de néon
+  numa fita; o laranja da abóbora encosta no âmbar do P4.
+- Os fantasmas: o fantasma é o inimigo da Neblina.
+- As lápides e as velas: as lápides já vêm do Graveyard Kit nas salas que as pedem; as velas, na escala do jogo, somem.
+
+## O limite
+
+- A bíblia ([arte/04](../arte/04-o-cavaleiro.md)) recusou esqueleto, zumbi e fantasma como raça de jogador: a cara
+  do monstro confunde quem é inimigo. O pedido foi pô-los no elenco; o diretor de arte decide se esqueleto e zumbi
+  ficam.
+- O corte é rígido (um osso por triângulo), como o da Kenney: o cotovelo e o joelho não dobram.
+- A licença da WillowBoxArt está a confirmar; sem ela, nada disso vai a push.
