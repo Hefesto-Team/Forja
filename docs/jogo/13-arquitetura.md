@@ -450,7 +450,7 @@ decidido:
 
 | onde | o quê | ficha |
 | --- | --- | --- |
-| `main.gd` | estado `intro` (24 s, acaba sozinha; qualquer botão pula); `ui/tela_intro.gd` | G01 |
+| `main.gd` | estado `intro` (25 s, acaba sozinha; qualquer botão pula); `ui/tela_intro.gd` | G01 |
 | `Som` | `Som.pio(l)`: o pio do cavaleiro no alto-falante do controle | G01 |
 | `player.gd` | `BONECOS`, `PECAS`, `tingir`, `cabeca`, `vestir`, `cavaleiro` | G02, G08 |
 | `SalaJogo` | o sinal `no_visor`, `combo(l)` | G04 |

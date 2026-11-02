@@ -938,6 +938,7 @@ func _placas_do_salao(visivel: bool) -> void:
 func _ir_para_a_intro() -> void:
 	_viu_a_intro = true
 	_mostrar("intro")
+	intro.tocador = _toca_titulo
 	intro.comecar(salao, jogadores)
 
 
@@ -1501,6 +1502,8 @@ func _mover_camera(dt: float) -> void:
 	_cam_olhar = _cam_olhar.lerp(pose[1], k)
 	camera.global_position = _cam_pos
 	camera.look_at(_cam_olhar)
+	if estado == "intro":
+		camera.rotate_object_local(Vector3.BACK, deg_to_rad(intro.rolagem()))
 	if estado == "sala" and sala and not Opcoes.reduzido():
 		var a: float = maxf(sala.abalo, minf(0.08, 0.12 * sala.tremor))
 		if a > 0.0:

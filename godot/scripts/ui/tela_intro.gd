@@ -3,11 +3,19 @@ extends Control
 
 signal musica_do_titulo_volta
 
-const DURACAO := 24.0
+const BATIDA_S := 60.0 / 115.0
+const COMPASSO_S := 4.0 * BATIDA_S
+const ENROSCA := 8.0
+const ESCURO := 16.0
+const NOS_PEDESTAIS := 24.0
+const VOLTA := 36.0
+const FIM := 48.0
+const DURACAO := FIM * BATIDA_S
 const TOM_DO_LUGAR := [1.0, 1.1225, 1.3348, 1.4983]
-const ACENDE := [12.5, 14.0, 15.5, 17.0]
+const ACENDE := [NOS_PEDESTAIS * BATIDA_S, 27.0 * BATIDA_S, 30.0 * BATIDA_S, 33.0 * BATIDA_S]
 const ACENDER_S := 4.0 / 60.0
-const COMPASSO_S := 4.0 * 60.0 / 115.0
+const TOM_ENROSCADO := 0.94
+const ROLAGEM := 6.0
 
 var t := 0.0
 var acabou := false
@@ -18,6 +26,8 @@ var _acendeu := [false, false, false, false]
 var _vento := [false, false]
 var _calou := false
 var _voltou := false
+var _rasgou := false
+var tocador: AudioStreamPlayer = null
 
 
 func _ready() -> void:
@@ -35,6 +45,8 @@ func comecar(sala: Salao, bonecos: Array) -> void:
 	_vento = [false, false]
 	_calou = false
 	_voltou = false
+	_rasgou = false
+	_tom(1.0)
 	for l in 4:
 		var p: ForjaPlayer = jogadores[l]
 		p.visible = true
@@ -50,6 +62,7 @@ func comecar(sala: Salao, bonecos: Array) -> void:
 
 
 func terminar() -> void:
+	_tom(1.0)
 	if salao:
 		salao.pulso = -1.0
 		salao.apagado = 0.0
@@ -68,29 +81,69 @@ static func entra_sai(x: float) -> float:
 	return 4.0 * x * x * x if x < 0.5 else 1.0 - pow(-2.0 * x + 2.0, 3.0) * 0.5
 
 
+func batidas() -> float:
+	return t / BATIDA_S
+
+
+func _tom(k: float) -> void:
+	if tocador and is_instance_valid(tocador):
+		tocador.pitch_scale = k
+
+
+func rolagem() -> float:
+	if Opcoes.reduzido():
+		return 0.0
+	var b := batidas()
+	if b < ENROSCA or b >= ENROSCA + 3.0:
+		return 0.0
+	if b < ENROSCA + 2.0:
+		return ROLAGEM * entra_sai((b - ENROSCA) / 2.0)
+	return ROLAGEM * (1.0 - entra_sai(b - ENROSCA - 2.0))
+
+
+func _rasgar() -> void:
+	if not Opcoes.flashes or Opcoes.reduzido():
+		return
+	var subida := int(BATIDA_S * 1000.0)
+	var descida := int(2.0 * BATIDA_S * 1000.0)
+	PosFita.ajustar("semente", randf() * 100.0)
+	PosFita.ajustar("rasgo", 0.6, subida)
+	PosFita.ajustar("aberracao", 8.0, subida)
+	get_tree().create_timer(BATIDA_S).timeout.connect(func() -> void:
+		PosFita.ajustar("rasgo", 0.0, descida)
+		PosFita.ajustar("aberracao", 0.0, descida))
+
+
 func quadro(dt: float) -> void:
 	if salao == null:
 		return
 	t += dt
-	if t < 19.0:
-		salao.apagado = entra_sai((t - 4.0) / 5.0)
+	var b := batidas()
+	if b < VOLTA:
+		salao.apagado = entra_sai((b - ENROSCA) / (ESCURO - ENROSCA))
 	else:
-		salao.apagado = 1.0 - entra_sai((t - 19.0) / 2.0)
-	if t < 4.0:
+		salao.apagado = 1.0 - entra_sai((b - VOLTA) / 4.0)
+	if b < ENROSCA:
 		_estatica = 0.0
-	elif t < 9.0:
-		_estatica = entra_sai((t - 4.0) / 5.0)
-	elif t < 12.0:
-		_estatica = lerpf(1.0, 0.35, entra_sai((t - 9.0) / 3.0))
-	elif t < 19.0:
+	elif b < ESCURO:
+		_estatica = entra_sai((b - ENROSCA) / (ESCURO - ENROSCA))
+	elif b < ESCURO + 6.0:
+		_estatica = lerpf(1.0, 0.35, entra_sai((b - ESCURO) / 6.0))
+	elif b < VOLTA:
 		_estatica = 0.35
 	else:
-		_estatica = lerpf(0.35, 0.0, clampf((t - 19.0) / 2.0, 0.0, 1.0))
-	if t >= 4.0 and not _calou:
+		_estatica = lerpf(0.35, 0.0, clampf((b - VOLTA) / 4.0, 0.0, 1.0))
+	if not _calou:
+		_tom(lerpf(1.0, TOM_ENROSCADO, clampf(b - (ENROSCA - 1.0), 0.0, 1.0)))
+	if b >= ENROSCA and not _calou:
 		_calou = true
+		_tom(1.0)
 		Som.tocar("vento")
 		Musica.calar()
-	if t >= 6.5 and not _vento[1]:
+	if b >= ENROSCA and not _rasgou:
+		_rasgou = true
+		_rasgar()
+	if b >= ENROSCA + 4.0 and not _vento[1]:
 		_vento[1] = true
 		Som.tocar("vento")
 	for l in 4:
@@ -100,7 +153,7 @@ func quadro(dt: float) -> void:
 		var p: ForjaPlayer = jogadores[l]
 		if t >= ACENDE[l]:
 			p.acender(clampf((t - ACENDE[l]) / ACENDER_S, 0.0, 1.0))
-	if t >= 19.0 and not _voltou:
+	if b >= VOLTA and not _voltou:
 		_voltou = true
 		musica_do_titulo_volta.emit()
 	if t >= DURACAO:
@@ -134,7 +187,7 @@ func pose_da_camera() -> Array:
 		b = salao.bigorna.global_position
 	var bigorna := [b + Vector3(3.2, 2.2, 4.2), b + Vector3(0, 1.2, 0)]
 	var pedestais := [Vector3(0, 2.9, 14.2), Vector3(0, 0.55, 4.4)]
-	var k := entra_sai((t - 9.0) / (2.0 * COMPASSO_S))
+	var k := entra_sai((batidas() - ESCURO) / (NOS_PEDESTAIS - ESCURO))
 	return [bigorna[0].lerp(pedestais[0], k), bigorna[1].lerp(pedestais[1], k)]
 
 
