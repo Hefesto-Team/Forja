@@ -2,6 +2,7 @@ class_name Montar
 extends RefCounted
 
 const PECAS := "res://assets/kenney/mini-characters/pecas/%s-%s.res"
+const PECAS_WILLOW := "res://assets/willow/pecas/%s-%s.res"
 const MALHAS := ["head", "body-sup", "body-inf"]
 
 
@@ -28,12 +29,16 @@ static func parte(esq: Skeleton3D, k: int, personagem: String, xf := Transform3D
 		velho.free()
 	var mi := MeshInstance3D.new()
 	mi.name = MALHAS[k]
-	mi.mesh = load(PECAS % [personagem, ["cabeca", "superior", "inferior"][k]])
-	mi.skin = load(PECAS % [personagem, "pele-cabeca" if k == 0 else "pele"])
+	mi.mesh = load(caminho(personagem, ["cabeca", "superior", "inferior"][k]))
+	mi.skin = load(caminho(personagem, "pele-cabeca" if k == 0 else "pele"))
 	mi.transform = xf
 	esq.add_child(mi)
 	mi.skeleton = mi.get_path_to(esq)
 	return mi
+
+
+static func caminho(personagem: String, nome: String) -> String:
+	return (PECAS_WILLOW if personagem.begins_with("willow-") else PECAS) % [personagem, nome]
 
 
 static func mao(esq: Skeleton3D, osso: String) -> Vector3:
