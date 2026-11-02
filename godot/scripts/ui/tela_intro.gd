@@ -16,6 +16,8 @@ const ACENDE := [NOS_PEDESTAIS * BATIDA_S, 27.0 * BATIDA_S, 30.0 * BATIDA_S, 33.
 const ACENDER_S := 4.0 / 60.0
 const TOM_ENROSCADO := 0.94
 const ROLAGEM := 6.0
+const LENTE := 35.0
+const LENTE_NO_AUGE := 18.0
 
 var t := 0.0
 var acabou := false
@@ -27,6 +29,7 @@ var _vento := [false, false]
 var _calou := false
 var _voltou := false
 var _rasgou := false
+var _quadros_do_rasgo := 0
 var tocador: AudioStreamPlayer = null
 
 
@@ -46,6 +49,7 @@ func comecar(sala: Salao, bonecos: Array) -> void:
 	_calou = false
 	_voltou = false
 	_rasgou = false
+	_quadros_do_rasgo = 0
 	_tom(1.0)
 	for l in 4:
 		var p: ForjaPlayer = jogadores[l]
@@ -101,6 +105,23 @@ func rolagem() -> float:
 	return ROLAGEM * (1.0 - entra_sai(b - ENROSCA - 2.0))
 
 
+func lente() -> float:
+	if Opcoes.reduzido():
+		return LENTE
+	var b := batidas() - ENROSCA - 1.0
+	if b < 0.0 or b >= 2.0:
+		return LENTE
+	return lerpf(LENTE, LENTE_NO_AUGE, entra_sai(b if b < 1.0 else 2.0 - b))
+
+
+static func tom_da_fita(b: float) -> float:
+	if b < ENROSCA - 1.0 or b >= ENROSCA + 2.0:
+		return 1.0
+	if b < ENROSCA:
+		return lerpf(1.0, TOM_ENROSCADO, b - (ENROSCA - 1.0))
+	return lerpf(TOM_ENROSCADO, 1.0, (b - ENROSCA) / 2.0)
+
+
 func _rasgar() -> void:
 	if not Opcoes.flashes or Opcoes.reduzido():
 		return
@@ -133,16 +154,19 @@ func quadro(dt: float) -> void:
 		_estatica = 0.35
 	else:
 		_estatica = lerpf(0.35, 0.0, clampf((b - VOLTA) / 4.0, 0.0, 1.0))
-	if not _calou:
-		_tom(lerpf(1.0, TOM_ENROSCADO, clampf(b - (ENROSCA - 1.0), 0.0, 1.0)))
+	if b < ENROSCA + 3.0:
+		_tom(tom_da_fita(b))
 	if b >= ENROSCA and not _calou:
 		_calou = true
-		_tom(1.0)
 		Som.tocar("vento")
 		Musica.calar()
 	if b >= ENROSCA and not _rasgou:
 		_rasgou = true
 		_rasgar()
+	if _rasgou and b < ENROSCA + 3.0 and Opcoes.flashes and not Opcoes.reduzido():
+		_quadros_do_rasgo += 1
+		if _quadros_do_rasgo % 2 == 0:
+			PosFita.ajustar("semente", randf() * 100.0)
 	if b >= ENROSCA + 4.0 and not _vento[1]:
 		_vento[1] = true
 		Som.tocar("vento")

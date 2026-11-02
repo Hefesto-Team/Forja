@@ -940,6 +940,8 @@ func _ir_para_a_intro() -> void:
 	_mostrar("intro")
 	intro.tocador = _toca_titulo
 	intro.comecar(salao, jogadores)
+	var fase := fposmod(_batidas_do_titulo(), 4.0)
+	intro.t = fase * TelaIntro.BATIDA_S if fase < 2.0 else 0.0
 
 
 func _quadro_intro(dt: float) -> void:
@@ -1439,7 +1441,7 @@ func _lente() -> float:
 		"titulo":
 			return 85.0
 		"intro":
-			return 35.0
+			return intro.lente()
 		"sala":
 			return _lente_da_sala()
 		"salao", "podio":
