@@ -5,6 +5,7 @@ const VELOCIDADE := 4.6
 const CORRIDA := 6.8
 const ESCALA := 2.0
 const CONTORNO_LARGURA := 0.012
+const RECUO_WILLOW := 0.08
 const BONECOS := [
 	{"nome": "Humano", "arquivo": "character-human", "intervalo": "segunda"},
 	{"nome": "Orc", "arquivo": "character-orc", "intervalo": "quinta_baixo"},
@@ -508,7 +509,9 @@ func _vestir(n: Node) -> void:
 		var colormap := colormap_do_boneco
 		var pp := pp_do_boneco
 		var proprio := mi.mesh.surface_get_material(0) as StandardMaterial3D
-		if proprio and proprio.albedo_texture and proprio.albedo_texture.resource_path.begins_with(WILLOW):
+		var willow := proprio != null and proprio.albedo_texture != null \
+			and proprio.albedo_texture.resource_path.begins_with(WILLOW)
+		if willow:
 			colormap = proprio.albedo_texture.resource_path
 			pp = ""
 		for s in mi.mesh.get_surface_count():
@@ -531,6 +534,8 @@ func _vestir(n: Node) -> void:
 				m.set_shader_parameter("rugoso_baixo", RUGOSO_CABECA)
 				m.set_shader_parameter("tem_acento", false)
 			var ctn := Tema.contorno(Tema.JOGADOR[lugar], CONTORNO_LARGURA, _brilho_do_contorno * _acesa, lugar)
+			if willow:
+				ctn.set_shader_parameter("recuo", RECUO_WILLOW)
 			m.next_pass = ctn
 			m.set_shader_parameter("dono", Tema.JOGADOR[lugar])
 			m.set_shader_parameter("apagado", Tema.GRAFITE)
