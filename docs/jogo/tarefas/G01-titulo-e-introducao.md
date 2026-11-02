@@ -70,14 +70,14 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
 | o quê | onde | como |
 | --- | --- | --- |
 | o gravador | `Rect2(150, 120, 1860, 1040)`, vaza à direita e embaixo; a alça `Rect2(560, 58, 780, 84)` | `Tema.CASCO`, borda `Tema.CASCO_ALTO`; a alça em `Tema.GRAFITE` |
-| a fita na tampa | o poço `Rect2(210, 176, 1084, 660)` em `Tema.JANELA`; o cassete dentro, com a etiqueta da G19 | a tampa transparente: borda `Tema.CASCO_ALTO` e dois reflexos em `Color(Tema.ETIQUETA, 0.05)` |
+| a fita na tampa | o poço `Rect2(210, 176, 1084, 660)` em `Tema.JANELA`; o cassete dentro, com a etiqueta da G19 | a tampa transparente: só a borda `Tema.CASCO_ALTO`, sem reflexo (vidro é do [11](../arte/11-o-que-nunca.md)) |
 | o logo | o adesivo na etiqueta, num `Rect2` de 260 × 260 | `Desenho.LOGO`, girado −4°; a G20 troca o desenho, não o lugar |
 | o alto-falante | `Rect2(1344, 176, 560, 392)` | furos de raio 8,5 em `Tema.JANELA`, passo 30, em colmeia |
 | o VU | `Rect2(1344, 618, 320, 196)` | o mostrador em `Tema.ETIQUETA`, a escala em `Tema.TINTA` e o fim em `Tema.SECAO[0]`; o ponteiro anda com o `pulso` da trilha, mais alto depois do REC |
 | a luz do REC | centro (1782, 664) | apagada, `Color(Tema.SECAO[0], 0.22)`; acesa, `Tema.SECAO[0].lightened(0.15)` com o halo: o vermelho da caneta é o vermelho do REC |
 | o contador | (1718, 730) | `Desenho.contador` de três casas em 54 px; 000 até o PLAY |
-| as teclas | seis, `Rect2(210 + i·184, 872, 172, 118)`: REC, PLAY, ◀◀, ▶▶, ■, ❚❚ | `Tema.GRAFITE` sobre a aba `Tema.CASCO_ALTO`; o ponto do REC em `Tema.SECAO[0]`; afundadas, descem 18 px e a aba encolhe |
-| a fita crepe | sobre REC e PLAY, girada −2,5° | `Tema.ETIQUETA`, pontas rasgadas; «Botão ✕ (Gravar)» à mão, Permanent Marker 44 em `Tema.TINTA`; desce com as teclas |
+| as teclas | seis, em y 872 e 130 px de altura, com 12 px de vão: REC e PLAY de 206 px, ◀◀, ▶▶, ■ e ❚❚ de 150 px, a partir de x 210 | `Tema.GRAFITE` sobre a aba `Tema.CASCO_ALTO`; o ponto do REC em `Tema.SECAO[0]`; afundadas, descem 18 px e a aba encolhe |
+| a fita crepe | na face de REC e PLAY, só das duas, abaixo dos símbolos, 66 px de alta, girada −1,8°: é o que prende uma à outra | `Tema.ETIQUETA`, pontas rasgadas; «Botão ✕ (Gravar)» à mão, Permanent Marker 44 em `Tema.TINTA` (desce até 34 se não couber); desce com as teclas |
 | sem controle | a fita crepe diz «✕ (Jogar no teclado)» (Enter); «Nenhum controle encontrado» em (1344, 890) | Archivo 600 de 34 px, `Tema.ETIQUETA` |
 | a dica dos créditos | no canto de baixo à direita | a dica de △ «Créditos», `Desenho.dicas_a_direita` |
 | rodapé, USB/BT, módulo, versão | — | **saem** |

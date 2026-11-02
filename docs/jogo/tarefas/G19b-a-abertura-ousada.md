@@ -46,10 +46,10 @@ qualquer aparelho, não desta noite.
 ## O que se fez
 
 - **O título é o gravador visto de cima** (`tela_titulo.gd`), vazando da tela à direita e embaixo, com a alça. A fita
-  está na tampa transparente, com a etiqueta da G19 e o logo como adesivo num retângulo fixo, que a G20 troca. Ao lado:
+  está sob a tampa transparente, sem reflexo de vidro, com a etiqueta da G19 e o logo como adesivo num retângulo fixo, que a G20 troca. Ao lado:
   o alto-falante, o VU, a luz do REC e o contador de três casas.
-- **O convite está na fita:** seis teclas de verdade, e uma tira de fita crepe sobre REC e PLAY com «Botão ✕ (Gravar)»
-  escrito à mão. Não há botão de menu. O ✕ afunda as duas teclas e a fita no mesmo quadro do clunk; a luz do REC
+- **O convite está na fita:** seis teclas de verdade, REC e PLAY mais largas, e uma tira de fita crepe na face das duas,
+  só delas, com «Botão ✕ (Gravar)» escrito à mão: é a fita que prende uma tecla à outra. Não há botão de menu. O ✕ afunda as duas teclas e a fita no mesmo quadro do clunk; a luz do REC
   acende; os carretéis giram; o contador sai de 000. A luz do controle pisca no vermelho do REC (`main.gd`). O corte
   espera o tempo 1, como antes.
 - **O REC e o aviso:** o vermelho da caneta da etiqueta é o vermelho do REC (`Tema.SECAO[0]`, sem token novo). O

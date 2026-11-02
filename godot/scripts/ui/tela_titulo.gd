@@ -8,9 +8,13 @@ var play_desde := -1.0
 const FRASE := "Não grava por cima!"
 const INCLINACAO := -1.2
 const GIRO_DO_ADESIVO := -4.0
-const GIRO_DA_FITA_CREPE := -2.5
+const GIRO_DA_FITA_CREPE := -1.8
 const TECLAS := ["rec", "play", "volta", "avanca", "para", "pausa"]
 const AFUNDA := 18.0
+const LARGA := 206.0
+const ESTREITA := 150.0
+const VAO := 12.0
+const SOBRA_DA_FITA := 16.0
 
 
 func _ready() -> void:
@@ -85,7 +89,8 @@ func _corpo() -> Rect2:
 
 
 func _tecla(i: int) -> Rect2:
-	return Rect2(210 + i * 184, 872, 172, 118)
+	var x := 210.0 + mini(i, 2) * (LARGA + VAO) + maxi(i - 2, 0) * (ESTREITA + VAO)
+	return Rect2(x, 872, LARGA if i < 2 else ESTREITA, 130)
 
 
 func _simbolo(nome: String, c: Vector2, cor: Color) -> void:
@@ -117,12 +122,11 @@ func _teclas(desce: bool) -> void:
 			r.position.y += AFUNDA
 		Desenho.caixa(self, Rect2(r.position, r.size + Vector2(0, aba)), Tema.CASCO_ALTO, 12)
 		Desenho.caixa(self, r, Tema.GRAFITE.darkened(0.15) if afundou else Tema.GRAFITE, 12)
-		_simbolo(TECLAS[i], r.position + Vector2(r.size.x * 0.5, 40), Tema.ETIQUETA)
+		_simbolo(TECLAS[i], r.position + Vector2(r.size.x * 0.5, 36), Tema.ETIQUETA)
 
 
-func _a_mao(centro: Vector2, pos: Vector2, dica: String, com_botao: bool, desenhar: bool) -> float:
+func _a_mao(centro: Vector2, pos: Vector2, dica: String, com_botao: bool, desenhar: bool, tam: int) -> float:
 	var f := Tema.marcador()
-	var tam := Tema.t(44)
 	var lado := tam * 1.1
 	var x := 0.0
 	var trechos := []
@@ -150,10 +154,15 @@ func _a_mao(centro: Vector2, pos: Vector2, dica: String, com_botao: bool, desenh
 
 func _fita_crepe(desce: bool, sem_controle: bool) -> void:
 	var dica := "Jogar no teclado" if sem_controle else "Gravar"
-	var largura := _a_mao(Vector2.ZERO, Vector2.ZERO, dica, not sem_controle, false)
-	var w := maxf(_tecla(1).end.x - _tecla(0).position.x + 40.0, largura + 70.0)
-	var c := Vector2(_tecla(0).position.x - 20.0 + w * 0.5, 1004.0 + (AFUNDA if desce else 0.0))
-	var h := 88.0
+	var w := _tecla(1).end.x - _tecla(0).position.x + SOBRA_DA_FITA + VAO * 0.5
+	var tam := Tema.t(44)
+	var largura := _a_mao(Vector2.ZERO, Vector2.ZERO, dica, not sem_controle, false, tam)
+	while largura > w - 40.0 and tam > Tema.t(34):
+		tam -= 1
+		largura = _a_mao(Vector2.ZERO, Vector2.ZERO, dica, not sem_controle, false, tam)
+	w = maxf(w, largura + 40.0)
+	var c := Vector2(_tecla(0).position.x - SOBRA_DA_FITA + w * 0.5, _tecla(0).position.y + 96.0 + (AFUNDA if desce else 0.0))
+	var h := 66.0
 	var borda := PackedVector2Array()
 	for k in 7:
 		borda.append(Vector2(-w * 0.5 + (6.0 if k % 2 == 0 else -4.0), -h * 0.5 + h * k / 6.0))
@@ -168,8 +177,8 @@ func _fita_crepe(desce: bool, sem_controle: bool) -> void:
 	draw_set_transform(c, deg_to_rad(GIRO_DA_FITA_CREPE), Vector2.ONE)
 	draw_colored_polygon(sombra, Color(Tema.SOMBRA, 0.6))
 	draw_colored_polygon(pts, Tema.ETIQUETA)
-	draw_line(Vector2(-w * 0.5, h * 0.5 - 10), Vector2(w * 0.5, h * 0.5 - 10), Tema.ETIQUETA_SOMBRA, 2.0)
-	_a_mao(c, Vector2(-largura * 0.5, 16), dica, not sem_controle, true)
+	draw_line(Vector2(-w * 0.5, h * 0.5 - 8), Vector2(w * 0.5, h * 0.5 - 8), Tema.ETIQUETA_SOMBRA, 2.0)
+	_a_mao(c, Vector2(-largura * 0.5, tam * 0.36), dica, not sem_controle, true, tam)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -197,11 +206,6 @@ func _cassete(r: Rect2, giro: float) -> void:
 
 func _tampa(r: Rect2) -> void:
 	Desenho.caixa(self, r, Color(Tema.FITA, 0.0), 26, Tema.CASCO_ALTO, 6)
-	for faixa in [[0.18, 150.0, 0.05], [0.42, 60.0, 0.035]]:
-		var x0: float = r.position.x + r.size.x * faixa[0]
-		var lw: float = faixa[1]
-		draw_colored_polygon(PackedVector2Array([Vector2(x0 + 160, r.position.y + 6), Vector2(x0 + 160 + lw, r.position.y + 6),
-			Vector2(x0 + lw - 60, r.end.y - 6), Vector2(x0 - 60, r.end.y - 6)]), Color(Tema.ETIQUETA, faixa[2]))
 
 
 func _grade(r: Rect2) -> void:
