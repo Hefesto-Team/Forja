@@ -29,11 +29,18 @@ tinta), feitos à mão, com o texto em contorno.
 5. **Docs:** README, guias, bíblia e registro trocados por script com tabela de gênero («a Forja» → «o Acorde»), cada
    troca revisada; «o acorde da Forja» vira «o acorde».
 
-Ficam: os identificadores de código (autoload `Forja`, `Forja*`, `forja_*`, `FORJA_*`, udev), o CI e o repositório
-`Hefesto-Team/Forja`. Renomear o repositório é decisão da equipe, num passo à parte.
+6. **Código:** o autoload `Forja`, `scripts/forja.gd`, as classes nativas `Forja*`, o `forja.gdextension` e a
+   `libforja`, os `forja_*` de `nativo/`, o dono de material `"forja"`, as ferramentas `forja-*`, a regra
+   `udev/70-forja-dualsense.rules` e as variáveis `FORJA_*` trocam por script, num bloco próprio. A regra udev nova
+   entra pelo `scripts/instalar.sh` e a velha sai, nas máquinas dos quatro devs.
+7. **CI e repositório:** o `.github/workflows/forja.yml` e os artefatos `forja-modulo-*` trocam; o repositório
+   `Hefesto-Team/Forja` é renomeado no GitHub por último, depois do push verde, e o `origin` local acompanha.
+
+Fica a pasta local `Hefesto-Forja`: ela guarda as memórias, as árvores de voo e o `forja-casa`, e o nome dela não
+aparece para ninguém.
 
 ## Como se prova
 
-- `git grep -i forja` só acha identificadores, caminhos de código e o repositório.
+- `git grep -i forja` só acha o verbo «forjar»; os docs de registro citam os caminhos novos.
 - Prova da migração verde; o jogo abre com as opções e a coleção dela.
 - Foto do título, dos créditos e do HUD na GPU; `scripts/ci-local.sh --rapido` verde.
