@@ -9,16 +9,10 @@
 void reg_abrir(Registro *r, const char *caminho) {
   SDL_memset(r, 0, sizeof(*r));
   r->inicio_ns = SDL_GetTicksNS();
-  if (caminho && caminho[0])
-    r->arq = SDL_IOFromFile(caminho, "w");
+  grav_abrir(&r->grav, caminho, "forja-registro");
 }
 
-void reg_fechar(Registro *r) {
-  if (r->arq) {
-    SDL_CloseIO(r->arq);
-    r->arq = NULL;
-  }
-}
+void reg_fechar(Registro *r) { grav_fechar(&r->grav); }
 
 void reg_linha(Registro *r, const char *formato, ...) {
   char corpo[400];
@@ -30,10 +24,8 @@ void reg_linha(Registro *r, const char *formato, ...) {
   double t = relogio_agora();
   char linha[440];
   int n = snprintf(linha, sizeof(linha), "[%9.3f] %s\n", t, corpo);
-  if (r->arq && n > 0) {
-    SDL_WriteIO(r->arq, linha, (size_t)(n < (int)sizeof(linha) ? n : (int)sizeof(linha) - 1));
-    SDL_FlushIO(r->arq);
-  }
+  if (n > 0)
+    grav_escrever(&r->grav, linha, (size_t)(n < (int)sizeof(linha) ? n : (int)sizeof(linha) - 1));
   snprintf(r->linhas[r->prox], sizeof(r->linhas[0]), "%s", corpo);
   r->prox = (r->prox + 1) % REG_MEMORIA;
   r->total++;

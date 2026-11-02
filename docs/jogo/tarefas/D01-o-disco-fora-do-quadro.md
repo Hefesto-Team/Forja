@@ -65,3 +65,31 @@ nenhum quadro acima de 25 ms na fase de jogo, como no tmpfs.
 ## Para o André (local)
 
 Jogar um minigame de ritmo com o pacote novo e dizer se os toques seguidos ainda engasgam.
+
+## O que foi feito
+
+- `nativo/nucleo/gravador.c`: o registro e a linha do tempo escrevem pelo mesmo gravador. A linha vai ao sistema na hora,
+  com o stdio sem buffer, e um fio por arquivo faz o `fdatasync` no máximo uma vez por segundo, quando há linha nova. O
+  fechamento da sessão desce ao disco no fio principal, com o `SDL_FlushIO` e o `SDL_CloseIO`. No Windows não há o fio,
+  porque o `FlushFileBuffers` e o `WriteFile` no mesmo `HANDLE` se esperam; lá a descida fica para o fechamento.
+- O que se garante: o jogo que cai não perde linha, porque o que foi escrito já está no núcleo. Só um corte de luz perde
+  até o último segundo. O conteúdo e a ordem não mudam, e os leitores de dentro do processo (`prova_do_jogo.gd`) leem a
+  linha assim que ela é escrita.
+
+**Medido em 02/11/2026** (export release, RTX 4060, sem `--fixed-fps`, `--simular=4 --robo --semente=7`, 90 s, carga de
+16 a 24). O mesmo pck, trocando só o módulo, em duas rodadas:
+
+| sessão | lobby: script méd / dt p99 / quadros > 25 ms | A Prova, fase de jogo: script méd / dt p99 / quadros > 25 ms | script na partida |
+| --- | --- | --- | --- |
+| antes, SSD | 4,71 a 8,74 ms / 83 a 166 ms / 133 a 135 | 7,21 a 12,37 ms / 111 a 156 ms / 210 a 258 | 23,8 a 32,1 s de 90 s |
+| depois, SSD | 0,69 ms / 21,4 ms / 7 | 0,77 ms / 19,9 ms / 0 (máx 24 ms) | 6,2 s de 90 s |
+| depois, tmpfs | 0,63 ms / 22,0 ms / 8 | 0,74 ms / 20,9 ms / 1 | 5,8 s de 90 s |
+
+Na primeira rodada, o «depois, SSD» do lobby caiu num pico de carga (os quadros lentos eram de desenho, não de script).
+O `strace` de 40 s: antes, 279 `fdatasync` no fio principal; depois, nenhum no fio principal e 37 nos dois fios do
+gravador. Morto por sinal no meio da sessão, o arquivo termina numa linha inteira, sem nada cortado.
+
+**A prova de quadro (D06), partida de 3, cache quente:** a fase de jogo passou de 498, 776 e 34 quadros acima de 25 ms
+(S01_J01, A Prova e o molde) para 19, 37 e 6, com o p99 de 103, 72 e 236 ms para 20, 22 e 21 ms. Ela ainda reprova,
+pelas travadas de D02 a D05 e por um quadro de 2,5 s na S01_J01 sem dono medido. Os números estão em
+`.cache/provas/quadro-d01-{antes,depois}/`.

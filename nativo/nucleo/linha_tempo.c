@@ -11,15 +11,10 @@ void lt_abrir(LinhaTempo *lt, const char *caminho, Uint64 inicio_ns) {
   SDL_memset(lt, 0, sizeof(*lt));
   lt->inicio_ns = inicio_ns;
   lt_t_musica(-1.0);
-  if (caminho && caminho[0])
-    lt->arq = SDL_IOFromFile(caminho, "w");
+  grav_abrir(&lt->grav, caminho, "forja-linha");
 }
 
-void lt_fechar(LinhaTempo *lt) {
-  if (lt->arq)
-    SDL_CloseIO(lt->arq);
-  lt->arq = NULL;
-}
+void lt_fechar(LinhaTempo *lt) { grav_fechar(&lt->grav); }
 
 void ev_iniciar(Evento *e, const LinhaTempo *lt, const char *tipo, int jogador) {
   tb_iniciar(&e->b);
@@ -112,10 +107,7 @@ void ev_fim(Evento *e, LinhaTempo *lt) {
   tb_texto(&e->b, "}\n");
   if (!e->b.falhou && e->b.dados) {
     mascara_mac(e->b.dados);
-    if (lt->arq) {
-      SDL_WriteIO(lt->arq, e->b.dados, e->b.tam);
-      SDL_FlushIO(lt->arq);
-    }
+    grav_escrever(&lt->grav, e->b.dados, e->b.tam);
     lt->eventos++;
   }
   tb_liberar(&e->b);

@@ -3,10 +3,12 @@
 
 #include <SDL3/SDL.h>
 
+#include "gravador.h"
+
 #define REG_MEMORIA 64
 
 typedef struct Registro {
-  SDL_IOStream *arq;
+  Gravador grav;
   char linhas[REG_MEMORIA][160];
   int prox, total;
   Uint64 inicio_ns;
