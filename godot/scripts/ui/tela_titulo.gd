@@ -74,14 +74,18 @@ func _etiqueta(et: Rect2) -> void:
 	var inicio := rr.position + Vector2(338, 296)
 	var w := _girado(c, INCLINACAO, inicio, FRASE, fm, 52, Tema.SECAO[0])
 	draw_set_transform(c, deg_to_rad(INCLINACAO), Vector2.ONE)
+	sublinhado(self, inicio, w)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+static func sublinhado(ci: CanvasItem, inicio: Vector2, w: float) -> void:
 	var falha := 0.63
 	for trecho in [[0.0, falha], [falha + 0.035, 1.0]]:
 		var pts := PackedVector2Array()
 		for i in 9:
 			var k := lerpf(trecho[0], trecho[1], float(i) / 8.0)
 			pts.append(inicio + Vector2(-6.0 + k * (w + 14.0), 16.0 - 5.0 * k + 2.0 * sin(k * PI)))
-		draw_polyline(pts, Tema.SECAO[0], 4.0, true)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		ci.draw_polyline(pts, Tema.SECAO[0], 4.0, true)
 
 
 func _draw() -> void:
