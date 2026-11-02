@@ -42,3 +42,30 @@ qualquer aparelho, não desta noite.
 
 - Prancha antes e depois do título e da introdução, na GPU, sem `--fixed-fps`.
 - As provas da G01 e `scripts/ci-local.sh --rapido` verdes.
+
+## O que se fez
+
+- **O título é o gravador visto de cima** (`tela_titulo.gd`), vazando da tela à direita e embaixo, com a alça. A fita
+  está na tampa transparente, com a etiqueta da G19 e o logo como adesivo num retângulo fixo, que a G20 troca. Ao lado:
+  o alto-falante, o VU, a luz do REC e o contador de três casas.
+- **O convite está na fita:** seis teclas de verdade, e uma tira de fita crepe sobre REC e PLAY com «Botão ✕ (Gravar)»
+  escrito à mão. Não há botão de menu. O ✕ afunda as duas teclas e a fita no mesmo quadro do clunk; a luz do REC
+  acende; os carretéis giram; o contador sai de 000. A luz do controle pisca no vermelho do REC (`main.gd`). O corte
+  espera o tempo 1, como antes.
+- **O REC e o aviso:** o vermelho da caneta da etiqueta é o vermelho do REC (`Tema.SECAO[0]`, sem token novo). O
+  contador em 000 e o carretel cheio dizem que a fita está virgem: esta noite se grava; o aviso vale para depois.
+- **As quatro armaduras** (`tela_intro.gd`, `neon.gdshader`): o aro de cada pedestal é o VU da nota. Fica apagado e
+  sobe em quatro semicolcheias na batida antes da martelada; ao acender, brilha 3,0 e assenta em 1,5. A câmera conta
+  os quatro: chega ao P1 e anda de pedestal em pedestal, num travelling de 1,25 batida, até o P4. Depois recua para os
+  quatro na volta da música. As batidas, as notas e as marteladas da G01 não mudaram.
+- **A prova** (`prova_do_jogo.gd`) agora confere também:
+  - REC e PLAY no mesmo quadro;
+  - a luz do controle no vermelho do REC;
+  - o aro apagado, subindo e cheio;
+  - a câmera no pedestal de quem acende.
+- **Os documentos:** a G01, o [01](../arte/01-cinema.md), o [06](../06-telas-e-fluxo.md) e o
+  [README da arte](../arte/README.md) dizem o gravador.
+- **Fica fora:**
+  - A câmera 3D do título, com o push-in e o foco, continua rodando atrás do gravador, que cobre a tela.
+  - Sem controle, a fita crepe diz «✕ (Jogar no teclado)», que é a dica de antes. Não deu para fotografar, porque a
+    caixa não tem o módulo.

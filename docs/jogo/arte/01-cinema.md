@@ -42,7 +42,7 @@ Sensor full frame (24 mm de altura). FOV vertical = 2·atan(12/f).
 | 40 mm | 33,4° | o padrão do jogo de hoje |
 | 50 mm | 27,0° | a montagem, a dupla, o vencedor |
 | 65 mm | 20,9° | o cartão |
-| 85 mm | 16,1° | o título, os insertos, os créditos |
+| 85 mm | 16,1° | os insertos, os créditos |
 | 100 mm | 13,7° | o close do último colocado |
 | 135 mm | 10,2° | nunca (achata demais a cena de sofá) |
 
@@ -50,7 +50,7 @@ Sensor full frame (24 mm de altura). FOV vertical = 2·atan(12/f).
 
 | momento | plano | lente | altura e ângulo | movimento | como entra e sai |
 | --- | --- | --- | --- | --- | --- |
-| título | o cassete na mesa, a forja atrás fora de foco | 85 mm | à altura da mesa, frontal | push-in de 3 % em 8 compassos, e recomeça | entra no fade do PLAY; sai em corte seco no tempo 1 depois do ✕ |
+| título | o gravador visto de cima, a fita na tampa, REC e PLAY sob a fita crepe | sem lente | 2D, de cima | parado; o VU acompanha a trilha | sai em corte seco no tempo 1 depois do ✕ |
 | montagem | os quatro lugares lado a lado, um por coluna de 480 px | 50 mm | à altura do peito, frontal | parado | entra em corte; quando todos estão prontos, corte para o plano dos prontos |
 | os prontos | os quatro cavaleiros vistos de baixo | 85 mm | baixo, contra-plongée de 10° | travelling lateral pelos quatro, 1 compasso por cavaleiro | sai em corte para o salão |
 | salão | a forja inteira, os portões das seções | 35 mm | alto, 3/4 | deriva lenta de 2 % em 16 compassos | entra em corte; sai na cortina da entrada |
@@ -229,9 +229,9 @@ no BPM da tela.
 
 | # | momento | plano | lente | duração | som | háptica | texto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | título | o cassete na mesa | 85 mm | até o ✕ | trilha do título, 115 BPM | nada | o logo; "Botão ✕ (Gravar)" |
-| 2 | PLAY | o cassete entra no deck | 85 mm | 4 batidas | `fx_play` | clique no controle de quem apertou | o contador em 0:00:00 |
-| 3 | a introdução (G01) | a bigorna, depois os pedestais | 35 mm | 25 s | vento, bigorna por lugar | uma martelada por lugar, ao acender | nenhum |
+| 1 | título | o gravador visto de cima | sem lente | até o ✕ | trilha do título, 115 BPM | nada | o logo; "Botão ✕ (Gravar)" na fita crepe |
+| 2 | PLAY | o ✕ afunda REC e PLAY juntos; a luz do REC acende | sem lente | 4 batidas | `fx_play` | o motor no controle de quem apertou, e a luz dele pisca no vermelho do REC | o contador sai de 000 |
+| 3 | a introdução (G01) | a bigorna; a câmera conta os quatro, um pedestal por vez, e recua para os quatro | 35 mm | 25 s | vento, bigorna por lugar | uma martelada por lugar, ao acender | nenhum |
 | 4 | montagem | quatro colunas | 50 mm | até todos prontos | trilha da construção, 120 BPM | o tique de cada troca de peça | as partes, os stats, o nome |
 | 5 | os prontos | travelling pelos quatro | 85 mm | 4 compassos | o acorde da Forja, uma nota por cavaleiro | o batimento no controle de cada um, na vez dele | o nome de cada um na cor dele |
 | 6 | salão | a forja inteira | 35 mm | até alguém escolher | trilha do salão, 110 BPM | nada | o nome do portão sob o cursor |
