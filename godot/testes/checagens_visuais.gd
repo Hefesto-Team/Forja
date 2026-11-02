@@ -10,7 +10,6 @@ const VAZIA_FRACAO := 0.97
 const VAZIA_NIVEIS := 8
 const CONTRASTE_MIN := 3.0
 const SOBREPOSICAO_MIN := 0.10
-const FPS_AVISO := 55.0
 const PQ_L := 96
 const PQ_A := 54
 
@@ -197,8 +196,9 @@ static func comeca_com_maiuscula(s: String) -> bool:
 static func desempenho(eventos: Array) -> Array:
 	var avisos: Array = []
 	for e in eventos:
-		if str(e.get("tipo", "")) == "desempenho" and float(e.get("fps_min", 999.0)) < FPS_AVISO:
-			avisos.append("%s: mínimo de %.0f quadros por segundo, média de %.0f" % [e.get("slot", "?"), float(e.fps_min), float(e.get("fps_media", 0.0))])
+		if str(e.get("tipo", "")) == "desempenho" and float(e.get("pior_ms", 0.0)) > float(e.get("teto_ms", Quadros.TETO_MS)):
+			avisos.append("%s: o pior quadro levou %.0f ms (o teto é %.0f), p99 de %.0f ms" % [Quadros.rotulo(e), float(e.pior_ms),
+				float(e.get("teto_ms", Quadros.TETO_MS)), float(e.get("p99_ms", 0.0))])
 	return avisos
 
 
