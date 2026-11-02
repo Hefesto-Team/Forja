@@ -18,6 +18,11 @@ const TOM_ENROSCADO := 0.94
 const ROLAGEM := 6.0
 const LENTE := 35.0
 const LENTE_NO_AUGE := 18.0
+const BRILHO_DO_ARO := 1.5
+const ARO_NO_ACENDER := 3.0
+const SOBE_O_VU := 4
+const CONTA := NOS_PEDESTAIS
+const RECUA := 34.0
 
 var t := 0.0
 var acabou := false
@@ -61,6 +66,7 @@ func comecar(sala: Salao, bonecos: Array) -> void:
 		p.animar("static")
 		p.cabeca(false)
 		p.acender(0.0)
+		_aro(l, 0.0, BRILHO_DO_ARO)
 	_texto_do_mundo(false)
 	queue_redraw()
 
@@ -75,6 +81,8 @@ func terminar() -> void:
 		p.cabeca(true)
 		p.acender(1.0)
 		p.animar("idle")
+	for l in 4:
+		_aro(l, 1.0, BRILHO_DO_ARO)
 	_texto_do_mundo(true)
 	_estatica = 0.0
 	queue_redraw()
@@ -177,12 +185,41 @@ func quadro(dt: float) -> void:
 		var p: ForjaPlayer = jogadores[l]
 		if t >= ACENDE[l]:
 			p.acender(clampf((t - ACENDE[l]) / ACENDER_S, 0.0, 1.0))
+		_aro(l, vu_do_aro(l, t), brilho_do_aro(l, t))
 	if b >= VOLTA and not _voltou:
 		_voltou = true
 		musica_do_titulo_volta.emit()
 	if t >= DURACAO:
 		acabou = true
 	queue_redraw()
+
+
+static func vu_do_aro(l: int, agora: float) -> float:
+	var desde: float = (agora - ACENDE[l]) / BATIDA_S + 1.0
+	if desde < 0.0:
+		return 0.0
+	return minf(1.0, floorf(desde * SOBE_O_VU + 1.0) / SOBE_O_VU)
+
+
+static func brilho_do_aro(l: int, agora: float) -> float:
+	if agora < ACENDE[l]:
+		return BRILHO_DO_ARO
+	var k := clampf((agora - ACENDE[l]) / BATIDA_S, 0.0, 1.0)
+	return lerpf(ARO_NO_ACENDER, BRILHO_DO_ARO, 1.0 - pow(1.0 - k, 3.0))
+
+
+func aro(l: int) -> ShaderMaterial:
+	if salao == null or salao.pedestais_no == null:
+		return null
+	var no := salao.pedestais_no.get_node_or_null("Aro%d" % l)
+	return no.material as ShaderMaterial if no is CSGShape3D else null
+
+
+func _aro(l: int, parte: float, energia: float) -> void:
+	var m := aro(l)
+	if m:
+		m.set_shader_parameter("parte", parte)
+		m.set_shader_parameter("energia", energia)
 
 
 func _acender_a_armadura(l: int) -> void:
@@ -211,8 +248,37 @@ func pose_da_camera() -> Array:
 		b = salao.bigorna.global_position
 	var bigorna := [b + Vector3(3.2, 2.2, 4.2), b + Vector3(0, 1.2, 0)]
 	var pedestais := [Vector3(0, 2.9, 14.2), Vector3(0, 0.55, 4.4)]
-	var k := entra_sai((batidas() - ESCURO) / (NOS_PEDESTAIS - ESCURO))
-	return [bigorna[0].lerp(pedestais[0], k), bigorna[1].lerp(pedestais[1], k)]
+	var bt := batidas()
+	if bt < ESCURO:
+		return bigorna
+	if bt >= VOLTA:
+		return pedestais
+	var lugar := _lugar_da_camera(0)
+	if bt < NOS_PEDESTAIS:
+		var k := entra_sai((bt - ESCURO) / (NOS_PEDESTAIS - 2.0 - ESCURO))
+		return [bigorna[0].lerp(lugar[0], k), bigorna[1].lerp(lugar[1], k)]
+	if bt >= RECUA:
+		var quarto := _lugar_da_camera(3)
+		var k := entra_sai((bt - RECUA) / (VOLTA - RECUA))
+		return [quarto[0].lerp(pedestais[0], k), quarto[1].lerp(pedestais[1], k)]
+	var de := clampi(int((bt - NOS_PEDESTAIS) / 3.0), 0, 3)
+	var ate := mini(de + 1, 3)
+	var k := entra_sai((bt - NOS_PEDESTAIS - de * 3.0 - 0.25) / 1.25)
+	var a := _lugar_da_camera(de)
+	var b2 := _lugar_da_camera(ate)
+	return [a[0].lerp(b2[0], k), a[1].lerp(b2[1], k)]
+
+
+func _lugar_da_camera(l: int) -> Array:
+	var p := Vector3(-4.2 + l * 2.8, 0.0, 4.4)
+	if salao and l < salao.pedestais.size():
+		p = salao.pedestais[l] - Vector3(0, 0.32, 0)
+	return [p + Vector3(0.6, 2.05, 4.1), p + Vector3(0, 0.95, 0)]
+
+
+func firmeza() -> float:
+	var bt := batidas()
+	return 6.0 if bt >= CONTA and bt < VOLTA else 1.2
 
 
 func _draw() -> void:
