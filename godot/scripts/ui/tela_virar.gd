@@ -168,9 +168,9 @@ func _etiqueta(face: String) -> void:
 			draw_line(Vector2(e.position.x + 40, y), Vector2(e.end.x - 40, y), Tema.ETIQUETA_SOMBRA, 3.0)
 		return
 	draw_texture_rect(Desenho.LOGO, Rect2(e.position + Vector2(48, 100), Vector2(180, 180)), false)
-	Desenho.texto(self, e.position + Vector2(268, 200), "A Forja", Tema.bungee(), 96, Tema.TINTA)
+	Desenho.texto(self, e.position + Vector2(268, 200), "A Forja", Tema.marcador(), 96, Tema.TINTA)
 	draw_line(e.position + Vector2(268, 236), e.position + Vector2(e.size.x - 48, 236), Tema.ETIQUETA_SOMBRA, 3.0)
-	Desenho.texto(self, e.position + Vector2(268, 300), "Nove salas, quatro cavaleiros", Tema.marcador(), 40, Tema.TINTA)
+	Desenho.texto(self, e.position + Vector2(268, 304), TelaTitulo.FRASE, Tema.marcador(), 52, Tema.SECAO[0])
 
 
 func _desenhar_caneta() -> void:

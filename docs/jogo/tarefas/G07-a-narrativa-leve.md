@@ -169,7 +169,7 @@ dois usarem:
 | o mostrador | um quadrado de 40 × 40 em (100, 72) e «STOP» em (156, 62); à direita, «SP  H:MM:SS» alinhado em x 1820, y 62; VT323 60, `Color(Tema.ETIQUETA, 0.9)` |
 | o contador | o tempo real da noite, parado: `(fim_ms − play_ms) / 1000`, `"%d:%02d:%02d"`; `fim_ms` é o `Time.get_ticks_msec()` do auto-stop; com `play_ms < 0`, conta do `_ready` do main |
 | os carretéis | parados (`giro` 0); a fita toda no da direita: `esquerda` 0,0, `direita` 0,95 |
-| a linha da etiqueta | a data no lugar de «Nove salas, quatro cavaleiros», Permanent Marker 40, `TINTA`, escrita por recorte em 400 ms: `"%d %s %d" % [dia, Traducoes.traduzir(MES[mes − 1]), ano]`, `MES := ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]` |
+| a linha da etiqueta | a data no lugar de «Não grava por cima!», Permanent Marker 40, `TINTA`, escrita por recorte em 400 ms: `"%d %s %d" % [dia, Traducoes.traduzir(MES[mes − 1]), ano]`, `MES := ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]` |
 | as saídas | duas caixas `Desenho.caixa` `ETIQUETA` raio 14: `Rect2(520, 920, 520, 82)` com `dica("cruz", "Gravar outra noite", true)` e `Rect2(1100, 920, 300, 82)` com `dica("circulo", "Ejetar", true)`, Archivo 700 44, `TINTA` |
 
 A ordem, a partir do começo do cross-fade (t = 0):
