@@ -3452,6 +3452,32 @@ func _prova_do_cavaleiro() -> void:
 		ocupados[l] = {"cabeca": pm.pecas[0], "superior": pm.pecas[1], "inferior": pm.pecas[2], "nome": pm.nome}
 	_esperar(cabecas.size() == 4 and arqs.size() == 4, "os quatro pré-montados: cabeças e arquétipos diferentes (%s)" % [ocupados])
 	_esperar(Time.get_ticks_msec() - t0 < 2000, "os quatro pré-montados em menos de 2 s (%d ms)" % (Time.get_ticks_msec() - t0))
+	var semente_antes: int = Forja.semente
+	Forja.semente = 6
+	var da_willow := {}
+	var ocupados_w := {}
+	for l in 4:
+		var pw := Cavaleiro.pre_montado(l, ocupados_w)
+		for peca_w in pw.pecas:
+			if peca_w in Cavaleiro.ELENCO:
+				da_willow[peca_w] = true
+		ocupados_w[l] = {"cabeca": pw.pecas[0], "superior": pw.pecas[1], "inferior": pw.pecas[2], "nome": pw.nome}
+	_esperar(da_willow.size() == 4, "G18b: na semente 6, o pré-montado dos quatro lugares sai com a bruxa, a múmia, o esqueleto e o zumbi (%s)" % [da_willow.keys()])
+	Forja.semente = semente_antes
+	var sorteados := {}
+	var sorteio_ok := true
+	for semente_s in range(1, 41):
+		var rng_s := RandomNumberGenerator.new()
+		rng_s.seed = semente_s
+		var cs: Array = jogo.lobby._corpo_sorteado(3, rng_s)
+		var outras: Array = []
+		for c_o in jogo.lobby._ocupados(3).values():
+			outras.append(str(c_o.get("cabeca", "")))
+		sorteio_ok = sorteio_ok and Cavaleiro.corpo(cs).valido and not (cs[0] in outras)
+		for peca_s in cs:
+			if peca_s in Cavaleiro.ELENCO:
+				sorteados[peca_s] = true
+	_esperar(sorteados.size() == 4 and sorteio_ok, "G18b: o sorteio (△) nas sementes 1 a 40 também sai com os quatro da Willow, sempre válido e sem repetir a cabeça de outro (%s)" % [sorteados.keys()])
 	var p := ForjaPlayer.new()
 	add_child(p)
 	p.montar(0)

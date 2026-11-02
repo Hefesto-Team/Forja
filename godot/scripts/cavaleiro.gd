@@ -167,10 +167,10 @@ static func alcancaveis(st: Array) -> Array:
 	return v
 
 
-static func troca_da_liga(personagens: Array, id: String) -> Dictionary:
+static func troca_da_liga(personagens: Array, id: String, cabecas_vetadas := []) -> Dictionary:
 	for k in 3:
 		for nova in PERFIS:
-			if nova == personagens[k]:
+			if nova == personagens[k] or (k == 0 and nova in cabecas_vetadas):
 				continue
 			var t := personagens.duplicate()
 			t[k] = nova
@@ -209,11 +209,11 @@ static func pre_montado(lugar: int, ocupados: Dictionary, travado := {}) -> Dict
 			arqs_dos_outros.append(str(co.arquetipo.id))
 	var unica := regra("cabeca_unica_na_mesa") == "sim"
 	var candidatos: Array = []
-	for a in [travado[0]] if travado.has(0) else PERFIS:
+	for a in [travado[0]] if travado.has(0) else PERSONAGENS:
 		if unica and a in cabecas_dos_outros:
 			continue
-		for b in [travado[1]] if travado.has(1) else PERFIS:
-			for c in [travado[2]] if travado.has(2) else PERFIS:
+		for b in [travado[1]] if travado.has(1) else PERSONAGENS:
+			for c in [travado[2]] if travado.has(2) else PERSONAGENS:
 				for id in ITENS:
 					if travado.has("item") and travado["item"] != id:
 						continue
@@ -237,7 +237,7 @@ static func pre_montado(lugar: int, ocupados: Dictionary, travado := {}) -> Dict
 			if nivel >= 4:
 				if not coerente(str(cand[3]), co.stats) or no_corpo(str(cand[3]), co.stats) != "alcanca":
 					continue
-				troca = troca_da_liga(pc, str(cand[3]))
+				troca = troca_da_liga(pc, str(cand[3]), cabecas_dos_outros if unica else [])
 				if troca.is_empty():
 					continue
 			return {"pecas": pc, "item": cand[3], "nome": _nome(rng, co.arquetipo, nomes_dos_outros), "troca": troca}
