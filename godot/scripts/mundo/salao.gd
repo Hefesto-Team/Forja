@@ -102,7 +102,7 @@ func willow(nome: String, pos: Vector3, rot_y := 0.0, escala := 1.0) -> Node3D:
 	var n: Node3D = cena.instantiate()
 	if _mat_willow == null:
 		_mat_willow = StandardMaterial3D.new()
-		_mat_willow.albedo_texture = Pintura.textura(WILLOW_ATLAS, "objeto")
+		_mat_willow.albedo_texture = Pintura.textura(WILLOW_ATLAS, "objeto", "", Tema.MUDO)
 		_mat_willow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		_mat_willow.roughness = 0.8
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
@@ -505,8 +505,8 @@ func _enfeites() -> void:
 	willow("Witch_Cauldron_Large_01", Vector3(-8.2, 0, -7.0), 0.4, 3.0)
 	willow("Witch_Cauldron_Small_01", Vector3(8.9, 0, -7.3), 1.1, 3.0)
 	willow("Witch_Cauldron_Medium_01", Vector3(7.1, 0, 6.5), 2.0, 3.0)
-	willow("Witch_Broom_Set_01", Vector3(-7.2, 0, -7.9), 0.3, 2.0).rotation.x = -0.25
-	willow("Witch_Broom_Set_03", Vector3(7.6, 0, -7.9), -0.3, 2.0).rotation.x = -0.25
+	willow("Witch_Broom_Set_01", Vector3(-6.3, 0, -6.6), 0.3, 2.0).rotation.x = -0.25
+	willow("Witch_Broom_Set_03", Vector3(6.3, 0, -6.6), -0.3, 2.0).rotation.x = -0.25
 
 
 func portao_perto(pos: Vector3, alcance := 2.4) -> String:
