@@ -231,7 +231,7 @@ no BPM da tela.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | título | o cassete na mesa | 85 mm | até o ✕ | trilha do título, 115 BPM | nada | o logo; "Botão ✕ (Gravar)" |
 | 2 | PLAY | o cassete entra no deck | 85 mm | 4 batidas | `fx_play` | clique no controle de quem apertou | o contador em 0:00:00 |
-| 3 | a introdução (G01) | a bigorna, depois os pedestais | 35 mm | 24 s | vento, bigorna por lugar | uma martelada por lugar, ao acender | nenhum |
+| 3 | a introdução (G01) | a bigorna, depois os pedestais | 35 mm | 25 s | vento, bigorna por lugar | uma martelada por lugar, ao acender | nenhum |
 | 4 | montagem | quatro colunas | 50 mm | até todos prontos | trilha da construção, 120 BPM | o tique de cada troca de peça | as partes, os stats, o nome |
 | 5 | os prontos | travelling pelos quatro | 85 mm | 4 compassos | o acorde da Forja, uma nota por cavaleiro | o batimento no controle de cada um, na vez dele | o nome de cada um na cor dele |
 | 6 | salão | a forja inteira | 35 mm | até alguém escolher | trilha do salão, 110 BPM | nada | o nome do portão sob o cursor |

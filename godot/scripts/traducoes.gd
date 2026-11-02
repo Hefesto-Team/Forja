@@ -288,7 +288,6 @@ const EN := {
 	"Bata!": "Strike!",
 	"Nenhum controle encontrado": "No controller found",
 	"Jogar no teclado": "Play on the keyboard",
-	"Nove salas, quatro cavaleiros": "Nine rooms, four knights",
 	"Boneco": "Figure",
 	"Arma": "Weapon",
 	"Arma ou amuleto": "Weapon or charm",
@@ -407,6 +406,7 @@ const EN := {
 	"A forja canta de novo.": "The forge sings again.",
 	"Cedo": "Early",
 	"Tarde": "Late",
+	"Não grava por cima!": "Don't tape over this!",
 }
 
 const EN_PADROES := [

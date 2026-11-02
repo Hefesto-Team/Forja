@@ -6,7 +6,7 @@
 
 Ela: «as pessoas precisam ter prazer no início do jogo». Hoje o título fala de
 módulo e de USB e cai direto no lobby. Ele vira a fita da noite no deck, com o
-PLAY que se ouve e se sente na mão, e uma introdução de 24 s sem uma palavra; o
+PLAY que se ouve e se sente na mão, e uma introdução de 25 s sem uma palavra; o
 robô passa por esse começo apertando botões, como uma pessoa.
 
 ## Ler antes
@@ -35,7 +35,7 @@ robô passa por esse começo apertando botões, como uma pessoa.
 ## Como se joga
 
 Não se aplica como minigame. O fluxo: **título → PLAY (4 batidas) →
-introdução (só na primeira vez da sessão, 24 s) → construção** (o estado
+introdução (só na primeira vez da sessão, 25 s) → construção** (o estado
 `"lobby"`, que a G02 transforma na construção). No título, ✕ ou Options de
 qualquer controle dá o PLAY; △ abre os créditos. Na introdução, qualquer
 botão (✕ ○ □ △ Options) a pula, depois de 0,5 s. Sem controle, Enter joga no
@@ -51,8 +51,8 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
 | --- | --- | --- | --- | --- | --- |
 | título | a forja atrás, fora de foco, sob o cassete desenhado em 2D | 85 mm | `[B + Vector3(0, 1.0, 9.0), B + Vector3(0, 1.0, 0)]` | push-in de 3 % da distância em 8 compassos (16,7 s), `ENTRA_SAI`, e recomeça | sai no PLAY |
 | PLAY | o mesmo plano; o cassete 2D desce para o deck | 85 mm | o mesmo | o cassete anda +720 px em y em 4 batidas (2087 ms), `ENTRA` (`TRANS_CUBIC`, `EASE_IN`) | corte seco no primeiro tempo 1 depois das 4 batidas |
-| introdução 0–9 s | a bigorna | 35 mm | `[B + Vector3(3.2, 2.2, 4.2), B + Vector3(0, 1.2, 0)]` | parado | — |
-| introdução 9–24 s | os quatro pedestais | 35 mm | `[Vector3(0, 2.4, 11.0), Vector3(0, 1.0, 4.4)]` | a câmera anda até lá em 2 compassos, `ENTRA_SAI` | corte seco para a construção no tempo 1 |
+| introdução 0–8,35 s (batidas 0–16) | a bigorna | 35 mm | `[B + Vector3(3.2, 2.2, 4.2), B + Vector3(0, 1.2, 0)]` | parado | — |
+| introdução 8,35–25,04 s (batidas 16–48) | os quatro pedestais | 35 mm | `[Vector3(0, 2.4, 11.0), Vector3(0, 1.0, 4.4)]` | a câmera anda até lá em 2 compassos, `ENTRA_SAI`, e chega na batida 24 com a primeira martelada | corte seco para a construção no tempo 1 |
 
 - **O foco do título:** `camera.attributes = CameraAttributesPractical` com
   `dof_blur_far_enabled = true`, `dof_blur_far_distance` 3,0 m,
@@ -73,7 +73,7 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
 | a etiqueta | `Rect2(456, 218, 1008, 360)` | `Tema.ETIQUETA` raio 12; tarja `Tema.SECAO[0]` de 18 px em y +26, filete `Tema.SECAO[3]` de 6 px em y +50 |
 | o logo | `Rect2(492, 294, 260, 260)` | `Desenho.LOGO` |
 | o nome | «A FORJA» em (786, 322) | Bungee 128 em `Tema.TINTA`, com o eco em (796, 332) em `Color(Tema.SECAO[0], 0.9)` |
-| a linha | «Nove salas, quatro cavaleiros» em (794, 486) | Permanent Marker 40, `Tema.TINTA` |
+| a linha | «Não grava por cima!» (a G19) | Permanent Marker 52, `Tema.SECAO[0]`, sublinhada |
 | a janela | `Rect2(660, 612, 600, 170)` | `Tema.JANELA` raio 22, borda 3 `Tema.GRAFITE`; dois carretéis de raio 70 em x +140 e +460 (`Desenho.carretel`, fita 0,95 e 0,30), girando 90°/batida, `RETA` |
 | o pé | trapézio de (630, 860)-(690, 780)-(1230, 780)-(1290, 860) | `Tema.CASCO_ALTO`; quatro furos de raio 14 em `Tema.JANELA` |
 | o botão | `Rect2(760, 920, 400, 82)` | `Desenho.caixa` `Tema.ETIQUETA` raio 14; o halo `grow(10)` em `Color(Tema.ETIQUETA, 0.12 + 0.18 * pulso)`; a dica de ✕ «Gravar» em Archivo 700 de 44 px, `Tema.TINTA` |
@@ -86,13 +86,15 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
   `_ready()` do main.
 - **A introdução** (`TelaIntro`, **sem nenhum texto**):
 
-| tempo (s) | o que acontece |
+A linha do tempo anda na grade de 115 BPM (`BATIDA_S = 60/115`); `t = 0` é o tempo 1 do corte do PLAY.
+
+| batida (s) | o que acontece |
 | --- | --- |
-| 0 – 4 | a forja acesa na batida (`salao.pulso`, como no título) |
-| 4 – 9 | a Dissonância: `salao.apagado` sobe de 0 a 1 em 5 s, `ENTRA_SAI` (tochas e forja apagam); a estática cresce de 0 a 1 |
-| 9 – 12 | escuro; a estática baixa para 0,35; a câmera vai aos pedestais |
-| 12 – 19 | as quatro armaduras vazias nos pedestais: visíveis, sem cabeça (`cabeca(false)`), na animação `"static"`, apagadas (`acender(0.0)`). Aos 12,5 / 14,0 / 15,5 / 17,0 s, a do P1, P2, P3, P4 acende: `acender(1.0)` em 4 quadros, 24 faíscas `Efeitos.faiscas(salao, pos + Vector3(0, 1.6, 0), Tema.JOGADOR[l], 24, 0.8)` (8 com o movimento reduzido: `not Opcoes.tremor` hoje, `Opcoes.movimento == 1` depois da G16) |
-| 19 – 24 | a forja reacende: `salao.apagado` desce a 0 em 2 s; a estática some; aos 24,0 s, `acabou = true` |
+| 0 – 8 (0 – 4,17) | a forja acesa na batida (`salao.pulso`, como no título); na batida 7 a música arrasta (`pitch_scale` de 1,0 a 0,94 em 1 batida) |
+| 8 – 16 (4,17 – 8,35) | a Dissonância, a fita enroscando: na batida 8 a música cala, o rasgo longo (`rasgo` 0,6, `aberracao` 8,0 no pós do mundo; sobe em 1 batida, desce em 2) e o roll de 6° (2 batidas, volta em 1); sem rasgo com o piscar desligado, sem rasgo nem roll com o movimento reduzido; `salao.apagado` sobe de 0 a 1, `ENTRA_SAI`; a estática cresce de 0 a 1 |
+| 16 – 24 (8,35 – 12,52) | escuro; a estática baixa para 0,35 em 6 batidas; a câmera vai aos pedestais e chega na 24 |
+| 24 – 36 (12,52 – 18,78) | as quatro armaduras vazias nos pedestais: visíveis, sem cabeça (`cabeca(false)`), na animação `"static"`, apagadas (`acender(0.0)`). Nas batidas 24 / 27 / 30 / 33 (12,52 / 14,09 / 15,65 / 17,22 s), a do P1, P2, P3, P4 acende: `acender(1.0)` em 4 quadros, 24 faíscas `Efeitos.faiscas(salao, pos + Vector3(0, 1.6, 0), Tema.JOGADOR[l], 24, 0.8)` (8 com o movimento reduzido) |
+| 36 – 48 (18,78 – 25,04) | a forja reacende: `salao.apagado` desce a 0 em 4 batidas; a estática some; na batida 48, `acabou = true` |
 
   A estática, em `_draw()`: `RandomNumberGenerator` com
   `seed = int(t * 24.0)`; `int(60 * densidade)` faixas
@@ -111,10 +113,10 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
 | o título e a introdução, de fundo | `mus_titulo` (`MUS_TELA_TITULO`, 115 BPM, Dó menor); enquanto não existe, a reserva `sint_trilha` com `FAIXAS["titulo"] = [60, 115, 1]` | TV | o da `Musica` (−9 dB) |
 | qualquer botão de um controle com lugar, no título | `pio_p{lugar+1}_{intervalo}` (humano `segunda`, orc `quinta_baixo`) | TV e o alto-falante do dono | −12 dB |
 | o PLAY | `fx_play` | TV | −6 dB |
-| introdução 4,0 s e 6,5 s | `sint_vento` (`Som.tocar("vento")`) | TV | 0 dB |
+| introdução, batidas 8 e 12 | `sint_vento` (`Som.tocar("vento")`) | TV | 0 dB |
 | introdução, cada armadura que acende | `sint_bigorna` (`Som.tocar("bigorna", null, 0.0, tom)`), o tom do lugar: P1 1,0 (Dó), P2 1,1225 (Ré), P3 1,3348 (Fá), P4 1,4983 (Sol) | TV | 0 dB |
-| introdução 4,0 s | a música cala (`Musica.calar()`) | — | — |
-| introdução 19,0 s | a música do título volta | TV | — |
+| introdução, batida 8 | a música cala (`Musica.calar()`) | — | — |
+| introdução, batida 36 | a música do título volta | TV | — |
 
 **Como o som chega ao jogo.** O encanamento, igual nas fichas G09, G11, G12
 e G16 (se outra ficha já fez a mudança em `som.gd`, usar a dela sem mudar):
@@ -319,7 +321,7 @@ botões no controle simulado (`Forja.robo_apertar`):
 | estado | o robô |
 | --- | --- |
 | `titulo` | espera 3,0 s e aperta ✕ no primeiro lugar com controle conectado (`Forja.lugar(l).get("conectado", false)`) |
-| `intro` | nada: a introdução acaba sozinha em 24 s |
+| `intro` | nada: a introdução acaba sozinha em 25 s |
 | `lobby` | a cada 0,6 s, aperta ✕ em cada lugar com controle que ainda não está pronto (a G02 troca este ramo pelo robô da construção) |
 
 ## Passos
@@ -385,7 +387,7 @@ botões no controle simulado (`Forja.robo_apertar`):
    aberto. Nenhum outro `Forja.robo` entra no main.
 9. **`traducoes.gd`:** se faltar, `"Nenhum controle encontrado": "No controller found"`,
    `"Jogar no teclado": "Play on the keyboard"`, `"Gravar": "Record"`,
-   `"Créditos": "Credits"`, `"Nove salas, quatro cavaleiros": "Nine rooms, four knights"`.
+   `"Créditos": "Credits"`, `"Não grava por cima!": "Don't tape over this!"`.
    «A FORJA» é nome próprio: não traduz.
 10. **As provas e as fotos** (Provas).
 
@@ -428,7 +430,7 @@ botões no controle simulado (`Forja.robo_apertar`):
 
 Alguém que nunca viu o jogo liga, vê o cassete com a forja pulsando atrás,
 aperta ✕, ouve o pio e o PLAY e sente o motor da fita na mão, vê o cassete
-afundar e a introdução de 24 s sem uma palavra (ou a pula com qualquer botão)
+afundar e a introdução de 25 s sem uma palavra (ou a pula com qualquer botão)
 e chega à construção; `--simular=4 --robo` faz o mesmo caminho sozinho, e a
 prova mede o pio, o PLAY e as quatro marteladas nos controles certos.
 
@@ -548,8 +550,8 @@ feat: o título é a fita no deck, o PLAY na mão de quem apertou e a introduç�
   `Forja.sentir(l, "toque")`). △ abre os créditos. O controle sem lugar que aperta ✕ ou Options se senta na hora
   (`Forja.entrar`, registro «P%d entrou»), e o título acha de novo o alto-falante de cada controle a cada lugar que se ocupa
   (`Forja.som_preparar`), porque o módulo só acha o som de quem já ocupa o lugar; `Forja.som_encerrar` ao sair.
-- **A introdução** (`ui/tela_intro.gd`, novo, estado `"intro"`): 24 s sem uma palavra, a Dissonância que apaga a forja, a estática,
-  as quatro armaduras que acendem aos 12,5, 14, 15,5 e 17 s, cada uma com a nota do lugar e uma martelada na mão do dono
+- **A introdução** (`ui/tela_intro.gd`, novo, estado `"intro"`): 25 s sem uma palavra, a Dissonância que apaga a forja, a estática,
+  as quatro armaduras que acendem nas batidas 24, 27, 30 e 33 (12,52 a 17,22 s), cada uma com a nota do lugar e uma martelada na mão do dono
   (`Forja.sentir(l, "acerto")`); qualquer botão a pula depois de 0,5 s; só na primeira vez da sessão. Os bonecos ficam `preso` para
   o `idle` não anular a pose da estática.
 - **O som:** `fx_play` e os 24 `pio_p?_*` entram em `godot/assets/sons/` (com `compress/mode=0` no `.import`) e `Som` toca por arquivo

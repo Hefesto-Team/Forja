@@ -938,7 +938,10 @@ func _placas_do_salao(visivel: bool) -> void:
 func _ir_para_a_intro() -> void:
 	_viu_a_intro = true
 	_mostrar("intro")
+	intro.tocador = _toca_titulo
 	intro.comecar(salao, jogadores)
+	var fase := fposmod(_batidas_do_titulo(), 4.0)
+	intro.t = fase * TelaIntro.BATIDA_S if fase < 2.0 else 0.0
 
 
 func _quadro_intro(dt: float) -> void:
@@ -1438,7 +1441,7 @@ func _lente() -> float:
 		"titulo":
 			return 85.0
 		"intro":
-			return 35.0
+			return intro.lente()
 		"sala":
 			return _lente_da_sala()
 		"salao", "podio":
@@ -1501,6 +1504,8 @@ func _mover_camera(dt: float) -> void:
 	_cam_olhar = _cam_olhar.lerp(pose[1], k)
 	camera.global_position = _cam_pos
 	camera.look_at(_cam_olhar)
+	if estado == "intro":
+		camera.rotate_object_local(Vector3.BACK, deg_to_rad(intro.rolagem()))
 	if estado == "sala" and sala and not Opcoes.reduzido():
 		var a: float = maxf(sala.abalo, minf(0.08, 0.12 * sala.tremor))
 		if a > 0.0:
