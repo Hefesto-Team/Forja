@@ -40,7 +40,8 @@ Uma amiga mandou dois pacotes da WillowBoxArt para o elenco dos jogadores e para
   (quadril, pescoço, ombro). Saem `willow/pecas/willow-*.res`, no formato das 36 peças. Animam com as 32 animações
   da Kenney e se misturam com as peças dela.
 - **Os stats.** Nenhum número novo: cada personagem veste o perfil de um dos 12 ([elenco.csv](../sistemas/elenco.csv)):
-  bruxa = female-b, múmia = male-b, esqueleto = male-d, zumbi = male-c. O pré-montado e o sorteio andam só pelos 12.
+  bruxa = female-b, múmia = male-b, esqueleto = male-d, zumbi = male-c. O pré-montado e o sorteio sorteiam também o
+  elenco ([G18b](G18b-a-willow-no-sorteio-e-na-biblia.md)).
 - **A cor.** Cada malha da Willow tinge o próprio atlas pela `Pintura` (tecido, couro, personagem), com o néon do
   lugar no contorno e no friso, como a Kenney. A malha da Willow tem faixa, costela e mecha soltas, e no Forward+ o
   contorno riscava cada uma por dentro; o contorno dela recua 0.08 na profundidade (`recuo` no `contorno.gdshader`)
@@ -60,8 +61,7 @@ Uma amiga mandou dois pacotes da WillowBoxArt para o elenco dos jogadores e para
 
 ## O limite
 
-- A bíblia ([arte/04](../arte/04-o-cavaleiro.md)) recusou esqueleto, zumbi e fantasma como raça de jogador: a cara
-  do monstro confunde quem é inimigo. O pedido foi pô-los no elenco; o diretor de arte decide se esqueleto e zumbi
-  ficam.
+- A bíblia ([arte/04](../arte/04-o-cavaleiro.md#o-elenco-da-willow-a-exceção)) recusa o esqueleto, o zumbi e o
+  fantasma da Kenney como jogador. O esqueleto e o zumbi da Willow ficam, como exceção escrita lá.
 - O corte é rígido (um osso por triângulo), como o da Kenney: o cotovelo e o joelho não dobram.
 - A licença da WillowBoxArt está a confirmar; sem ela, nada disso vai a push.

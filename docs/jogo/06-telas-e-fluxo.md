@@ -22,7 +22,7 @@ salas às cegas com as perguntas de hoje. Nada disso aparece para o jogador.
 
 | tela | o que tem | o que sai |
 | --- | --- | --- |
-| **título** | o logo, a forja acendendo no ritmo da faixa, "Botão ✕ (Começar)" | sai o rodapé "relatórios ao lado do jogo", sai o aviso de módulo nativo (vai para o registro; na tela, só "Nenhum controle encontrado" quando for verdade) |
+| **título** | o gravador de cima, o logo na etiqueta, o VU no ritmo da faixa, "Botão ✕ (Gravar)" na fita crepe sobre REC e PLAY | sai o rodapé "relatórios ao lado do jogo", sai o aviso de módulo nativo (vai para o registro; na tela, só "Nenhum controle encontrado" quando for verdade) |
 | **introdução** | na primeira vez da noite: 20 a 30 segundos sem texto, a Dissonância apagando a forja e quatro armaduras vazias acendendo; qualquer botão pula | — |
 | **construção do cavaleiro** | a tela nova ([06b](06b-a-construcao-do-cavaleiro.md)): boneco, cor, peça, item e nome, com os quatro lugares lado a lado; é também o lobby | sai o cartão com VID:PID e "o que foi mandado" |
 | **salão** | o hub: um portão por seção, a bigorna da partida, a vitrine da coleção da noite | o subtítulo com o nome do hardware vira o nome da seção ("A Centelha") |

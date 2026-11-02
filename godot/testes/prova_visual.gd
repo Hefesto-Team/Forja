@@ -117,7 +117,7 @@ func _roteiro() -> bool:
 	do_titulo[0] = await _foto_solta()
 	await _aperta(0, Forja.CRUZ)
 	await _ate(func() -> bool: return jogo.estado != "titulo" or (jogo.titulo.play_desde >= 0.0
-		and jogo.titulo.batidas - jogo.titulo.play_desde >= 3.17), 10.0, "o cassete pela metade")
+		and jogo.titulo.batidas - jogo.titulo.play_desde >= 3.17), 10.0, "o REC aceso")
 	if jogo.estado == "titulo":
 		do_titulo[1] = await _foto_solta()
 	if not await _ate(func() -> bool: return jogo.estado == "intro", 10.0, "a introdução"):

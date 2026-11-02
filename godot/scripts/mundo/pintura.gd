@@ -11,6 +11,7 @@ const GRADE := {
 const PELE_UV := Rect2(330.0 / 512.0, 380.0 / 512.0, 182.0 / 512.0, 132.0 / 512.0)
 const INFERIOR := ["root", "leg-left", "leg-right"]
 const PESCOCO := 0.343
+const LIMITE_DO_VERDE := -0.04
 
 static var _texturas := {}
 static var _imagens := {}
@@ -105,14 +106,16 @@ static func trocar_matiz(img: Image, pele: Color, limite: float) -> Image:
 	return out
 
 
-static func textura(caminho: String, papel: String, papel_pele := "") -> ImageTexture:
-	var chave := "%s|%s|%s" % [caminho, papel, papel_pele]
+static func textura(caminho: String, papel: String, papel_pele := "", sem_verde := Color(0, 0, 0, 0)) -> ImageTexture:
+	var chave := "%s|%s|%s|%s" % [caminho, papel, papel_pele, sem_verde]
 	if _texturas.has(chave):
 		return _texturas[chave]
 	var origem: Texture2D = load(caminho)
 	var img := origem.get_image()
 	if img.is_compressed():
 		img.decompress()
+	if sem_verde.a > 0.0:
+		img = trocar_matiz(img, sem_verde, LIMITE_DO_VERDE)
 	var t := ImageTexture.create_from_image(recolorir(img, papel, papel_pele))
 	_texturas[chave] = t
 	_imagens[t] = t.get_image()

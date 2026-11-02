@@ -158,6 +158,8 @@ func _prova_do_percurso() -> void:
 	var pio_do_titulo := ""
 	var sons_ao_sentar := -1
 	var fechou_antes := Forja.som_encerrados
+	var rec_no_play := false
+	var luz_do_rec := false
 	var t_parede := Time.get_ticks_msec()
 	while jogo.estado == "titulo" and Time.get_ticks_msec() - t_parede < 20000:
 		await _quadros(1)
@@ -172,10 +174,16 @@ func _prova_do_percurso() -> void:
 		if jogo.play_ms >= 0:
 			if nq_play < 0:
 				nq_play = nq
+				rec_no_play = jogo.titulo.gravando()
+			if nq - nq_play < 12:
+				var lb := _perc(0).get("luz", Color.BLACK) as Color
+				luz_do_rec = luz_do_rec or absf(lb.r - Tema.SECAO[0].r) + absf(lb.g - Tema.SECAO[0].g) + absf(lb.b - Tema.SECAO[0].b) < 0.04
 			if nq - nq_play >= 8:
 				fita = maxf(fita, float(_perc(0).get("fraco", 0.0)))
 	_esperar(jogo.play_ms >= 0, "o ✕ no título deu o PLAY")
 	_esperar(fita > 0.0, "o PLAY vibrou no controle do P1 (%.2f)" % fita)
+	_esperar(rec_no_play, "o ✕ afunda REC e PLAY e acende o REC no mesmo quadro do PLAY")
+	_esperar(luz_do_rec, "a luz do controle do P1 pisca no vermelho do REC")
 	_esperar(pio[0] > 0.05, "o pio do P1 saiu no alto-falante do P1 (%.2f)" % pio[0])
 	_esperar(pio[1] < 0.02, "e não no do P2 (%.2f)" % pio[1])
 	_esperar(sons_ao_sentar == 1 and pio_do_titulo.begins_with("pio_p1_"),
@@ -191,10 +199,31 @@ func _prova_do_percurso() -> void:
 	var vazia := [false, false, false, false]
 	var tremeu_sem_lugar := [false, false, false, false]
 	var texto_no_mundo := 0
+	var aro_apagado := [true, true, true, true]
+	var aro_subindo := [false, false, false, false]
+	var aro_cheio := [true, true, true, true]
+	var no_meio := [false, false, false, false]
 	nq = 0
 	while jogo.estado == "intro" and nq < 1800:
 		await _quadros(1)
 		nq += 1
+		for l in 4:
+			var aro: ShaderMaterial = jogo.intro.aro(l)
+			if aro == null:
+				aro_apagado[l] = false
+				continue
+			var parte := float(aro.get_shader_parameter("parte"))
+			var acende: float = TelaIntro.ACENDE[l]
+			if jogo.intro.t < acende - TelaIntro.BATIDA_S - 0.05:
+				aro_apagado[l] = aro_apagado[l] and is_zero_approx(parte)
+			elif jogo.intro.t < acende - 0.05:
+				aro_subindo[l] = aro_subindo[l] or (parte > 0.0 and parte < 1.0)
+			elif jogo.intro.t > acende + 0.05:
+				aro_cheio[l] = aro_cheio[l] and is_equal_approx(parte, 1.0)
+			if absf(jogo.intro.t - acende) < 0.05:
+				var tela := jogo.get_viewport().get_visible_rect().size
+				var ponto: Vector2 = jogo.camera.unproject_position(jogo.salao.pedestais[l])
+				no_meio[l] = not jogo.camera.is_position_behind(jogo.salao.pedestais[l]) and absf(ponto.x / tela.x - 0.5) < 0.17
 		for l in 4:
 			martelou[l] = martelou[l] or float(_perc(l).get("forte", 0.0)) > 0.0
 		if jogo.intro.t > 18.0:
@@ -231,6 +260,9 @@ func _prova_do_percurso() -> void:
 		_esperar(not vazia[l] and viu_depois[l] and da_cor[l], "introdução: a armadura do P%d acende na cor dela" % (l + 1))
 		if not Forja.ocupado(l):
 			_esperar(not tremeu_sem_lugar[l], "introdução: o controle do P%d, sem lugar, não recebe martelada" % (l + 1))
+	for l in 4:
+		_esperar(aro_apagado[l] and aro_subindo[l] and aro_cheio[l], "introdução: o aro do P%d sobe como VU antes de a armadura acender" % (l + 1))
+		_esperar(no_meio[l], "introdução: a câmera está no P%d quando ele acende" % (l + 1))
 	for l in 4:
 		if Forja.ocupado(l):
 			_esperar(martelou[l], "a martelada do P%d chegou à mão dele" % (l + 1))
@@ -3452,6 +3484,32 @@ func _prova_do_cavaleiro() -> void:
 		ocupados[l] = {"cabeca": pm.pecas[0], "superior": pm.pecas[1], "inferior": pm.pecas[2], "nome": pm.nome}
 	_esperar(cabecas.size() == 4 and arqs.size() == 4, "os quatro pré-montados: cabeças e arquétipos diferentes (%s)" % [ocupados])
 	_esperar(Time.get_ticks_msec() - t0 < 2000, "os quatro pré-montados em menos de 2 s (%d ms)" % (Time.get_ticks_msec() - t0))
+	var semente_antes: int = Forja.semente
+	Forja.semente = 6
+	var da_willow := {}
+	var ocupados_w := {}
+	for l in 4:
+		var pw := Cavaleiro.pre_montado(l, ocupados_w)
+		for peca_w in pw.pecas:
+			if peca_w in Cavaleiro.ELENCO:
+				da_willow[peca_w] = true
+		ocupados_w[l] = {"cabeca": pw.pecas[0], "superior": pw.pecas[1], "inferior": pw.pecas[2], "nome": pw.nome}
+	_esperar(da_willow.size() == 4, "G18b: na semente 6, o pré-montado dos quatro lugares sai com a bruxa, a múmia, o esqueleto e o zumbi (%s)" % [da_willow.keys()])
+	Forja.semente = semente_antes
+	var sorteados := {}
+	var sorteio_ok := true
+	for semente_s in range(1, 41):
+		var rng_s := RandomNumberGenerator.new()
+		rng_s.seed = semente_s
+		var cs: Array = jogo.lobby._corpo_sorteado(3, rng_s)
+		var outras: Array = []
+		for c_o in jogo.lobby._ocupados(3).values():
+			outras.append(str(c_o.get("cabeca", "")))
+		sorteio_ok = sorteio_ok and Cavaleiro.corpo(cs).valido and not (cs[0] in outras)
+		for peca_s in cs:
+			if peca_s in Cavaleiro.ELENCO:
+				sorteados[peca_s] = true
+	_esperar(sorteados.size() == 4 and sorteio_ok, "G18b: o sorteio (△) nas sementes 1 a 40 também sai com os quatro da Willow, sempre válido e sem repetir a cabeça de outro (%s)" % [sorteados.keys()])
 	var p := ForjaPlayer.new()
 	add_child(p)
 	p.montar(0)

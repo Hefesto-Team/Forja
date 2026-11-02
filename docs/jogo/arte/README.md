@@ -67,7 +67,7 @@ usa uma palavra de reprovação.
 
 | momento | o que sente | o que faz sentir assim |
 | --- | --- | --- |
-| PLAY (título) | "isso é nosso" | o cassete com a etiqueta da Forja, o contador em 0:00:00, o clique do PLAY no controle de quem apertou |
+| PLAY (título) | "isso é nosso" | a fita com a etiqueta da Forja no gravador, REC e PLAY afundando juntos, a luz do REC acesa, o clique no controle de quem apertou |
 | montagem do cavaleiro | posse, orgulho | um cavaleiro pronto desde o primeiro segundo, peças que se trocam no ritmo, o nome na caneta, a luz que muda de violeta para tungstênio quando ele fica pronto |
 | salão | casa, conversa | câmera parada e baixa, música sem bateria, portões-etiqueta, ninguém apressa |
 | entrada do minigame | adrenalina, em 1,5 s | a cortina na tinta da seção, o verbo em Bungee, o carimbo no tempo forte |

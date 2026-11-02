@@ -49,10 +49,11 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
 
 | momento | plano | lente | posição e olhar (`B = salao.bigorna.global_position`) | movimento | corte |
 | --- | --- | --- | --- | --- | --- |
-| título | a forja atrás, fora de foco, sob o cassete desenhado em 2D | 85 mm | `[B + Vector3(0, 1.0, 9.0), B + Vector3(0, 1.0, 0)]` | push-in de 3 % da distância em 8 compassos (16,7 s), `ENTRA_SAI`, e recomeça | sai no PLAY |
-| PLAY | o mesmo plano; o cassete 2D desce para o deck | 85 mm | o mesmo | o cassete anda +720 px em y em 4 batidas (2087 ms), `ENTRA` (`TRANS_CUBIC`, `EASE_IN`) | corte seco no primeiro tempo 1 depois das 4 batidas |
+| título | o gravador desenhado em 2D, de cima, cobre a tela | sem lente | 2D | parado; o VU acompanha a trilha | sai no PLAY |
+| PLAY | o mesmo quadro: o ✕ afunda REC e PLAY e acende a luz do REC | sem lente | 2D | os carretéis giram 135°/batida, `RETA`; o contador sai de 000, uma casa por batida | corte seco no primeiro tempo 1 depois das 4 batidas |
 | introdução 0–8,35 s (batidas 0–16) | a bigorna | 35 mm | `[B + Vector3(3.2, 2.2, 4.2), B + Vector3(0, 1.2, 0)]` | parado | — |
-| introdução 8,35–25,04 s (batidas 16–48) | os quatro pedestais | 35 mm | `[Vector3(0, 2.4, 11.0), Vector3(0, 1.0, 4.4)]` | a câmera anda até lá em 2 compassos, `ENTRA_SAI`, e chega na batida 24 com a primeira martelada | corte seco para a construção no tempo 1 |
+| introdução 8,35–18,78 s (batidas 16–36) | um pedestal por vez | 35 mm | `[P + Vector3(0.6, 2.05, 4.1), P + Vector3(0, 0.95, 0)]`, `P` o pé do pedestal | chega ao P1 na batida 22, `ENTRA_SAI`; nas batidas 24, 27 e 30, um travelling de 1,25 batida ao pedestal seguinte; da 34 à 36 recua para os quatro | — |
+| introdução 18,78–25,04 s (batidas 36–48) | os quatro pedestais | 35 mm | `[Vector3(0, 2.9, 14.2), Vector3(0, 0.55, 4.4)]` | parado | corte seco para a construção no tempo 1 |
 
 - **O foco do título:** `camera.attributes = CameraAttributesPractical` com
   `dof_blur_far_enabled = true`, `dof_blur_far_distance` 3,0 m,
@@ -68,17 +69,17 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
 
 | o quê | onde | como |
 | --- | --- | --- |
-| o mostrador | triângulo (100,70)-(100,116)-(138,93) e «PLAY» em (156, 62); «SP  0:00:00» alinhado à direita em x 1820, y 62 | VT323 60 px, `Color(Tema.ETIQUETA, 0.9)`; o contador parado em 0:00:00 até o PLAY |
-| o cassete | `Rect2(400, 170, 1120, 690)`, sombra deslocada (10, 16) em `Tema.SOMBRA` | `Desenho.caixa` raio 34, `Tema.CASCO`, borda 4 `Tema.CASCO_ALTO`; quatro parafusos de raio 11 em `Tema.GRAFITE` a 30 px dos cantos |
-| a etiqueta | `Rect2(456, 218, 1008, 360)` | `Tema.ETIQUETA` raio 12; tarja `Tema.SECAO[0]` de 18 px em y +26, filete `Tema.SECAO[3]` de 6 px em y +50 |
-| o logo | `Rect2(492, 294, 260, 260)` | `Desenho.LOGO` |
-| o nome | «A FORJA» em (786, 322) | Bungee 128 em `Tema.TINTA`, com o eco em (796, 332) em `Color(Tema.SECAO[0], 0.9)` |
-| a linha | «Não grava por cima!» (a G19) | Permanent Marker 52, `Tema.SECAO[0]`, sublinhada |
-| a janela | `Rect2(660, 612, 600, 170)` | `Tema.JANELA` raio 22, borda 3 `Tema.GRAFITE`; dois carretéis de raio 70 em x +140 e +460 (`Desenho.carretel`, fita 0,95 e 0,30), girando 90°/batida, `RETA` |
-| o pé | trapézio de (630, 860)-(690, 780)-(1230, 780)-(1290, 860) | `Tema.CASCO_ALTO`; quatro furos de raio 14 em `Tema.JANELA` |
-| o botão | `Rect2(760, 920, 400, 82)` | `Desenho.caixa` `Tema.ETIQUETA` raio 14; o halo `grow(10)` em `Color(Tema.ETIQUETA, 0.12 + 0.18 * pulso)`; a dica de ✕ «Gravar» em Archivo 700 de 44 px, `Tema.TINTA` |
-| sem controle | a mesma caixa com a dica «Jogar no teclado» (Enter); acima, em y 860, «Nenhum controle encontrado» centrado | Archivo 600 de 34 px, `Tema.ETIQUETA` |
-| a dica dos créditos | à direita da caixa, x 1200, y 946 | a dica de △ «Créditos», Archivo 600 de 34 px, `Tema.MUDO` |
+| o gravador | `Rect2(150, 120, 1860, 1040)`, vaza à direita e embaixo; a alça `Rect2(560, 58, 780, 84)` | `Tema.CASCO`, borda `Tema.CASCO_ALTO`; a alça em `Tema.GRAFITE` |
+| a fita na tampa | o poço `Rect2(210, 176, 1084, 660)` em `Tema.JANELA`; o cassete dentro, com a etiqueta da G19 | a tampa transparente: só a borda `Tema.CASCO_ALTO`, sem reflexo (vidro é do [11](../arte/11-o-que-nunca.md)) |
+| o logo | o adesivo na etiqueta, num `Rect2` de 260 × 260 | `Desenho.LOGO`, girado −4°; a G20 troca o desenho, não o lugar |
+| o alto-falante | `Rect2(1344, 176, 560, 392)` | furos de raio 8,5 em `Tema.JANELA`, passo 30, em colmeia |
+| o VU | `Rect2(1344, 618, 320, 196)` | o mostrador em `Tema.ETIQUETA`, a escala em `Tema.TINTA` e o fim em `Tema.SECAO[0]`; o ponteiro anda com o `pulso` da trilha, mais alto depois do REC |
+| a luz do REC | centro (1782, 664) | apagada, `Color(Tema.SECAO[0], 0.22)`; acesa, `Tema.SECAO[0].lightened(0.15)` com o halo: o vermelho da caneta é o vermelho do REC |
+| o contador | (1718, 730) | `Desenho.contador` de três casas em 54 px; 000 até o PLAY |
+| as teclas | seis, em y 872 e 130 px de altura, com 12 px de vão: REC e PLAY de 206 px, ◀◀, ▶▶, ■ e ❚❚ de 150 px, a partir de x 210 | `Tema.GRAFITE` sobre a aba `Tema.CASCO_ALTO`; o ponto do REC em `Tema.SECAO[0]`; afundadas, descem 18 px e a aba encolhe |
+| a fita crepe | na face de REC e PLAY, só das duas, abaixo dos símbolos, 66 px de alta, girada −1,8°: é o que prende uma à outra | `Tema.ETIQUETA`, pontas rasgadas; «Botão ✕ (Gravar)» à mão, Permanent Marker 44 em `Tema.TINTA` (desce até 34 se não couber); desce com as teclas |
+| sem controle | a fita crepe diz «✕ (Jogar no teclado)» (Enter); «Nenhum controle encontrado» em (1344, 890) | Archivo 600 de 34 px, `Tema.ETIQUETA` |
+| a dica dos créditos | no canto de baixo à direita | a dica de △ «Créditos», `Desenho.dicas_a_direita` |
 | rodapé, USB/BT, módulo, versão | — | **saem** |
 
   As dicas seguem a escrita da F07 (`Glifo.dica`). A versão vai para o
@@ -92,8 +93,8 @@ A linha do tempo anda na grade de 115 BPM (`BATIDA_S = 60/115`); `t = 0` é o te
 | --- | --- |
 | 0 – 8 (0 – 4,17) | a forja acesa na batida (`salao.pulso`, como no título); na batida 7 a música arrasta (`pitch_scale` de 1,0 a 0,94 em 1 batida) |
 | 8 – 16 (4,17 – 8,35) | a Dissonância, a fita enroscando: na batida 8 a música cala, o rasgo longo (`rasgo` 0,6, `aberracao` 8,0 no pós do mundo; sobe em 1 batida, desce em 2) e o roll de 6° (2 batidas, volta em 1); sem rasgo com o piscar desligado, sem rasgo nem roll com o movimento reduzido; `salao.apagado` sobe de 0 a 1, `ENTRA_SAI`; a estática cresce de 0 a 1 |
-| 16 – 24 (8,35 – 12,52) | escuro; a estática baixa para 0,35 em 6 batidas; a câmera vai aos pedestais e chega na 24 |
-| 24 – 36 (12,52 – 18,78) | as quatro armaduras vazias nos pedestais: visíveis, sem cabeça (`cabeca(false)`), na animação `"static"`, apagadas (`acender(0.0)`). Nas batidas 24 / 27 / 30 / 33 (12,52 / 14,09 / 15,65 / 17,22 s), a do P1, P2, P3, P4 acende: `acender(1.0)` em 4 quadros, 24 faíscas `Efeitos.faiscas(salao, pos + Vector3(0, 1.6, 0), Tema.JOGADOR[l], 24, 0.8)` (8 com o movimento reduzido) |
+| 16 – 24 (8,35 – 12,52) | escuro; a estática baixa para 0,35 em 6 batidas; a câmera vai ao pedestal do P1 e chega na 22 |
+| 24 – 36 (12,52 – 18,78) | as quatro armaduras vazias nos pedestais: visíveis, sem cabeça (`cabeca(false)`), na animação `"static"`, apagadas (`acender(0.0)`). Nas batidas 24 / 27 / 30 / 33 (12,52 / 14,09 / 15,65 / 17,22 s), a do P1, P2, P3, P4 acende: `acender(1.0)` em 4 quadros, 24 faíscas `Efeitos.faiscas(salao, pos + Vector3(0, 1.6, 0), Tema.JOGADOR[l], 24, 0.8)` (8 com o movimento reduzido). O aro de cada pedestal é o VU da nota: apagado até uma batida antes, sobe em quatro semicolcheias, da frente para trás (`parte` do `neon.gdshader`), e na martelada brilha 3,0 e assenta em 1,5 em uma batida, `SAI`. A câmera está no pedestal de quem acende |
 | 36 – 48 (18,78 – 25,04) | a forja reacende: `salao.apagado` desce a 0 em 4 batidas; a estática some; na batida 48, `acabou = true` |
 
   A estática, em `_draw()`: `RandomNumberGenerator` com
@@ -174,7 +175,7 @@ roda e os adesivos chegam com a G16; esta ficha não dispara nenhuma.
 ## A diversão
 
 **O momento:** o PLAY. Quem aperta ✕ ouve o clunk na TV, sente o motor da fita
-na mão por 400 ms e vê o cassete afundar no deck, e o grupo vê as quatro
+na mão por 400 ms e vê REC e PLAY afundarem juntos e a luz do REC acender, e o grupo vê as quatro
 armaduras acenderem uma por uma, cada uma com a sua nota do acorde. **Como se
 confere:**
 
@@ -183,7 +184,7 @@ confere:**
 2. A prova mede as quatro marteladas da introdução: uma vibração em cada
    lugar ocupado entre 12,5 e 17,5 s.
 3. A prancha `prancha-titulo.png` da prova visual mostra, lado a lado, o
-   título, o quadro do PLAY com o cassete pela metade e a introdução com as
+   título, o quadro do PLAY com o REC aceso e a introdução com as
    quatro armaduras acesas; o jogador do time compara com
    `docs/imagens/direcao/07_titulo.jpg` e anota no diário.
 
@@ -514,7 +515,7 @@ continuar andando):
   e esperar o salão antes das salas.
 
 **A prova visual (F09):** `bash tests/prova_visual.sh` com as quatro partidas;
-a prancha `prancha-titulo.png` com o título, o PLAY (o cassete pela metade) e
+a prancha `prancha-titulo.png` com o título, o PLAY (o REC aceso) e
 as quatro armaduras acesas; nas partidas de 1 e 2 jogadores, o mesmo caminho.
 A checagem de texto da F09 roda no título (nada abaixo de 30 px, nada fora da
 área segura).
@@ -583,10 +584,10 @@ verdade a procura de dispositivos de som (`pactl`) pode custar um instante antes
 - **A prova da introdução apertou:** além de contar as armaduras visíveis, confere a cor de cada uma (grafite antes dos 12 s, a cor
   do `_vestir` depois dos 18 s) e que os controles sem lugar não recebem martelada.
 - **A prancha do título:** a prova visual guarda `prancha-titulo.png` (`prancha-titulo-<n>.png` nas partidas 2 a 4), três quadros
-  lado a lado: 1, o título antes do ✕; 2, o cassete pela metade (3,17 batidas depois do PLAY, a metade da descida cúbica); 3, a
+  lado a lado: 1, o título antes do ✕; 2, o REC aceso (3,17 batidas depois do PLAY); 3, a
   introdução aos 17,5 s, com as quatro armaduras acesas. Um quadro que não vem fica vermelho e reprova a partida.
   Na conferência ela saiu do começo da partida 1 (passada fixa, cortada depois da construção, renderizador por software): os três
-  quadros vieram, o cassete pela metade e as quatro armaduras acesas na cor de cada uma, sem palavra no quadro da introdução.
+  quadros vieram, o PLAY e as quatro armaduras acesas na cor de cada uma, sem palavra no quadro da introdução.
 - **Fica aberto:** o «Pronto quando» pede a prova visual passando inteira, e ela ainda reprova pelos achados da F09b (de outro
   conjunto); e a prancha olhada na placa de vídeo, ao lado do `07_titulo.jpg`. No título, as placas das portas aparecem atrás do
   cassete, cortadas no alto da tela («O Impacto», «Seção 4»): a ficha não diz se somem também ali; fica para quem olha a prancha.

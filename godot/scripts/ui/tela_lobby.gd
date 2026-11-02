@@ -791,7 +791,7 @@ func _acender_a_parte(l: int, n: int) -> void:
 
 
 func _corpo_sorteado(l: int, rng: RandomNumberGenerator) -> Array:
-	var P := Cavaleiro.PERFIS
+	var P := Cavaleiro.PERSONAGENS
 	var cabecas_dos_outros: Array = []
 	for c in _ocupados(l).values():
 		cabecas_dos_outros.append(str(c.get("cabeca", "")))
@@ -813,6 +813,16 @@ func _corpo_sorteado(l: int, rng: RandomNumberGenerator) -> Array:
 
 func _robo_troca(l: int) -> bool:
 	var tr: Dictionary = _troca_do_pre[l]
+	if not tr.is_empty() and int(tr.parte) == CABECA and Cavaleiro.regra("cabeca_unica_na_mesa") == "sim":
+		var cabecas: Array = []
+		for c in _ocupados(l).values():
+			cabecas.append(str(c.get("cabeca", "")))
+		if str(tr.personagem) in cabecas:
+			var nova := Cavaleiro.troca_da_liga(_pecas_pedidas(l), str(tr.item), cabecas)
+			if not nova.is_empty():
+				nova["item"] = tr.item
+			_troca_do_pre[l] = nova
+			tr = nova
 	if tr.is_empty() or _robo_toques[l] > 14:
 		_robo_trocou[l] = true
 		return false
