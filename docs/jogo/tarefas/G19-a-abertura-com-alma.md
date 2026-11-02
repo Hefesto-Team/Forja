@@ -75,10 +75,11 @@ ser um objeto da noite, e «a quatro mãos» é figura literária.
    armaduras acendem nas batidas 24, 27, 30 e 33 (12,52 / 14,09 / 15,65 / 17,22 s); a forja reacende e a música
    volta na 36 (18,78 s); a introdução acaba na 48 (25,04 s), doze compassos, no tempo 1 da faixa que voltou.
 4. **A Dissonância é a fita enroscando**, como a bíblia já mandava ([01](../arte/01-cinema.md#a-dissonância)): no
-   último tempo antes do enrosco a música arrasta (`pitch_scale` de 1,0 a 0,94 em 1 batida); no enrosco ela cala, vem
-   o rasgo longo ([06](../arte/06-interface-e-texto.md#o-rasgo-de-vhs): `rasgo` 0,6, `aberracao` 8,0 no pós do mundo,
-   sobe em 1 batida e desce em 2) e o roll de 6° (2 batidas, volta em 1). Com o piscar desligado, sem rasgo; com o
-   movimento reduzido, sem rasgo e sem roll.
+   último tempo antes do enrosco a música arrasta (`pitch_scale` de 1,0 a 0,94 em 1 batida); no enrosco ela cala e o
+   tom volta em 2 batidas enquanto some; vem o rasgo longo ([06](../arte/06-interface-e-texto.md#o-rasgo-de-vhs):
+   `rasgo` 0,6, `aberracao` 8,0 no pós do mundo, sobe em 1 batida e desce em 2, a `semente` nova a cada 2 quadros), o
+   roll de 6° (2 batidas, volta em 1) e, no auge, a lente abre de 35 a 18 mm em 1 batida e fecha em 1. Com o piscar
+   desligado, sem rasgo; com o movimento reduzido, sem rasgo, sem roll e sem a lente.
 
 ## Como se prova
 
@@ -87,10 +88,11 @@ ser um objeto da noite, e «a quatro mãos» é figura literária.
 
 ## O que se fez
 
-- `tela_titulo.gd`: a etiqueta da cura 1, sem a faixa violeta. `tela_virar.gd`: a face A com o mesmo nome à mão e a
-  mesma frase. `traducoes.gd`: «Não grava por cima!» → «Don't tape over this!».
+- `tela_titulo.gd`: a etiqueta da cura 1, sem a faixa violeta. `tela_virar.gd`: a face A com o mesmo nome à mão, a
+  mesma frase e o mesmo sublinhado (`TelaTitulo.sublinhado`). `traducoes.gd`: «Não grava por cima!» → «Don't tape over this!».
 - `tela_intro.gd`: a linha do tempo em batidas e a Dissonância da cura 4; `main.gd` passa o tocador da faixa à
-  introdução e aplica o roll. A G01 e o storyboard do [01](../arte/01-cinema.md) dizem 25 s.
+  introdução, começa o relógio dela na fase da música (a cortina de 0,15 s deixava tudo ~0,3 batida atrasado) e aplica
+  o roll e a lente. A G01 e o storyboard do [01](../arte/01-cinema.md) dizem 25 s.
 - A prova: `tests/prova_do_jogo.sh` (as marteladas entre 12,5 e 17,5 s, a armadura grafite antes de 12 s e acesa
   depois de 18 s, o corte no tempo 1) e `ci-local.sh --portoes` verdes. As fotos de antes e depois, a 1920×1080 sem
   `--fixed-fps`, saem de um roteiro que fotografa o título, o PLAY e a introdução a cada marco.
