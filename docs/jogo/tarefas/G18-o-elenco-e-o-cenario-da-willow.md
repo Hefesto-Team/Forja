@@ -2,7 +2,7 @@
 
 | Tamanho | Depende de | Estado |
 | --- | --- | --- |
-| M | G08, G13 | feita, falta o `ci-local --rapido` (o docker parado em 02/11) |
+| M | G08, G13 | feita |
 
 ## Por quê
 
