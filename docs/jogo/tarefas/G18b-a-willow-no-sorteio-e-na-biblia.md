@@ -2,7 +2,7 @@
 
 | Tamanho | Depende de | Estado |
 | --- | --- | --- |
-| P | G18 | aberta |
+| P | G18 | feita |
 
 ## Por quê
 
@@ -31,3 +31,19 @@ elenco, e a bíblia ganha a exceção; os quatro personagens da Willow entram ta
 - Uma prova do sorteio que mostra os quatro da Willow saindo em sementes conhecidas.
 - Foto do salão antes e depois, na GPU.
 - `scripts/ci-local.sh --rapido` verde.
+
+## O que se fez
+
+- **O sorteio.** `Cavaleiro.pre_montado` e `TelaLobby._corpo_sorteado` (△) passam a sortear os `PERSONAGENS` (os 12 e o
+  `ELENCO`); a cabeça única e o arquétipo de outro lugar seguem valendo.
+- **A troca do robô.** `troca_da_liga` ganhou `cabecas_vetadas`: o pré-montado não aponta mais uma cabeça que outro
+  lugar já usa, e o robô do P1 refaz a troca se a cabeça alvo foi tomada no meio do caminho. Sem isso, a semente 7
+  deixava o P1 andando até a caveira da Willow.
+- **A bíblia.** [arte/04](../arte/04-o-cavaleiro.md#o-elenco-da-willow-a-exceção) ganhou a exceção, com o porquê e a
+  tabela do que separa o jogador do monstro na tela; o [sistemas](../sistemas/README.md#o-que-não-tem-stat) e a G18
+  dizem o mesmo.
+- **O salão.** O verde do atlas da Willow vira o cinza-lilás do `MUDO` antes da `Pintura` (`sem_verde`): a poção deixa
+  de ser verde perto do lima do P3. As duas vassouras saíram de trás do pilar e do caldeirão e agora aparecem com o
+  cabo.
+- **A prova.** Na `_prova_do_cavaleiro`: a semente 6 faz o pré-montado dos quatro lugares sair com a bruxa, a múmia, o
+  esqueleto e o zumbi; o sorteio nas sementes 1 a 40 sai com os quatro, sempre válido e sem repetir a cabeça de outro.
