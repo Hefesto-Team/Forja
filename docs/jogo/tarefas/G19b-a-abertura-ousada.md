@@ -2,7 +2,7 @@
 
 | Tamanho | Depende de | Estado |
 | --- | --- | --- |
-| M | G19 | aberta |
+| M | G19 | feita |
 
 ## Por quê
 
@@ -63,6 +63,9 @@ qualquer aparelho, não desta noite.
   - a luz do controle no vermelho do REC;
   - o aro apagado, subindo e cheio;
   - a câmera no pedestal de quem acende.
+- **As provas:** `tests/prova_do_jogo.sh` e `ci-local.sh --rapido` verdes. A prancha antes e depois saiu na GPU
+  (Forward+), a 1920×1080, sem `--fixed-fps`. A `prova_visual.sh` reprova a partida 1 só fora do título e da introdução,
+  pelos achados que a G01 já dava como abertos.
 - **Os documentos:** a G01, o [01](../arte/01-cinema.md), o [06](../06-telas-e-fluxo.md) e o
   [README da arte](../arte/README.md) dizem o gravador.
 - **Fica fora:**
