@@ -112,8 +112,8 @@ confere olhando a malha.
 - **Os dois ficam livres desde a primeira noite.** Nenhum auxílio e nenhuma cadeira é prêmio da coleção.
 - **As raças** (orc, autômato, golem, raposa, em [arte/04](../arte/04-o-cavaleiro.md#as-raças)) são só aparência: nenhuma muda stat, colisão ou janela; o perfil da cabeça continua o das 12.
 - **O elenco da Willow** (bruxa, múmia, esqueleto, zumbi; G18) não tem número próprio: cada peça veste o perfil de
-  um dos 12 ([elenco.csv](elenco.csv)) e soma o que a peça dele soma. O pré-montado e o sorteio andam só pelos 12,
-  porque o elenco não abre conta nova.
+  um dos 12 ([elenco.csv](elenco.csv)) e soma o que a peça dele soma. O pré-montado e o sorteio sorteiam os 12 e o
+  elenco, sem repetir a cabeça nem o arquétipo de outro lugar; o elenco não abre conta nova.
 
 ## Os stats
 

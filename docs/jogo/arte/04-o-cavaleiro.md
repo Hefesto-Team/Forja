@@ -333,11 +333,36 @@ nenhum pacote de personagem além destes.
 
 | pacote | o que tem | por que não é raça |
 | --- | --- | --- |
-| Graveyard Kit: `character-skeleton`, `-zombie`, `-vampire`, `-ghost`, `-keeper` | peças rígidas, uma por osso, com as mesmas 32 animações | são os monstros do terror (o `character-skeleton` é o guardião de Zero Absoluto, o `character-ghost` anda na Neblina de Dados): um jogador com a cara do monstro quebra a leitura de quem é inimigo. A medida das peças deles serve de régua para as raças por código (a perna em y 0,223, o braço em x ±0,125) |
+| Graveyard Kit: `character-skeleton`, `-zombie`, `-vampire`, `-ghost`, `-keeper` | peças rígidas, uma por osso, com as mesmas 32 animações | são os monstros do terror (o `character-skeleton` é o guardião de Zero Absoluto, o `character-ghost` anda na Neblina de Dados): um jogador com a cara do monstro quebra a leitura de quem é inimigo. Ficam fora do elenco; a [exceção](#o-elenco-da-willow-a-exceção) é só o da Willow. A medida das peças deles serve de régua para as raças por código (a perna em y 0,223, o braço em x ±0,125) |
 | Cube Pets: 24 animais | quadrúpedes rígidos, 8 animações, sem `holding` nem `attack` | não seguram item nem martelam; entram só como peça solta (a cauda da raposa) |
 | Platformer Kit: `character-oobi`, `-oodi`, `-ooli`, `-oopi`, `-oozi` | 6 ossos, sem o osso `head`, 25 animações | não há cabeça para cortar nem para trocar |
 | Blocky Characters, Animated Characters | outro esqueleto | já fora pela curadoria do [14](../14-os-assets-kenney.md#a-curadoria) |
 | Mini Arena `character-soldier`, Mini Forest `character-archer`, Mini Skate, Mini Arcade, Mini Market, Mini Dungeon `character-human` | o mesmo esqueleto, cortes limpos | são humanos: ampliam as cabeças humanas, não as raças (para a próxima leva) |
+
+### O elenco da Willow, a exceção
+
+A bruxa, a múmia, o esqueleto e o zumbi da WillowBoxArt ([G18](../tarefas/G18-o-elenco-e-o-cenario-da-willow.md))
+são jogador, o esqueleto e o zumbi inclusive. A dona do projeto decidiu em 02/11/2026: ficam no elenco, entram na
+construção, no pré-montado e no sorteio (△), com a mesma regra de não repetir a cabeça nem o arquétipo de outro lugar.
+O que vale para o `character-skeleton` e o `character-zombie` da Kenney não muda: são monstros, e monstro não é
+jogador.
+
+**O porquê.** O pacote veio de uma amiga dela, para o elenco dos jogadores, e a bíblia recusava o esqueleto e o zumbi
+por um medo só: ver o corpo de um monstro e achar que é inimigo. Os da Willow vêm do mesmo pacote da bruxa e da múmia,
+com cabeça grande e roupa (o topete roxo e a camisa rasgada do zumbi, a caveira e as costelas do esqueleto); recusar
+dois dos quatro partiria o pacote. O medo se resolve pelo que separa os dois na tela, abaixo.
+
+**O que separa o jogador do monstro na tela:**
+
+| o que | jogador da Willow | monstro da Kenney |
+| --- | --- | --- |
+| o néon do lugar | no contorno e no friso, da cor do P1 ao P4 | nenhum: a peça vem do kit, sem a `Pintura` |
+| a escala | `ESCALA` 2,0 sobre o boneco de 0,67 | o guardião de Zero Absoluto, a 6,6 sobre 0,722 m, tem 4,77 m ([P3](../tarefas/P3-zero-absoluto.md)) |
+| a sala | quem joga anda em todas | o guardião só em Zero Absoluto, o fantasma só na Neblina de Dados |
+| a marca | no salão, o rótulo P1 a P4 e o hexágono do lugar sob os pés | nenhuma |
+| o corpo | o cavaleiro montável: item na mão, três peças misturáveis com as da Kenney | peça inteira, sem item |
+
+A leitura vale pela soma: o jogador é o que tem néon e marca de lugar; o monstro é grande, sem néon e fica na sala dele.
 
 ## Os stats e as regras
 
