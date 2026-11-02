@@ -343,7 +343,8 @@ nenhum pacote de personagem além destes.
 
 A bruxa, a múmia, o esqueleto e o zumbi da WillowBoxArt ([G18](../tarefas/G18-o-elenco-e-o-cenario-da-willow.md))
 são jogador, o esqueleto e o zumbi inclusive. A dona do projeto decidiu em 02/11/2026: ficam no elenco, entram na
-construção, no pré-montado e no sorteio (△), com a mesma regra de não repetir a cabeça nem o arquétipo de outro lugar.
+construção, no pré-montado e no sorteio (△), com a mesma regra de não repetir a cabeça de outro lugar; o pré-montado
+ainda evita o arquétipo de outro lugar.
 O que vale para o `character-skeleton` e o `character-zombie` da Kenney não muda: são monstros, e monstro não é
 jogador.
 
@@ -359,7 +360,7 @@ dois dos quatro partiria o pacote. O medo se resolve pelo que separa os dois na 
 | o néon do lugar | no contorno e no friso, da cor do P1 ao P4 | nenhum: a peça vem do kit, sem a `Pintura` |
 | a escala | `ESCALA` 2,0 sobre o boneco de 0,67 | o guardião de Zero Absoluto, a 6,6 sobre 0,722 m, tem 4,77 m ([P3](../tarefas/P3-zero-absoluto.md)) |
 | a sala | quem joga anda em todas | o guardião só em Zero Absoluto, o fantasma só na Neblina de Dados |
-| a marca | no salão, o rótulo P1 a P4 e o hexágono do lugar sob os pés | nenhuma |
+| a marca | o rótulo P1 a P4 sobre a cabeça e o anel do lugar sob os pés, com os LEDs do controle | nenhuma |
 | o corpo | o cavaleiro montável: item na mão, três peças misturáveis com as da Kenney | peça inteira, sem item |
 
 A leitura vale pela soma: o jogador é o que tem néon e marca de lugar; o monstro é grande, sem néon e fica na sala dele.

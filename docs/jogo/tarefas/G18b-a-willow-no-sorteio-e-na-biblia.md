@@ -35,7 +35,7 @@ elenco, e a bíblia ganha a exceção; os quatro personagens da Willow entram ta
 ## O que se fez
 
 - **O sorteio.** `Cavaleiro.pre_montado` e `TelaLobby._corpo_sorteado` (△) passam a sortear os `PERSONAGENS` (os 12 e o
-  `ELENCO`); a cabeça única e o arquétipo de outro lugar seguem valendo.
+  `ELENCO`); a cabeça única segue valendo nos dois, e o pré-montado ainda evita o arquétipo de outro lugar.
 - **A troca do robô.** `troca_da_liga` ganhou `cabecas_vetadas`: o pré-montado não aponta mais uma cabeça que outro
   lugar já usa, e o robô do P1 refaz a troca se a cabeça alvo foi tomada no meio do caminho. Sem isso, a semente 7
   deixava o P1 andando até a caveira da Willow.
