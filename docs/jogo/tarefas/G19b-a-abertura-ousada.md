@@ -19,7 +19,7 @@ Pela prancha da G19 (`docs/jogo/tarefas/G19-a-abertura-com-alma.md`):
 
 ## Os conceitos
 
-Uma ideia só para o título inteiro, de objeto e de gesto. A escolha é da dona do projeto.
+Uma ideia só para o título inteiro, de objeto e de gesto. **A dona do projeto escolheu a 2, em 02/11/2026.**
 
 | | o conceito | o gesto do ✕ | as quatro armaduras |
 | --- | --- | --- | --- |
