@@ -1,6 +1,6 @@
 # D06 — A medida que vê a travada
 
-**Sprint:** D · **Tamanho:** M · **Depende de:** F09; vem antes das curas D01 a D05, que a usam como mordida
+**Sprint:** D · **Tamanho:** M · **Estado:** feita · **Depende de:** F09; vem antes das curas D01 a D05, que a usam como mordida
 
 ## Por quê
 
@@ -57,3 +57,18 @@ com os relatórios no SSD (D01). Depois de cada cura, a prova passa no trecho da
 
 - A prova de quadro no main de hoje: vermelha, com os números deste diagnóstico.
 - Uma sessão real dela com o pacote novo: a linha de desempenho por trecho aparece no relatório.
+
+## O que foi feito
+
+**Feita em 03/11/2026.** O `ci-local.sh --rapido` verde (4 de 4).
+
+- `godot/scripts/quadros.gd`: o dt de cada quadro, em relógio de parede, por trecho (tela, troca e fase de sala). Grava
+  um evento `desempenho` na troca de trecho, com o pior quadro, o p99 e os quadros acima de 25, 50 e 100 ms.
+- `tests/prova_de_quadro.sh`: o export release na GPU, dentro da caixa, com os relatórios no disco. Recusa o tmpfs
+  (sai com 2) e reprova o trecho que fura o orçamento. O juiz tem um autoteste, que roda no CI; a prova inteira precisa
+  de placa e de tela, e roda na máquina dela (a regra 7 do [13](../13-arquitetura.md)).
+- A mordida, medida em 03/11 (Forward+ na RTX 4060, sem `--fixed-fps`, SSD, janela no workspace OS, carga de 4 a 7):
+  o main de hoje reprova o lobby (614 ms), as trocas (até 1381 ms), o cache frio (o título com 2208 ms) e a fase de jogo
+  (787 quadros acima de 25 ms em A Prova). Com a cura da [D01](D01-o-disco-fora-do-quadro.md), a fase de jogo da
+  S01_J01 e de A Prova passa, sem nenhum quadro acima de 25 ms.
+- Falta a prova dela: uma sessão real com o pacote novo, com a linha `desempenho` por trecho no relatório.

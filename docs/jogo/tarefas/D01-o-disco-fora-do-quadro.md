@@ -1,6 +1,6 @@
 # D01 — O disco fora do quadro
 
-**Sprint:** D · **Tamanho:** P · **Depende de:** —; mexe em `nativo/nucleo/registro.c` e `nativo/nucleo/linha_tempo.c`
+**Sprint:** D · **Tamanho:** P · **Estado:** feita · **Depende de:** —; mexe em `nativo/nucleo/registro.c` e `nativo/nucleo/linha_tempo.c`
 
 ## Por quê
 
@@ -68,28 +68,31 @@ Jogar um minigame de ritmo com o pacote novo e dizer se os toques seguidos ainda
 
 ## O que foi feito
 
-- `nativo/nucleo/gravador.c`: o registro e a linha do tempo escrevem pelo mesmo gravador. A linha vai ao sistema na hora,
-  com o stdio sem buffer, e um fio por arquivo faz o `fdatasync` no máximo uma vez por segundo, quando há linha nova. O
-  fechamento da sessão desce ao disco no fio principal, com o `SDL_FlushIO` e o `SDL_CloseIO`. No Windows não há o fio,
-  porque o `FlushFileBuffers` e o `WriteFile` no mesmo `HANDLE` se esperam; lá a descida fica para o fechamento.
-- O que se garante: o jogo que cai não perde linha, porque o que foi escrito já está no núcleo. Só um corte de luz perde
-  até o último segundo. O conteúdo e a ordem não mudam, e os leitores de dentro do processo (`prova_do_jogo.gd`) leem a
-  linha assim que ela é escrita.
+**Feita em 03/11/2026.** O `ci-local.sh --rapido` verde (4 de 4).
 
-**Medido em 02/11/2026** (export release, RTX 4060, sem `--fixed-fps`, `--simular=4 --robo --semente=7`, 90 s, carga de
-16 a 24). O mesmo pck, trocando só o módulo, em duas rodadas:
+- `nativo/nucleo/gravador.c`: o registro e a linha do tempo escrevem pelo mesmo gravador. O fio principal só copia a
+  linha para uma fila em memória. Um fio por arquivo faz o `write` dos lotes e, no máximo uma vez por segundo, o
+  `fdatasync`. O fechamento da sessão escreve o resto da fila e desce ao disco, com o `SDL_FlushIO` e o `SDL_CloseIO`.
+  O `write` também sai do quadro porque, no ext4, ele às vezes espera o diário: um `write` levou 115 ms no SSD sob carga.
+- O que se garante: o conteúdo e a ordem não mudam. Uma queda sem fechamento (`kill -9`) perde só o que ainda estava na
+  fila; o arquivo termina numa linha inteira. Um corte de luz perde até o último segundo.
+- `Forja.esperar_gravacao()`: quem lê o próprio arquivo no meio da sessão (a prova do jogo e a prova visual) espera a
+  fila esvaziar antes. O jogo nunca chama.
 
-| sessão | lobby: script méd / dt p99 / quadros > 25 ms | A Prova, fase de jogo: script méd / dt p99 / quadros > 25 ms | script na partida |
-| --- | --- | --- | --- |
-| antes, SSD | 4,71 a 8,74 ms / 83 a 166 ms / 133 a 135 | 7,21 a 12,37 ms / 111 a 156 ms / 210 a 258 | 23,8 a 32,1 s de 90 s |
-| depois, SSD | 0,69 ms / 21,4 ms / 7 | 0,77 ms / 19,9 ms / 0 (máx 24 ms) | 6,2 s de 90 s |
-| depois, tmpfs | 0,63 ms / 22,0 ms / 8 | 0,74 ms / 20,9 ms / 1 | 5,8 s de 90 s |
+**Medido em 03/11/2026** (export release, Vulkan Forward+ na RTX 4060, sem `--fixed-fps`, relatórios no SSD ext4,
+janela no workspace OS, carga de 4 a 7). A prova de quadro da [D06](D06-a-medida-que-ve-a-travada.md), `QUAIS=partida`,
+cache quente, o mesmo pck, trocando só o módulo:
 
-Na primeira rodada, o «depois, SSD» do lobby caiu num pico de carga (os quadros lentos eram de desenho, não de script).
-O `strace` de 40 s: antes, 279 `fdatasync` no fio principal; depois, nenhum no fio principal e 37 nos dois fios do
-gravador. Morto por sinal no meio da sessão, o arquivo termina numa linha inteira, sem nada cortado.
+| fase de jogo | antes: quadros > 25 ms / p99 / pior | depois: quadros > 25 ms / p99 / pior |
+| --- | --- | --- |
+| S01_J01 | 511 / 134 ms / 1902 ms | 0 / 12 ms / 16 ms |
+| A Prova | 787 / 136 ms / 2443 ms | 0 / 13 ms / 20 ms |
+| o molde | 30 / 56 ms / 1121 ms | 2 / 13 ms / 59 ms |
+| o lobby (fora da fase de jogo) | 131 / 132 ms / 614 ms | 1 / 13 ms / 99 ms |
 
-**A prova de quadro (D06), partida de 3, cache quente:** a fase de jogo passou de 498, 776 e 34 quadros acima de 25 ms
-(S01_J01, A Prova e o molde) para 19, 37 e 6, com o p99 de 103, 72 e 236 ms para 20, 22 e 21 ms. Ela ainda reprova,
-pelas travadas de D02 a D05 e por um quadro de 2,5 s na S01_J01 sem dono medido. Os números estão em
-`.cache/provas/quadro-d01-{antes,depois}/`.
+- O `strace` da partida inteira: o fio principal não faz nenhum `write` nem `fdatasync` do registro e da linha do
+  tempo; os lotes e os `fdatasync` ficam nos dois fios do gravador.
+- A mordida: o antes é o flush por linha, e a prova de quadro reprova a fase de jogo.
+- Sobram os quadros das trocas, do título e do cache frio (D02 a D05) e os 2 quadros do molde, que não são do registro:
+  o fio principal não escreve nele.
+- Os números: `.cache/provas/conf2/q-{antes,novo}/partida-{frio,quente}/quadros.txt`.
