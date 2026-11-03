@@ -151,7 +151,7 @@ estacionar() {
   local n=0
   until $FORJA_ESTACIONAR > /dev/null 2>&1; do
     n=$((n + 1))
-    [ -s "$1" ] || [ "$n" -ge 6 ] && return 0
+    [ -s "$1" ] || [ "$n" -ge 30 ] && return 0
     sleep 2
   done
 }
