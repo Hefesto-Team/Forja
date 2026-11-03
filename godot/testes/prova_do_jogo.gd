@@ -69,6 +69,7 @@ func _ready() -> void:
 	await _prova_da_partida()
 	await _prova_da_virada()
 	_prova_do_modo()
+	_prova_dos_quadros()
 	_prova_das_frases()
 	_prova_das_maiusculas()
 	_prova_da_identidade()
@@ -1053,6 +1054,7 @@ func _prova_do_relatorio() -> void:
 	_esperar(Forja.gravar_relatorio(), "o relatório grava")
 	if pasta == "":
 		return
+	Forja.esperar_gravacao()
 	var arquivos := DirAccess.get_files_at(pasta)
 	var julgamentos := {}
 	var sem_vencedor: Array = []
@@ -1674,6 +1676,7 @@ func _linha_do_tempo() -> Array:
 	var linhas: Array = []
 	if pasta == "":
 		return linhas
+	Forja.esperar_gravacao()
 	for f in DirAccess.get_files_at(pasta):
 		if f.begins_with("linha-do-tempo-") and f.ends_with(".jsonl"):
 			for s in FileAccess.get_file_as_string(pasta.path_join(f)).split("\n", false):
@@ -1772,6 +1775,26 @@ func _prova_do_modo() -> void:
 			return Catalogo.apelido(str(e.get("slot"))) == id and e.get("evento") == "terminou" and pts is Array \
 				and pts.any(func(v): return int(v) > 0))
 		_esperar(somou, "linha do tempo: em %s alguém fez ponto" % id)
+
+
+func _prova_dos_quadros() -> void:
+	var dts := PackedFloat32Array()
+	dts.resize(200)
+	dts.fill(8.0)
+	dts[10] = 30.0
+	dts[20] = 60.0
+	dts[30] = 120.0
+	var r := Quadros.resumo(dts)
+	_esperar(r.quadros == 200 and is_equal_approx(r.pior_ms, 120.0) and is_equal_approx(r.p99_ms, 30.0)
+		and r.acima_25 == 3 and r.acima_50 == 2 and r.acima_100 == 1, "quadros: o pior, o p99 e os acima de 25, 50 e 100 ms")
+	_esperar(Quadros.teto({"trecho": "sala", "slot": "viga", "fase": "jogo"}) == 25.0 and Quadros.teto({"trecho": "troca"}) == 50.0,
+		"quadros: o teto é 25 ms na fase de jogo e 50 ms fora dela")
+	var trechos := _linha_do_tempo().filter(func(e): return e.get("tipo") == "desempenho")
+	var completos := trechos.all(func(e):
+		return e.has("pior_ms") and e.has("p99_ms") and e.has("acima_25") and e.has("acima_100") and e.has("teto_ms") and e.has("para"))
+	_esperar(completos and trechos.any(func(e): return e.get("trecho") == "salao") and trechos.any(func(e): return e.get("trecho") == "troca")
+		and trechos.any(func(e): return e.get("trecho") == "sala" and e.get("fase") == "jogo"),
+		"linha do tempo: o desempenho de cada trecho (salão, troca e fase de jogo), %d trechos" % trechos.size())
 
 
 func _prova_do_aviso_sozinho() -> void:
@@ -1892,6 +1915,7 @@ func _prova_do_registro_v2() -> void:
 	Forja.t_musica(3.0)
 	Forja.evento("sonda", 3, {"lugar": 9, "jogador": 9, "t_musica": 99.0, "tipo": "outro", "dupla": true})
 	Forja.t_musica(-1.0)
+	Forja.esperar_gravacao()
 	var repetidas := 0
 	var cruas := 0
 	for f in DirAccess.get_files_at(pasta):

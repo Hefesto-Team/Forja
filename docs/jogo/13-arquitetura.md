@@ -201,7 +201,7 @@ Os tipos, e quem os escreve:
 | `colecao` | `id` (o minigame que acabou), `trofeus` (o que ganhou: `vitoria`, `recorde`, `coop`), `desbloqueou` (os acabamentos que a coleção abriu) | G06 |
 | `momento` | `slot`, `nome`, `t_musica`; hoje só `montagem` / `nome_escrito` (o lugar gravou um nome que ele mesmo digitou) | G09 |
 | `fala` | `evento`, `texto` | G07 |
-| `desempenho` | `slot`, `fps_min`, `fps_media` | F09 |
+| `desempenho` | um por trecho, gravado na troca de trecho: `trecho` (a tela, `troca` ou `sala`), `slot` e `fase` (na sala), `overlay`, `quadros`, `s`, `pior_ms`, `p99_ms`, `acima_25`, `acima_50`, `acima_100`, `teto_ms`, `para` (o trecho seguinte) | D06 |
 | `entrada` | `slot`, o toque cru do jogador (`o`, `chegou`...) | H08 (`Minigame.anotar`) |
 | `jogo` | `slot`, `o` (a coisa no mundo), os valores | H08 (`Minigame.anotar`) |
 | `pista` | `slot`, `canal` (`haptica`, `alto_falante`, `rumble`, `tela`, `tv`), `o` | H08 (`Minigame.anotar`) |
@@ -377,7 +377,8 @@ hoje não quebrarem. A partida, o salão e a música falam pelo apelido; o
 `main` usa o `sala_id` (o que foi pedido), não o `sala.id`. Cada seção em
 `SECOES` tem `apelido`; o catálogo tem `SALAS_ANTIGAS` e `NOMES_VELHOS`.
 
-Os eventos `minigame` e `desempenho` têm **um dono só: a `SalaJogo`**. A
+O evento `minigame` tem **um dono só: a `SalaJogo`**; o `desempenho` é do
+`Quadros` do `main`. A
 colocação é a `var colocacao` da `SalaJogo` (F03), preenchida pelo
 `vencedor()`; o kit **não** declara uma `func colocacao()` (o nome
 colidiria).
@@ -398,7 +399,7 @@ e a sala antiga sai de `godot/scripts/salas/`.
   devolve `false` e fala alto com `push_error`).
 - O kit chama `robo(l, dt)` de todo lugar em jogo, a cada quadro, e não
   olha `Forja.robo`: quem olha é o gancho do minigame.
-- A `SalaJogo` continua dona de `minigame`, `desempenho`, `var colocacao` e
+- A `SalaJogo` continua dona de `minigame`, `var colocacao` e
   `vencedor()`; o kit só solta o relógio (`Ritmo.parar()`) no `terminar()`
   e no `sair()`.
 - O catálogo real tem `apelido` em cada seção, `SALAS_ANTIGAS` (as salas
@@ -662,14 +663,30 @@ As regras:
    - **fim sem vencedor:** um `minigame` `terminou` sem `vencedor` na linha
      do tempo;
    - **minúscula** no começo de frase de tela.
-6. **O quadro por segundo real.** O jogo grava na linha do tempo o mínimo e
-   a média de quadros por segundo de cada minigame (tipo `desempenho`). Menos
-   de 55 no mínimo é um aviso na prancha.
-7. **A verdade da imagem é a máquina do André.** Na nuvem, a prova visual
-   confere **disposição** (texto, tela parada, fim, relógio). A **aparência**
-   (luz, cor, brilho, névoa, a arte do [11](11-arte-e-personagens.md)) só se
-   aprova pela prova visual rodada na máquina do André, com placa de vídeo,
-   sem `--fixed-fps`.
+6. **O orçamento de quadro (D06).** O `Quadros` do `main` mede o dt de cada
+   quadro pelo relógio de parede, em todo estado, e grava um `desempenho` a
+   cada troca de trecho. Trecho é cada tela (título, intro, lobby, salão,
+   virar, intervalo, pódio), cada troca (`troca`, enquanto a cortina corre)
+   e cada fase de sala; o overlay aberto entra no nome. O quadro conta no
+   trecho em que começou. O orçamento:
+   - na fase de jogo, nenhum quadro acima de 25 ms;
+   - em todo outro trecho, inclusive as trocas, nenhum acima de 50 ms;
+   - com o cache de shader vazio, nenhum acima de 100 ms, em qualquer trecho.
+
+   Quem julga é `tests/prova_de_quadro.sh`: o export release na placa de
+   vídeo, sem `--fixed-fps`, com os relatórios no disco de verdade (tmpfs
+   não vale), numa partida de 3 do título ao pódio e na Prova de Fogo, com o
+   cache frio e depois quente. Ela grava a carga da máquina (`load
+   average`) junto dos números; sob carga, roda de novo sozinha, e o
+   orçamento não se afrouxa. Na prova visual, o trecho acima do teto só
+   avisa: lá o renderizador é por software.
+7. **A verdade da imagem e do quadro é a placa de vídeo.** Na nuvem, a prova
+   visual confere **disposição** (texto, tela parada, fim, relógio). A
+   **aparência** (luz, cor, brilho, névoa, a arte do
+   [11](11-arte-e-personagens.md)) só se aprova pela prova visual rodada na
+   máquina do André, com placa de vídeo, sem `--fixed-fps`. O **quadro** só
+   se aprova pela prova de quadro na máquina da Vitória, uma vez por semana e
+   antes de todo pacote; o CI roda só o juiz dela (`--autoteste`).
 8. **O diário do André.** Quando o André joga, ele anota o que viu num
    formato curto que casa com o vídeo e a linha do tempo: a hora, o minigame,
    o que viu. Cada linha do diário vira um item na ficha ou uma ficha nova.

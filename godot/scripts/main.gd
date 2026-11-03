@@ -82,6 +82,10 @@ func _ready() -> void:
 	Forja.pads_mudaram.connect(_ao_mudar_os_controles)
 	escolha.escolheu.connect(_comecar_a_partida.bind(true))
 	Forja.registrar("FORJA %s" % Forja.versao())
+	var quadros := Quadros.new()
+	quadros.name = "Quadros"
+	quadros.fonte = trecho
+	add_child(quadros)
 	_mostrar("titulo")
 	_abrir_pelos_args.call_deferred()
 
@@ -89,6 +93,20 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if salao and salao.get_parent() == null:
 		salao.free()
+
+
+func trecho() -> Dictionary:
+	if _trocando:
+		return {"trecho": "troca"}
+	var t := {"trecho": estado}
+	if estado == "sala" and sala:
+		t["slot"] = str(sala.id)
+		var fase = sala.get("fase")
+		if fase != null:
+			t["fase"] = str(fase)
+	if overlay != "":
+		t["overlay"] = overlay
+	return t
 
 
 var env: Environment

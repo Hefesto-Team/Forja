@@ -305,6 +305,7 @@ func _contraste(img: Image, r: Rect2, cor: Color) -> float:
 func _linha_do_tempo() -> Array:
 	var linhas: Array = []
 	var pasta: String = Forja.pasta_relatorios
+	Forja.esperar_gravacao()
 	for f in DirAccess.get_files_at(pasta):
 		if f.begins_with("linha-do-tempo-") and f.ends_with(".jsonl"):
 			for s in FileAccess.get_file_as_string(pasta.path_join(f)).split("\n", false):
@@ -346,7 +347,7 @@ func _fechar(roteiro_ok: bool) -> void:
 		for r in reprovados:
 			relato.append("  FAIL " + str(r))
 	relato.append("")
-	relato.append("AVISOS (quadros por segundo, só avisa; abaixo de %d no renderizador por software é de esperar): %d" % [int(ChecagensVisuais.FPS_AVISO), avisos.size()])
+	relato.append("AVISOS (quadro acima do teto, só avisa; no renderizador por software e com --fixed-fps é de esperar): %d" % avisos.size())
 	for a in avisos:
 		relato.append("  aviso " + str(a))
 	var marcados := _marcar(resumo.primeiros)
@@ -502,9 +503,9 @@ func _autoteste() -> int:
 	for i in riscado.size() / 2:
 		riscado[i] = 250 if i % 2 == 0 else 10
 	ok.call(not ChecagensVisuais.tela_vazia({"pq": riscado}), "vazia: um quadro com conteúdo passa")
-	var lento := [{"tipo": "desempenho", "slot": "viga", "fps_min": 31.0, "fps_media": 44.0},
-		{"tipo": "desempenho", "slot": "prova", "fps_min": 59.0, "fps_media": 60.0}]
-	ok.call(ChecagensVisuais.desempenho(lento).size() == 1, "desempenho: só o minigame abaixo de 55 quadros por segundo avisa")
+	var lento := [{"tipo": "desempenho", "trecho": "sala", "slot": "viga", "fase": "jogo", "pior_ms": 31.0, "p99_ms": 20.0, "teto_ms": 25.0},
+		{"tipo": "desempenho", "trecho": "troca", "pior_ms": 31.0, "p99_ms": 20.0, "teto_ms": 50.0}]
+	ok.call(ChecagensVisuais.desempenho(lento).size() == 1, "desempenho: só o trecho com quadro acima do teto avisa")
 	var iguais := ["00:12: «Runa 3 de 17 · 0» com letra de 28 px (o mínimo é 30)",
 		"00:14: «Runa 4 de 17 · 9» com letra de 28 px (o mínimo é 30)", "00:14: «Pontos» com letra de 24 px (o mínimo é 30)"]
 	var res := ChecagensVisuais.resumir(iguais)

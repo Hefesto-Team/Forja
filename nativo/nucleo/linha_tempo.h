@@ -3,12 +3,13 @@
 
 #include <SDL3/SDL.h>
 
+#include "gravador.h"
 #include "texto_buf.h"
 
 #define LINHA_TEMPO_FORMATO "hefesto-tech-demo/linha-do-tempo/2"
 
 typedef struct LinhaTempo {
-  SDL_IOStream *arq;
+  Gravador grav;
   Uint64 inicio_ns;
   long eventos;
 } LinhaTempo;

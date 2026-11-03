@@ -100,6 +100,7 @@ find_package(SDL3 REQUIRED CONFIG COMPONENTS SDL3-static)
 
 add_library(forja_sdl STATIC
   nucleo/forja.c
+  nucleo/gravador.c
   nucleo/linha_tempo.c
   nucleo/pads.c
   nucleo/registro.c

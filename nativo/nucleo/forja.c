@@ -224,6 +224,11 @@ bool forja_simular(Forja *f, int n) {
   return true;
 }
 
+void forja_esperar_gravacao(Forja *f) {
+  grav_esperar(&f->lt.grav);
+  grav_esperar(&f->reg.grav);
+}
+
 void forja_fechar(Forja *f) {
   if (!FORJA)
     return;

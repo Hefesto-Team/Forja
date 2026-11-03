@@ -463,6 +463,11 @@ Dictionary ForjaControles::controle_do_relatorio(int lugar) const {
 
 bool ForjaControles::gravar_relatorio() { return aberto_ && forja_salvar_relatorio(&g_forja); }
 
+void ForjaControles::esperar_gravacao() {
+  if (aberto_)
+    forja_esperar_gravacao(&g_forja);
+}
+
 void ForjaControles::registrar(const String &linha) {
   if (!aberto_)
     return;
@@ -693,6 +698,7 @@ void ForjaControles::_bind_methods() {
   METODO(ultimo_veredito, "lugar", "feature");
   METODO(controle_do_relatorio, "lugar");
   METODO(gravar_relatorio);
+  METODO(esperar_gravacao);
   METODO(registrar, "linha");
   METODO(evento, "tipo", "jogador", "campos");
   METODO(t_musica, "s");

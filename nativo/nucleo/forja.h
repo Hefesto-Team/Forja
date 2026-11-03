@@ -45,6 +45,7 @@ bool forja_abrir(Forja *f, const char *pasta, int simular, bool robo, unsigned l
 void forja_quadro(Forja *f, float dt);
 bool forja_simular(Forja *f, int n);
 void forja_fechar(Forja *f);
+void forja_esperar_gravacao(Forja *f);
 
 double forja_agora(const Forja *f);
 void forja_hora(char *out, size_t tam);
