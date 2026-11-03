@@ -55,8 +55,8 @@ de 24 mm, em `KEEP_HEIGHT`. Numa tela mais estreita que 16:9, o
 | montagem | `"lobby"` | `Lente.PADRAO` (40°) até a G13 | 40,0° | G13 |
 
 A sala pode trocar a lente pela ficha dela (`camera_lente`); sem ela, vale a
-do modo. A lente fica entre 24 e 100 mm (`clampf`): 18 mm é só da
-Dissonância (G16), e acima de 100 mm a cena de sofá achata.
+do modo. A lente fica entre 24 e 100 mm (`clampf`): abaixo de 24 mm distorce,
+e acima de 100 mm a cena de sofá achata.
 
 **A pose fixa não muda de enquadramento.** As salas de hoje foram
 desenhadas para 40°. Com outra lente, a câmera recua (ou chega perto) na
@@ -394,7 +394,7 @@ Rodar `bash tests/prova_do_jogo.sh` depois dos passos 3 e 5.
   da G07.
 - Não fazer o tremor pela câmera no lugar do evento: a sala pede `tremer()`,
   a câmera só obedece.
-- Não fazer a Dissonância (o roll de 6° e os 18 mm): é da G16.
+- Não fazer a Dissonância (o roll de 6° e os 24 mm): é da G16.
 
 ## Pronto quando
 
