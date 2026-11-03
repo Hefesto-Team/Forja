@@ -646,6 +646,11 @@ func gravar_relatorio() -> bool:
 	return ctl.gravar_relatorio() if modulo else false
 
 
+func esperar_gravacao() -> void:
+	if modulo:
+		ctl.esperar_gravacao()
+
+
 func registro_recente(n: int) -> PackedStringArray:
 	return ctl.registro_recente(n) if modulo else PackedStringArray()
 

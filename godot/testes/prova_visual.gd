@@ -305,6 +305,7 @@ func _contraste(img: Image, r: Rect2, cor: Color) -> float:
 func _linha_do_tempo() -> Array:
 	var linhas: Array = []
 	var pasta: String = Forja.pasta_relatorios
+	Forja.esperar_gravacao()
 	for f in DirAccess.get_files_at(pasta):
 		if f.begins_with("linha-do-tempo-") and f.ends_with(".jsonl"):
 			for s in FileAccess.get_file_as_string(pasta.path_join(f)).split("\n", false):

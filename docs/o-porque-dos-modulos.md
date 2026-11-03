@@ -181,8 +181,8 @@ Cada seção é uma pasta ou um arquivo; o ponto é o símbolo, nunca a linha. O
 - `pads.c`, `pad_rumble`: a duração do rumble do simulado corre no tempo do jogo. Um golpe de 260 ms de parede caberia entre dois quadros de um corredor lento, e o SDL não recebe prazo.
 - `pads.c`, `conectou`: a sessão com `--simular` não abre o controle de verdade, porque abrir o acende.
 - `pads.c`, `abrir_cru`: só o DualSense que se declara USB tem o relatório 0x01 de 64 bytes.
-- `gravador.c`: a linha vai ao sistema na hora (o stdio sem buffer) e o `fdatasync` sai do quadro, para um fio que desce ao disco no máximo uma vez por segundo, e para o fechamento. O jogo que cai não perde linha, porque o que foi escrito já está no núcleo; só um corte de luz perde até o último segundo. O `fdatasync` por linha custava de 14 a 350 ms no SSD (D01).
-- `gravador.c`: no Windows não há o fio, porque o `FlushFileBuffers` e o `WriteFile` no mesmo `HANDLE` se esperam; a descida ao disco fica para o fechamento.
+- `gravador.c`: o fio principal só copia a linha para a fila em memória. O fio do arquivo faz o `write` e, no máximo uma vez por segundo, o `fdatasync`; o fechamento escreve o resto da fila e desce ao disco. No ext4, o `write` às vezes espera o diário (`jbd2`): um `write` levou 115 ms no SSD sob carga (D01). O jogo que cai perde só o que ainda estava na fila; um corte de luz perde até o último segundo.
+- `gravador.c`, `grav_esperar`: quem lê o próprio arquivo no meio da sessão (a prova do jogo) espera a fila esvaziar antes; o jogo nunca chama.
 - `linha_tempo.c`: as chaves da cabeça vencem, porque um JSON com chave repetida quebra os leitores estritos.
 - `mascara.c`: os octetos 4 e 5 se zeram.
 - `mascara.c`, `tenta_corrido`: 12 dígitos hex só são MAC com uma letra a-f; uma data de 12 dígitos não é MAC.

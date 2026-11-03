@@ -89,6 +89,7 @@ public:
   Dictionary ultimo_veredito(int lugar, int feature) const;
   Dictionary controle_do_relatorio(int lugar) const;
   bool gravar_relatorio();
+  void esperar_gravacao();
   void registrar(const String &linha);
   void evento(const String &tipo, int jogador, const Dictionary &campos);
   void t_musica(float s);
