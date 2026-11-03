@@ -56,7 +56,7 @@ qualquer aparelho, não desta noite.
   contador em 000 e o carretel cheio dizem que a fita está virgem: esta noite se grava; o aviso vale para depois.
 - **As quatro armaduras** (`tela_intro.gd`, `neon.gdshader`): o aro de cada pedestal é o VU da nota. Fica apagado e
   sobe em quatro semicolcheias na batida antes da martelada; ao acender, brilha 3,0 e assenta em 1,5. A câmera conta
-  os quatro: chega ao P1 e anda de pedestal em pedestal, num travelling de 1,25 batida, até o P4. Depois recua para os
+  os quatro: chega ao P1 e anda de pedestal em pedestal, num travelling de 1 batida, até o P4. Depois recua para os
   quatro na volta da música. As batidas, as notas e as marteladas da G01 não mudaram.
 - **A prova** (`prova_do_jogo.gd`) agora confere também:
   - REC e PLAY no mesmo quadro;

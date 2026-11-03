@@ -73,7 +73,7 @@ seguinte: abre o virar e depois o intervalo.
 | tremor da câmera | até 4 batidas | nenhum | `main.gd:898` (todo tremor de sala passa aqui) | troca `Opcoes.tremor` por `not Opcoes.reduzido()` |
 | o giro do título | `_t * 0.08` | parado | `main.gd:848` | idem |
 | push-in, órbita, travelling, grua | os do 01 | corte seco para o plano final | as poses da câmera (G01, G05) | regra abaixo |
-| roll da Dissonância e a lente a 18 mm | sim | não | a Dissonância (Q5, G05) | regra abaixo |
+| roll da Dissonância e a lente a 24 mm | sim | não | a Dissonância (Q5, G05) | regra abaixo |
 | squash e stretch | até 20 % | até 5 % | o boneco e os minigames | `Opcoes.esmagar` |
 | hit-stop | 2 quadros | nenhum | o `secao.gd` de cada seção (`_parar` da K1) | `Opcoes.parada` |
 | o corpo que abaixa no tempo | 2 % | nenhum | o boneco (G08) | regra abaixo |

@@ -78,7 +78,7 @@ ser um objeto da noite, e «a quatro mãos» é figura literária.
    último tempo antes do enrosco a música arrasta (`pitch_scale` de 1,0 a 0,94 em 1 batida); no enrosco ela cala e o
    tom volta em 2 batidas enquanto some; vem o rasgo longo ([06](../arte/06-interface-e-texto.md#o-rasgo-de-vhs):
    `rasgo` 0,6, `aberracao` 8,0 no pós do mundo, sobe em 1 batida e desce em 2, a `semente` nova a cada 2 quadros), o
-   roll de 6° (2 batidas, volta em 1) e, no auge, a lente abre de 35 a 18 mm em 1 batida e fecha em 1. Com o piscar
+   roll de 6° (2 batidas, volta em 1) e, no auge, a lente abre de 35 a 24 mm em 1 batida e fecha em 1. Com o piscar
    desligado, sem rasgo; com o movimento reduzido, sem rasgo, sem roll e sem a lente.
 
 ## Como se prova

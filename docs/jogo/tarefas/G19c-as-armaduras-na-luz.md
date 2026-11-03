@@ -2,7 +2,7 @@
 
 | Tamanho | Depende de | Estado |
 | --- | --- | --- |
-| P | G19b | aberta |
+| P | G19b | feita |
 
 ## Por quê
 
@@ -26,3 +26,18 @@ Fotos em `~/.local/state/forja-casa/fotos/G19b/` (o close de cada lugar aos 12, 
 
 - Prancha dos closes antes e depois, na GPU, sem `--fixed-fps`.
 - As provas da G01 e `scripts/ci-local.sh --rapido` verdes.
+
+## O que se fez
+
+- **A luz da armadura** (`salao.gd`, `luz_da_armadura`): cada pedestal tem uma chave `SpotLight3D` na frente, à esquerda
+  e acima, na cor do lugar com 35 % de `TUNGSTENIO`, e um recorte `OmniLight3D` atrás, na cor do lugar, 3,0 cada (o teto
+  do jogador no [07](../arte/07-vfx.md)). Acendem junto com `acender`, ficam até o fim da introdução e apagam no `terminar`.
+  A forma e o material aparecem; o corpo não é tingido.
+- **O close** (`tela_intro.gd`): a câmera fica de 3/4, mais perto, e enquadra a armadura do lugar. Fica uma batida na luz
+  de quem acendeu e anda uma batida ao pedestal seguinte, terminando num tempo. As armaduras já acesas entram atrás, de
+  propósito, em fila; a próxima, apagada, fica fora do quadro.
+- **A lente do auge** (`LENTE_NO_AUGE`) é 24 mm. O [01](../arte/01-cinema.md), o [10](../arte/10-acessibilidade.md), a G16, a
+  G01 e a G19b dizem os valores novos.
+- As batidas, as notas, as marteladas e a vibração da G01 não mudaram.
+- **As provas:** `tests/prova_do_jogo.sh` e `ci-local.sh --rapido` verdes. A prancha dos closes saiu na GPU (Forward+, RTX
+  4060, num Xvfb), a 1920×1080, sem `--fixed-fps`.

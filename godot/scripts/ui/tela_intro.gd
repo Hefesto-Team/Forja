@@ -17,12 +17,14 @@ const ACENDER_S := 4.0 / 60.0
 const TOM_ENROSCADO := 0.94
 const ROLAGEM := 6.0
 const LENTE := 35.0
-const LENTE_NO_AUGE := 18.0
+const LENTE_NO_AUGE := 24.0
 const BRILHO_DO_ARO := 1.5
 const ARO_NO_ACENDER := 3.0
 const SOBE_O_VU := 4
 const CONTA := NOS_PEDESTAIS
 const RECUA := 34.0
+const FICA_NA_LUZ := 1.0
+const ANDA := 1.0
 
 var t := 0.0
 var acabou := false
@@ -67,6 +69,7 @@ func comecar(sala: Salao, bonecos: Array) -> void:
 		p.cabeca(false)
 		p.acender(0.0)
 		_aro(l, 0.0, BRILHO_DO_ARO)
+		salao.luz_da_armadura(l, 0.0)
 	_texto_do_mundo(false)
 	queue_redraw()
 
@@ -83,6 +86,8 @@ func terminar() -> void:
 		p.animar("idle")
 	for l in 4:
 		_aro(l, 1.0, BRILHO_DO_ARO)
+		if salao:
+			salao.luz_da_armadura(l, 0.0)
 	_texto_do_mundo(true)
 	_estatica = 0.0
 	queue_redraw()
@@ -184,7 +189,9 @@ func quadro(dt: float) -> void:
 			_acender_a_armadura(l)
 		var p: ForjaPlayer = jogadores[l]
 		if t >= ACENDE[l]:
-			p.acender(clampf((t - ACENDE[l]) / ACENDER_S, 0.0, 1.0))
+			var k := clampf((t - ACENDE[l]) / ACENDER_S, 0.0, 1.0)
+			p.acender(k)
+			salao.luz_da_armadura(l, k)
 		_aro(l, vu_do_aro(l, t), brilho_do_aro(l, t))
 	if b >= VOLTA and not _voltou:
 		_voltou = true
@@ -263,7 +270,7 @@ func pose_da_camera() -> Array:
 		return [quarto[0].lerp(pedestais[0], k), quarto[1].lerp(pedestais[1], k)]
 	var de := clampi(int((bt - NOS_PEDESTAIS) / 3.0), 0, 3)
 	var ate := mini(de + 1, 3)
-	var k := entra_sai((bt - NOS_PEDESTAIS - de * 3.0 - 0.25) / 1.25)
+	var k := entra_sai((bt - NOS_PEDESTAIS - de * 3.0 - FICA_NA_LUZ) / ANDA)
 	var a := _lugar_da_camera(de)
 	var b2 := _lugar_da_camera(ate)
 	return [a[0].lerp(b2[0], k), a[1].lerp(b2[1], k)]
@@ -273,7 +280,7 @@ func _lugar_da_camera(l: int) -> Array:
 	var p := Vector3(-4.2 + l * 2.8, 0.0, 4.4)
 	if salao and l < salao.pedestais.size():
 		p = salao.pedestais[l] - Vector3(0, 0.32, 0)
-	return [p + Vector3(0.6, 2.05, 4.1), p + Vector3(0, 0.95, 0)]
+	return [p + Vector3(2.2, 1.4, 1.6), p + Vector3(-0.2, 0.55, 0)]
 
 
 func firmeza() -> float:

@@ -83,7 +83,7 @@ Reduzido faça tudo isto:
 | --- | --- | --- |
 | tremor da câmera | até 4 batidas, amplitude do evento | nenhum |
 | push-in, órbita, travelling, grua | os do [01](01-cinema.md#o-plano-de-cada-momento) | corte seco para o plano final |
-| roll da Dissonância (6°) e a lente a 18 mm | sim | não |
+| roll da Dissonância (6°) e a lente a 24 mm | sim | não |
 | squash e stretch | até 20 % | até 5 % |
 | hit-stop | 2 quadros | nenhum |
 | o corpo que abaixa no tempo | 2 % | nenhum |

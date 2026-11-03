@@ -52,7 +52,7 @@ compasso da faixa do título (115 BPM: batida de 522 ms, compasso de 2087 ms).
 | título | o gravador desenhado em 2D, de cima, cobre a tela | sem lente | 2D | parado; o VU acompanha a trilha | sai no PLAY |
 | PLAY | o mesmo quadro: o ✕ afunda REC e PLAY e acende a luz do REC | sem lente | 2D | os carretéis giram 135°/batida, `RETA`; o contador sai de 000, uma casa por batida | corte seco no primeiro tempo 1 depois das 4 batidas |
 | introdução 0–8,35 s (batidas 0–16) | a bigorna | 35 mm | `[B + Vector3(3.2, 2.2, 4.2), B + Vector3(0, 1.2, 0)]` | parado | — |
-| introdução 8,35–18,78 s (batidas 16–36) | um pedestal por vez | 35 mm | `[P + Vector3(0.6, 2.05, 4.1), P + Vector3(0, 0.95, 0)]`, `P` o pé do pedestal | chega ao P1 na batida 22, `ENTRA_SAI`; nas batidas 24, 27 e 30, um travelling de 1,25 batida ao pedestal seguinte; da 34 à 36 recua para os quatro | — |
+| introdução 8,35–18,78 s (batidas 16–36) | um pedestal por vez, de 3/4, com as armaduras já acesas atrás | 35 mm | `[P + Vector3(2.2, 1.4, 1.6), P + Vector3(-0.2, 0.55, 0)]`, `P` o pé do pedestal | chega ao P1 na batida 22, `ENTRA_SAI`; fica uma batida na luz de quem acendeu e, nas batidas 25, 28 e 31, faz um travelling de 1 batida ao pedestal seguinte; da 34 à 36 recua para os quatro | — |
 | introdução 18,78–25,04 s (batidas 36–48) | os quatro pedestais | 35 mm | `[Vector3(0, 2.9, 14.2), Vector3(0, 0.55, 4.4)]` | parado | corte seco para a construção no tempo 1 |
 
 - **O foco do título:** `camera.attributes = CameraAttributesPractical` com
@@ -94,7 +94,7 @@ A linha do tempo anda na grade de 115 BPM (`BATIDA_S = 60/115`); `t = 0` é o te
 | 0 – 8 (0 – 4,17) | a forja acesa na batida (`salao.pulso`, como no título); na batida 7 a música arrasta (`pitch_scale` de 1,0 a 0,94 em 1 batida) |
 | 8 – 16 (4,17 – 8,35) | a Dissonância, a fita enroscando: na batida 8 a música cala, o rasgo longo (`rasgo` 0,6, `aberracao` 8,0 no pós do mundo; sobe em 1 batida, desce em 2) e o roll de 6° (2 batidas, volta em 1); sem rasgo com o piscar desligado, sem rasgo nem roll com o movimento reduzido; `salao.apagado` sobe de 0 a 1, `ENTRA_SAI`; a estática cresce de 0 a 1 |
 | 16 – 24 (8,35 – 12,52) | escuro; a estática baixa para 0,35 em 6 batidas; a câmera vai ao pedestal do P1 e chega na 22 |
-| 24 – 36 (12,52 – 18,78) | as quatro armaduras vazias nos pedestais: visíveis, sem cabeça (`cabeca(false)`), na animação `"static"`, apagadas (`acender(0.0)`). Nas batidas 24 / 27 / 30 / 33 (12,52 / 14,09 / 15,65 / 17,22 s), a do P1, P2, P3, P4 acende: `acender(1.0)` em 4 quadros, 24 faíscas `Efeitos.faiscas(salao, pos + Vector3(0, 1.6, 0), Tema.JOGADOR[l], 24, 0.8)` (8 com o movimento reduzido). O aro de cada pedestal é o VU da nota: apagado até uma batida antes, sobe em quatro semicolcheias, da frente para trás (`parte` do `neon.gdshader`), e na martelada brilha 3,0 e assenta em 1,5 em uma batida, `SAI`. A câmera está no pedestal de quem acende |
+| 24 – 36 (12,52 – 18,78) | as quatro armaduras vazias nos pedestais: visíveis, sem cabeça (`cabeca(false)`), na animação `"static"`, apagadas (`acender(0.0)`). Nas batidas 24 / 27 / 30 / 33 (12,52 / 14,09 / 15,65 / 17,22 s), a do P1, P2, P3, P4 acende: `acender(1.0)` em 4 quadros, 24 faíscas `Efeitos.faiscas(salao, pos + Vector3(0, 1.6, 0), Tema.JOGADOR[l], 24, 0.8)` (8 com o movimento reduzido). O aro de cada pedestal é o VU da nota: apagado até uma batida antes, sobe em quatro semicolcheias, da frente para trás (`parte` do `neon.gdshader`), e na martelada brilha 3,0 e assenta em 1,5 em uma batida, `SAI`. Junto com `acender`, a luz da armadura (`salao.luz_da_armadura(l, k)`): uma chave `SpotLight3D` na frente, à esquerda e acima, e um recorte `OmniLight3D` atrás, na cor do lugar, 3,0 cada, até o fim da introdução. A câmera está no pedestal de quem acende |
 | 36 – 48 (18,78 – 25,04) | a forja reacende: `salao.apagado` desce a 0 em 4 batidas; a estática some; na batida 48, `acabou = true` |
 
   A estática, em `_draw()`: `RandomNumberGenerator` com
@@ -103,8 +103,8 @@ A linha do tempo anda na grade de 115 BPM (`BATIDA_S = 60/115`); `t = 0` é o te
   `Tema.GRAFITE` ou `Tema.ETIQUETA` com alfa de 0,05 a 0,25 × densidade
   (× 0,4 com `Opcoes.flashes` desligado; 0 com o movimento reduzido), e um
   véu `Color(Tema.FITA, 0.35 * escuro)` por cima.
-- **O que brilha e de quem:** só o néon dos jogadores (o anel e o contorno
-  das armaduras acesas) e a luz da forja (`TUNGSTENIO`, dono «forja»). Nada
+- **O que brilha e de quem:** só o néon dos jogadores (o anel, o contorno
+  e a luz das armaduras acesas) e a luz da forja (`TUNGSTENIO`, dono «forja»). Nada
   na cor de jogador fora do jogador.
 
 ## O som
