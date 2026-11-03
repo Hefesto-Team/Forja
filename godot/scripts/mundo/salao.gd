@@ -19,6 +19,10 @@ const PORTOES := [
 const FOCO_ACESO := 3.2
 const FOCO_APAGADO := 0.55
 const VITRINE_MAX := 18
+const CHAVE_DA_ARMADURA := Vector3(-0.6, 1.8, 2.4)
+const RECORTE_DA_ARMADURA := Vector3(-1.0, 1.7, -1.0)
+const CHAVE_ACESA := 3.0
+const RECORTE_ACESO := 3.0
 
 const X_OESTE := -12.0
 const X_LESTE := 12.0
@@ -30,6 +34,7 @@ var pedestais: Array[Vector3] = []
 var pedestais_no: Node3D
 var luzes_das_bigornas: Array[OmniLight3D] = []
 var focos_da_montagem: Array[Node3D] = []
+var luzes_das_armaduras: Array = []
 var _palco_no: Node3D
 var _tw_bigorna := [null, null, null, null]
 var vitrine_no: Node3D
@@ -434,6 +439,34 @@ func _pedestais() -> void:
 		contra.visible = false
 		pedestais_no.add_child(contra)
 		focos_da_montagem.append(contra)
+		var chave := SpotLight3D.new()
+		chave.position = pos + CHAVE_DA_ARMADURA
+		chave.light_color = Tema.JOGADOR[i].lerp(Tema.TUNGSTENIO, 0.35)
+		chave.spot_range = 5.0
+		chave.spot_angle = 22.0
+		chave.spot_attenuation = 0.5
+		chave.shadow_enabled = false
+		chave.visible = false
+		pedestais_no.add_child(chave)
+		chave.look_at_from_position(chave.position, pos + Vector3(0, 0.75, 0), Vector3.UP)
+		var recorte := OmniLight3D.new()
+		recorte.position = pos + RECORTE_DA_ARMADURA
+		recorte.light_color = Tema.JOGADOR[i]
+		recorte.omni_range = 2.2
+		recorte.shadow_enabled = false
+		recorte.visible = false
+		pedestais_no.add_child(recorte)
+		luzes_das_armaduras.append([chave, recorte])
+
+
+func luz_da_armadura(l: int, k: float) -> void:
+	if l < 0 or l >= luzes_das_armaduras.size():
+		return
+	var par: Array = luzes_das_armaduras[l]
+	(par[0] as Light3D).light_energy = CHAVE_ACESA * k
+	(par[1] as Light3D).light_energy = RECORTE_ACESO * k
+	for luz in par:
+		(luz as Light3D).visible = k > 0.0
 
 
 func acender_focos(ligado: bool) -> void:

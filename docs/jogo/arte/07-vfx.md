@@ -36,6 +36,7 @@ As tintas das seções nunca brilham: são impressas (energia 1,0, sem glow). O
 | a luz de dono (omni que pinta o chão) | o jogador | `OmniLight3D` | 0,9, alcance 3,4 m | no jogo, ao lado do cavaleiro |
 | a runa ou o alvo do minigame | o jogador | `neon` | 2,0; 2,6 no acerto, por 4 quadros | o que é dele |
 | as faíscas do golpe dele | o jogador | `neon` | 2,4 | 12 quadros |
+| a luz da armadura na introdução: a chave (`SpotLight3D`, a cor do lugar com 35 % de `TUNGSTENIO`) e o recorte (`OmniLight3D`, a cor do lugar) | o jogador | luz | 3,0 cada | do acender ao fim da introdução |
 | o contra-luz no resultado | o vencedor | `DirectionalLight3D` | 0,8 | 4 batidas |
 | o confete do vencedor | o vencedor | `neon` | 1,0 (sem glow) | o pódio |
 | o tubo da arquitetura | o mundo | `neon` | 1,0 a 1,1 no tempo 1 | sempre |

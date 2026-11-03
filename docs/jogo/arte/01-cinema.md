@@ -34,9 +34,9 @@ Sensor full frame (24 mm de altura). FOV vertical = 2·atan(12/f).
 | lente | FOV vertical | uso |
 | --- | --- | --- |
 | 14 mm | 81,2° | nunca (distorce o cavaleiro) |
-| 18 mm | 67,4° | nunca no jogo; só a Dissonância no auge |
+| 18 mm | 67,4° | nunca |
 | 21 mm | 59,5° | nunca |
-| 24 mm | 53,1° | o plano de estabelecimento de uma seção |
+| 24 mm | 53,1° | o plano de estabelecimento de uma seção; o auge da Dissonância |
 | 28 mm | 46,4° | a corrida |
 | 35 mm | 37,8° | o salão, a arena, o pódio |
 | 40 mm | 33,4° | o padrão do jogo de hoje |
@@ -174,7 +174,7 @@ A Dissonância é a fita enroscando. É a única hora em que a câmera quebra as
 regras, e por isso ela assusta.
 
 - roll de 6° em 2 batidas, volta em 1;
-- a lente abre até 18 mm em 1 batida (só no auge);
+- a lente abre até 24 mm em 1 batida (só no auge);
 - `aberracao` vai a 0,8 e `rasgo` a 0,6, e volta em 2 batidas;
 - a música perde tom (`pitch_scale` 1,0 para 0,94 em 1 batida, volta em 2);
 - o som ganha os dropouts do tratamento de fita
@@ -231,7 +231,7 @@ no BPM da tela.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | título | o gravador visto de cima | sem lente | até o ✕ | trilha do título, 115 BPM | nada | o logo; "Botão ✕ (Gravar)" na fita crepe |
 | 2 | PLAY | o ✕ afunda REC e PLAY juntos; a luz do REC acende | sem lente | 4 batidas | `fx_play` | o motor no controle de quem apertou, e a luz dele pisca no vermelho do REC | o contador sai de 000 |
-| 3 | a introdução (G01) | a bigorna; a câmera conta os quatro, um pedestal por vez, e recua para os quatro | 35 mm | 25 s | vento, bigorna por lugar | uma martelada por lugar, ao acender | nenhum |
+| 3 | a introdução (G01) | a bigorna; a câmera conta os quatro, um pedestal por vez, de 3/4, com a armadura na luz do lugar, e recua para os quatro | 35 mm | 25 s | vento, bigorna por lugar | uma martelada por lugar, ao acender | nenhum |
 | 4 | montagem | quatro colunas | 50 mm | até todos prontos | trilha da construção, 120 BPM | o tique de cada troca de peça | as partes, os stats, o nome |
 | 5 | os prontos | travelling pelos quatro | 85 mm | 4 compassos | o acorde da Forja, uma nota por cavaleiro | o batimento no controle de cada um, na vez dele | o nome de cada um na cor dele |
 | 6 | salão | a forja inteira | 35 mm | até alguém escolher | trilha do salão, 110 BPM | nada | o nome do portão sob o cursor |
