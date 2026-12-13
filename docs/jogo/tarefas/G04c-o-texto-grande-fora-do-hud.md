@@ -13,9 +13,9 @@ perdem contraste. Quem liga o texto grande para ler melhor encontra justamente e
 ## Ler antes
 
 - [06 — o texto](../arte/06-interface-e-texto.md): o piso de 30 px, a área segura e o contraste de 3:1.
-- [F09b](F09b-os-achados-da-prova-visual.md): os achados da prova visual no texto normal. A tela parada já está lá e
+- F09b: os achados da prova visual no texto normal. A tela parada já está lá e
   na F09d, por isso não entra aqui.
-- [G04, «O que foi feito»](G04-o-hud-de-cada-jogador.md#o-que-foi-feito-leva-1-as-telas).
+- G04, «O que foi feito».
 
 ## O estado de hoje
 

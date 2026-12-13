@@ -5,14 +5,14 @@
 
 ## Por quê
 
-A [G07](G07-a-narrativa-leve.md) entrou com as falas, o fim de cada faixa filmado (o vencedor a 50 mm, o inserto do
+A G07 entrou com as falas, o fim de cada faixa filmado (o vencedor a 50 mm, o inserto do
 último a 85 mm com a cara emburrada) e a «VIRADA!» carimbada no placar, provados na prova do jogo. O fim da noite
 ficou de fora: o encarte com cada faixa e quem venceu, na caneta, e o fim da fita com o contador parado. Ficaram de
 fora também as partes que mexem no kit do minigame e no 13, que são de outra frente na leva 1.
 
 ## Ler antes
 
-- [G07, o encarte da noite e o fim da fita](G07-a-narrativa-leve.md#o-encarte-da-noite-os-créditos) (as medidas, a
+- G07, o encarte da noite e o fim da fita (as medidas, a
   ordem, o som e o controle de cada passo)
 - [01, os créditos são o encarte](../arte/01-cinema.md#os-créditos-são-o-encarte)
 - [O kit do minigame, no 13](../13-arquitetura.md#o-kit-do-minigame--h04)

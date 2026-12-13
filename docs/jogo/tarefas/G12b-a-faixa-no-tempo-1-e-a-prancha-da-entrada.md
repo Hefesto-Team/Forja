@@ -5,13 +5,13 @@ visual)
 
 ## Por quê
 
-A [G12](G12-a-apresentacao-do-minigame.md) entrou com a cortina, o verbo no tempo 1 e o J-card, provados na prova do
+A G12 entrou com a cortina, o verbo no tempo 1 e o J-card, provados na prova do
 jogo. Três partes da ficha ficaram de fora por tocarem em código de outra frente (o começo da faixa e o apito) ou em
 provas grandes (a prancha e a matriz da prova visual).
 
 ## Ler antes
 
-- [G12, o som e a diversão](G12-a-apresentacao-do-minigame.md#o-som)
+- G12, o som e a diversão
 - [O kit do minigame, no 13](../13-arquitetura.md#o-kit-do-minigame--h04) (a contagem de entrada da H06)
 
 ## O estado de hoje

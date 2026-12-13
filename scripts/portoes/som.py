@@ -1,27 +1,4 @@
 #!/usr/bin/env python3
-"""O portão de som: todo som que o jogo toca está no mapa do áudio, e todo
-arquivo do mapa tem a duração e o pico que o mapa diz, sem clique.
-
-Lê as regras de scripts/portoes/som.json (as chamadas e o índice do argumento
-que é o id, o caminho do mapa, as tolerâncias) e confere:
-
-  1. todo id tocado existe no mapa (`docs/jogo/audio/mapa.csv`): o literal no
-     argumento da chamada, e os dois lados de um `"a" if x else "b"`. Uma
-     chamada sem literal (o id numa variável) aparece como «não se lê»;
-  2. a grafia: o id que só existe no mapa com outra caixa é achado próprio;
-  3. cada linha do mapa com `arquivo`: o arquivo existe; se é WAV, a duração
-     bate com `duracao_ms` (± a tolerância), o pico não passa do `pico_dbfs`
-     da linha nem do teto geral, e o começo e o fim não estalam (a amostra na janela da
-     borda acima do limiar). OGG e outros: «não medido».
-
-Sem o mapa, diz quantos ids ficaram sem conferência.
-
-MODO: entra em AVISO (não reprova o CI) até o mapa do áudio e os arquivos
-entrarem. Para virar, ponha "modo": "reprova" em scripts/portoes/som.json (a
-ficha V08 diz quando). Para testar a régua sem virar: --modo reprova.
-
-Uso: python3 scripts/portoes/som.py [--raiz DIR] [--regras ARQ] [--modo aviso|reprova]
-"""
 import array
 import csv
 import math
@@ -35,7 +12,6 @@ LITERAL = re.compile(r"\"((?:[^\"\\]|\\.)*)\"|'((?:[^'\\]|\\.)*)'")
 
 
 def ids_tocados(raiz, r):
-    """{id: [(caminho, linha), ...]} e a lista das chamadas sem literal."""
     tocados, dinamicas = {}, []
     chamadas = r.get("chamadas", {})
     rx = {n: re.compile(r"(?<![\w.])" + re.escape(n) + r"\s*\(") for n in chamadas}
@@ -63,7 +39,6 @@ def ler_mapa(caminho, colunas):
 
 
 def medir_wav(caminho, janela_ms):
-    """(duração em ms, pico em dBFS, maior amostra no começo, no fim), 0..1."""
     with wave.open(str(caminho), "rb") as w:
         canais, largura, taxa, n = w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()
         cru = w.readframes(n)

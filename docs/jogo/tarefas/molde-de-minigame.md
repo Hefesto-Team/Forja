@@ -6,7 +6,7 @@ página, a linha do minigame em [03](../03-os-45-minigames.md) e o
 [as decisões comuns](../13-arquitetura.md#as-decisões-comuns-dos-minigames--h08)
 — e nada mais. O código do kit está em
 `godot/scripts/minigames/minigame.gd` (H04, com os acréscimos da
-[H08](H08-os-acrescimos-do-kit.md)); os exemplos pequenos e completos são
+H08); os exemplos pequenos e completos são
 `godot/testes/minigame_de_prova.gd` (a nota por tempo, o cabo que cai) e
 `godot/testes/minigame_de_tempo.gd` (a fila de notas, o coop, o fim em tempo
 de música).
@@ -35,7 +35,7 @@ relógio, das janelas, do fim, das sensações e do item). Sem a H08 no
 Antes de montar o cenário, a sessão lê a linha do seu minigame em
 [os kits nos 45 minigames](../14-os-assets-kenney.md#os-kits-nos-45-minigames)
 e usa aquelas peças pelo nome real, com `Kit.peca(pai, "<pacote>/<peça>", ...)`
-(a escala do pacote é automática, [G10](G10-a-biblioteca-kenney.md)). Se o kit
+(a escala do pacote é automática, G10). Se o kit
 ainda não está em `godot/assets/kenney/`, a sessão pede ao André que rode
 `python3 scripts/importar_kenney.py <zip> <pacote>` e, enquanto isso, monta com
 o Mini Dungeon e anota no quadro que o cenário espera o kit. Onde a tabela diz

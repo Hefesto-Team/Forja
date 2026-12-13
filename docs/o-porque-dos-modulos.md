@@ -55,7 +55,7 @@ Cada seção é uma pasta ou um arquivo; o ponto é o símbolo, nunca a linha. O
 - `_ao_mudar_os_controles`: um controle que cai e volta pode voltar noutro nó de áudio, então a placa de som se refaz.
 - Refazer a placa na nova busca do título cortaria o piado de quem acabou de entrar.
 - A câmera guarda a largura em telas 16:10 (o Steam Deck).
-- `_trocar`: a troca de cena cabe em 400 ms, pelo [estudo 02](estudos/02-manuais-de-ui-e-ux.md) (item 26).
+- `_trocar`: a troca de cena cabe em 400 ms, pelo estudo 02 (item 26).
 - `_registrar_na_colecao`: a coleção fala pelo apelido do portão; o slot (`S01_J01`) não acende portão.
 
 ## godot/scripts/minigames/minigame.gd

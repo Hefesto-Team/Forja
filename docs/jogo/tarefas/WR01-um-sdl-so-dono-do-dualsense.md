@@ -1,7 +1,7 @@
 # WR01 — Um SDL só, dono do DualSense
 
 **Sprint:** W · **Tamanho:** M · **Depende de:** — (vai antes da [WR02](WR02-o-radio-com-tudo-que-o-sdl-sabe.md),
-que liga o rádio, e corrige a isenção da [WE01](WE01-a-caixa-unica.md))
+que liga o rádio, e corrige a isenção da WE01)
 
 ## Por quê
 
@@ -18,7 +18,7 @@ As duas referências que emulam a plataforma fazem o contrário: um SDL só no p
 
 - [ADR 005 — O rádio nativo só entrada](../../adr/005-o-radio-nativo-so-entrada.md) e
   [ADR 007 — O jogo e o 3D em Godot](../../adr/007-o-jogo-e-o-3d-em-godot.md) (a frase «o Godot 4.4 não usa SDL»)
-- [F04 — O P1 e o LED](F04-p1-e-o-led.md) (a cor e as luzinhas de cada lugar)
+- F04 — O P1 e o LED (a cor e as luzinhas de cada lugar)
 - [05 — Háptica e controle](../05-haptica-e-controle.md) (a suspeita (d), fechada como «o Godot não vibra»)
 
 ## O estado de hoje

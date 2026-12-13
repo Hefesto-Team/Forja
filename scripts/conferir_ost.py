@@ -34,7 +34,6 @@ NOME_MINIGAME = re.compile(r"^MUS_S(\d\d)_J(\d\d)$")
 
 
 def nome_certo(pasta, slot):
-    """O slot cabe na pasta? S01 tem J01..J05, S02 tem J06..J10, e assim por diante."""
     if pasta in SECOES:
         m = NOME_MINIGAME.match(slot)
         if not m:
@@ -49,7 +48,6 @@ def nome_certo(pasta, slot):
 
 
 def ler_ogg(caminho):
-    """(taxa, canais, segundos) de um OGG Vorbis, ou o motivo de não ser um."""
     with open(caminho, "rb") as f:
         cabeca = f.read(4096)
         f.seek(0, os.SEEK_END)
@@ -77,7 +75,6 @@ def ler_ogg(caminho):
 
 
 def ler_mapa(caminho, slot):
-    """O motivo de o mapa não valer, ou None se vale e foi conferido."""
     try:
         with open(caminho, encoding="utf-8") as f:
             d = json.load(f)
@@ -97,7 +94,6 @@ def ler_mapa(caminho, slot):
 
 
 def conferir(pasta):
-    """[(arquivo relativo à pasta, o que não confere)] e o resumo {faixas, bytes}."""
     problemas, faixas, total = [], [], 0
     for nome in sorted(os.listdir(pasta)):
         if nome in SOLTOS:
@@ -173,7 +169,6 @@ def relatar(pasta):
 
 
 def ogg_falso(taxa, canais, segundos, cabeca=b"\x01vorbis"):
-    """Um OGG de mentira: a página do cabeçalho e a página final (o granule)."""
     def pagina(tipo, granule, corpo):
         return (b"OggS" + bytes([0, tipo]) + struct.pack("<qIII", granule, 1, 0, 0)
                 + bytes([1, len(corpo)]) + corpo)

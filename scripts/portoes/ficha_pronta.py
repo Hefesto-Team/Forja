@@ -1,28 +1,4 @@
 #!/usr/bin/env python3
-"""O portão da ficha pronta: ficha marcada «pronta» no quadro tem todas as
-partes de docs/jogo/o-time/ficha-pronta.md.
-
-As partes são lidas da tabela «As partes» daquele documento (a primeira
-coluna, em negrito): o documento é a regra, e o portão segue quando ele muda.
-Para cada linha do quadro (`docs/jogo/tarefas/README.md`) cujo estado começa
-com «pronta», confere na ficha:
-
-  1. cada parte é um título `## <parte>` e tem texto embaixo (uma parte que
-     não se aplica diz «Não se aplica: <por quê>», e isso conta);
-  2. o «Ler antes» tem de um a três links, e cada link relativo aponta para
-     um arquivo que existe;
-  3. a âncora do link casa com um título do arquivo (a âncora do GitHub, a
-     mesma função do scripts/ler_antes.py);
-  4. o link sem âncora não aponta para arquivo de mais de 20 KB, salvo o
-     molde de minigame (a régua das fichas, que se lê inteiro) e o arquivo que
-     a própria ficha muda (está nos «Arquivos que mudam»: lê-lo é o trabalho);
-  5. o link não aponta para ficha **feito** no quadro: o que ela deixou está
-     no 13, e a ficha feita fica como registro do código de quando foi feita.
-
-Fichas em outro estado não se conferem. Modo: reprova (é portão da base).
-
-Uso: python3 scripts/portoes/ficha_pronta.py [--raiz DIR] [--modo aviso|reprova]
-"""
 import re
 import sys
 from pathlib import Path
@@ -34,14 +10,13 @@ import ler_antes  # noqa: E402
 
 REGRA = "docs/jogo/o-time/ficha-pronta.md"
 QUADRO = "docs/jogo/tarefas/README.md"
-LINHA_DO_QUADRO = re.compile(r"^\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|(.*)\|\s*$")
+LINHA_DO_QUADRO = re.compile(r"^\|\s*\[?([A-Z][A-Za-z0-9]*)(?:\]\(([^)]+)\))?\s*\|(.*)\|\s*$")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 LIMITE = 20 * 1024
 MOLDES = ("docs/jogo/tarefas/molde-de-minigame.md",)
 
 
 def partes(texto: str):
-    """As partes, na ordem da tabela «As partes»."""
     ini = texto.find("## As partes")
     if ini < 0:
         return []
@@ -51,7 +26,6 @@ def partes(texto: str):
 
 
 def secoes(texto: str):
-    """{título normalizado: corpo} dos `## ` da ficha."""
     achou, atual, corpo = {}, None, []
     for linha in texto.splitlines():
         if linha.startswith("## "):
@@ -83,7 +57,7 @@ def main() -> int:
     feitas = set()
     for linha in quadro:
         m = LINHA_DO_QUADRO.match(linha)
-        if m and m.group(3).split("|")[-1].strip().lower().startswith("feito"):
+        if m and m.group(3).split("|")[-1].strip().lower().startswith("feito") and m.group(2):
             feitas.add((pastas / m.group(2)).resolve())
     conferidas = 0
     for n, linha in enumerate(quadro, 1):

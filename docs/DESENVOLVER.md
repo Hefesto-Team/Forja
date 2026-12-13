@@ -290,7 +290,7 @@ scripts/trilha_ambiente.sh tela         # a bancada da trilha, noutro terminal
 ```
 
 A **bancada** (`scripts/trilha_tui.py`, ficha
-[H10](jogo/tarefas/H10-a-bancada-da-trilha.md)) tem os 55 slots à esquerda e,
+H10) tem os 55 slots à esquerda e,
 à direita, a ficha da faixa, o título, a descrição e as candidatas com o
 andamento de cada uma. Os botões: Descrever, Gerar, Mais esforço, Refazer,
 Escolher, Ouvir e Soltar a placa. **Nada se perde**: tudo é gravado assim que
@@ -353,6 +353,6 @@ A prancha dos corpos grava `docs/imagens/kenney/corpos.jpg` e `corpos_silhueta.j
 | `scripts/` | `compilar.sh` (o build reproduzível do módulo), `exportar.sh` (o jogo exportado), `gauntlet.sh` (a prova com defeitos de mentira), `mapa_do_controle.js` (as camadas do mapa, dos SVGs do app) |
 | `tests/` | a prova do jogo, a da bancada, a da exportação e a do som |
 | `experimental/` | a bancada dos experimentos e os resultados anotados |
-| `docs/` | as salas, o som, as decisões ([docs/adr](adr/README.md)) e os estudos ([docs/estudos](estudos/README.md)) |
+| `docs/` | as salas, o som, as decisões ([docs/adr](adr/README.md)) e os estudos (docs/estudos) |
 | `udev/` | a regra para ler e escrever o hidraw sem root |
 

@@ -144,10 +144,10 @@ pasta não mexe em `godot/scripts`.
 
 | ficha | o que leva ao jogo | de onde |
 | --- | --- | --- |
-| [G13](../tarefas/G13-o-cavaleiro-montavel.md) | o corte das peças, a montagem e a tela de montagem com a forja | [04](04-o-cavaleiro.md) |
-| [G14](../tarefas/G14-a-cor-e-a-letra-da-fita.md) | os tokens e as quatro fontes no `tema.gd`, sem cor escrita fora dele | [02](02-cor-e-letra.md) |
-| [G15](../tarefas/G15-a-luz-o-pos-e-o-brilho-com-dono.md) | a luz de cada seção, o pós da fita, o desgaste e o brilho com dono | [01](01-cinema.md), [07](07-vfx.md) |
-| [G16](../tarefas/G16-o-virar-da-fita-e-o-conforto.md) | o virar da fita, as Opções Movimento e Reações | [01](01-cinema.md), [09](09-reacoes.md), [10](10-acessibilidade.md) |
+| G13 | o corte das peças, a montagem e a tela de montagem com a forja | [04](04-o-cavaleiro.md) |
+| G14 | os tokens e as quatro fontes no `tema.gd`, sem cor escrita fora dele | [02](02-cor-e-letra.md) |
+| G15 | a luz de cada seção, o pós da fita, o desgaste e o brilho com dono | [01](01-cinema.md), [07](07-vfx.md) |
+| G16 | o virar da fita, as Opções Movimento e Reações | [01](01-cinema.md), [09](09-reacoes.md), [10](10-acessibilidade.md) |
 
 Os portões da [12](12-portoes.md) são do arquiteto e DevOps; os adesivos e
 os carimbos no jogo ganham ficha depois da prancha das reações

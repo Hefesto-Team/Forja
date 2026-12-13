@@ -1,23 +1,4 @@
 #!/usr/bin/env python3
-"""A bancada da Forja: a porta de entrada, em tela de terminal.
-
-A mesma lista de ferramentas do `run.sh` — ela é lida de lá, para não existir
-em dois lugares —, só que clicável, com o estado de cada coisa ao lado. Quem
-abre a bancada vê, antes de escolher, o que já está pronto e o que falta: as
-candidatas esperando escolha, o servidor no ar ou não, a memória da placa.
-
-A ferramenta escolhida roda no terminal de verdade, não dentro da tela: a
-bancada se recolhe, o comando imprime o que tem para imprimir, e ao voltar o
-que ele escreveu continua no histórico, para rolar depois.
-
-Três coisas no repositório se chamam «bancada», e é bom não confundir:
-esta tela (a porta de entrada), a bancada da trilha (`trilha_tui.py`, que
-conduz a geração da OST) e o Modo bancada do jogo (`tests/prova_da_bancada.sh`,
-onde se valida o controle). A sem sobrenome é esta.
-
-  ./run.sh                                       (o jeito certo)
-  oficina/trilha-venv/bin/python scripts/bancada_tui.py
-"""
 import os
 import re
 import shutil
@@ -38,7 +19,6 @@ PROMPTS = RAIZ / "scripts" / "trilha_prompts.json"
 
 
 def kit():
-    """As ferramentas, lidas do run.sh. Acrescentar lá aparece aqui."""
     texto = (RAIZ / "run.sh").read_text(encoding="utf-8")
     bloco = re.search(r"^KIT=\((.*?)^\)", texto, re.S | re.M)
     if not bloco:
@@ -68,7 +48,6 @@ def peso(pasta):
 
 
 def descritas():
-    """Quantas das 55 já têm título e descrição escritos."""
     import json
     try:
         d = json.loads(PROMPTS.read_text(encoding="utf-8"))["faixas"]
@@ -102,7 +81,6 @@ def placa():
 
 
 def estado(verbo):
-    """Linhas de estado da ferramenta, já com a cor. Lista vazia = sem estado."""
     if verbo == "trilha":
         c = conta(TRABALHO, ".wav")
         f = conta(OST, ".ogg")
@@ -260,7 +238,6 @@ class Bancada(App):
         self.rodar(self.kit[e.list_view.index][0])
 
     def rodar(self, verbo):
-        """Roda no terminal de verdade: o que o comando imprime fica no histórico."""
         ambiente = dict(os.environ, FORJA_SEM_SOLTAR="1")
         with self.suspend():
             os.system("clear")

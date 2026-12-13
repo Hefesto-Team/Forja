@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Copia as tabelas do cavaleiro do designer de sistemas para o jogo (G13).
-
-O jogo lê os stats, as peças, os itens, os arquétipos, os nomes e as regras de
-`godot/dados/`, cópias idênticas de `docs/jogo/sistemas/`: nenhum número de
-stat mora no código. Rode depois de mudar um CSV da pasta de sistemas:
-
-    python3 scripts/dados_do_cavaleiro.py            copia
-    python3 scripts/dados_do_cavaleiro.py --conferir sai com 1 se alguma cópia difere
-
-Só a biblioteca padrão.
-"""
 import filecmp
 import os
 import shutil

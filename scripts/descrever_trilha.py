@@ -76,7 +76,6 @@ def no_ar():
 
 
 def subir_ollama():
-    """Sobe o Ollama da pasta do projeto, se não estiver no ar. Devolve o processo (ou None)."""
     if no_ar():
         return None
     binario = RAIZ / "oficina" / "ollama" / "bin" / "ollama"
@@ -95,7 +94,6 @@ def subir_ollama():
 
 
 def soltar_a_placa(modelo=MODELO):
-    """Descarrega o modelo da memória da placa (o `ollama stop` pela API)."""
     if not no_ar():
         return False
     try:
@@ -106,7 +104,6 @@ def soltar_a_placa(modelo=MODELO):
 
 
 def memoria_da_placa():
-    """(usada_MiB, livre_MiB) — ou None sem nvidia-smi."""
     try:
         saida = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.free",
                                 "--format=csv,noheader,nounits"], capture_output=True, text=True, check=True).stdout
@@ -117,7 +114,6 @@ def memoria_da_placa():
 
 
 def o_pedido(ficha, usados=()):
-    """O que o modelo lê sobre esta faixa, em português, sem invenção."""
     linhas = ["Slot: %s" % ficha["slot"],
               "Andamento: %s bpm · Tom: %s · Dura %s s" % (ficha["bpm"], ficha["tom"], ficha["duracao_s"])]
     if ficha["tipo"] == "minigame":
@@ -168,7 +164,6 @@ TONS = re.compile(r"\b([A-G])(\s*#|\s*b|\s*sharp|\s*flat)?\s+(minor|major)\b", r
 
 
 def conferir(campos, usados=()):
-    """Rejeita o que não serve, para o modelo tentar de novo. Levanta ValueError."""
     titulo, descricao, prompt = campos["titulo"], campos["descricao"], campos["prompt"]
     palavras_nuas = titulo.split()
     if not 1 <= len(palavras_nuas) <= 5:
@@ -211,7 +206,6 @@ ARTIGOS = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "em", "no"
 
 
 def _palavras(titulo):
-    """As palavras de peso do título, sem acento, sem artigo e sem plural."""
     tabela = str.maketrans("áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÜÇ", "aaaaeeiooouucAAAAEEIOOOUUC")
     saida = set()
     for p in titulo.lower().translate(tabela).replace(",", " ").split():
@@ -224,8 +218,6 @@ def _palavras(titulo):
 
 
 class ModeloFalso:
-    """O modelo da prova: sem rede, sem placa, resposta previsível."""
-
     nome = "mentira"
 
     def descrever(self, ficha, esforco=0, usados=()):
@@ -237,8 +229,6 @@ class ModeloFalso:
 
 
 class ModeloOllama:
-    """O modelo de texto local, pelo Ollama."""
-
     def __init__(self, modelo=MODELO):
         self.nome = modelo
 
@@ -290,7 +280,6 @@ class ModeloOllama:
 
 
 def gravar(faixas_novas):
-    """Grava o trilha_prompts.json inteiro, de uma vez e sem perder o resto."""
     d = json.loads(PROMPTS.read_text(encoding="utf-8"))
     for slot, campos in faixas_novas.items():
         d["faixas"][slot].update(campos)
@@ -311,7 +300,6 @@ def slots_do_alvo(alvo, todas):
 
 
 def descrever(alvo, modelo, refazer=False, esforco=0, aviso=print):
-    """Descreve o que falta (ou tudo, com --refazer). Grava slot a slot."""
     todas = fichas()
     faixas = json.loads(PROMPTS.read_text(encoding="utf-8"))["faixas"]
     alvos = [s for s in slots_do_alvo(alvo, todas)

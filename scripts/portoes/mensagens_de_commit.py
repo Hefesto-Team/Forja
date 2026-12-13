@@ -1,20 +1,4 @@
 #!/usr/bin/env python3
-"""O portão das mensagens de commit: a mensagem é texto de gente, sem símbolo
-de botão, seta, marca de conferido nem emoji, e sem trailer de coautoria.
-
-Confere só os commits novos (o histórico antigo tem símbolos e não se
-reescreve). O intervalo, em ordem de preferência:
-
-  --intervalo A..B          o que for pedido;
-  BASE_DO_PR=<ramo>         num pull request: origin/<ramo>..HEAD;
-  ANTES=<sha>               num push: <sha>..HEAD (o `github.event.before`;
-                            zeros = ramo novo, cai no próximo);
-  o resto                   merge-base(HEAD, origin/main ou main)..HEAD.
-
-Intervalo vazio passa. Modo: reprova (é portão da base).
-
-Uso: python3 scripts/portoes/mensagens_de_commit.py [--raiz DIR] [--intervalo A..B] [--modo aviso|reprova]
-"""
 import os
 import re
 import subprocess

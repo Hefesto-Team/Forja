@@ -30,7 +30,6 @@ TESTE = re.compile(r"^\s*(?:\[\[?|test)\s")
 
 
 def comandos(texto: str):
-    """Os comandos, com as continuações juntadas, e a linha onde cada um começa."""
     junto, comeco = "", 1
     for n, linha in enumerate(texto.splitlines(), 1):
         if not junto:

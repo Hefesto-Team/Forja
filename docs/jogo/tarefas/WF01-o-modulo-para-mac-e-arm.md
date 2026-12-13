@@ -1,7 +1,7 @@
 # WF01 — O módulo também para macOS e para ARM
 
 **Sprint:** W · **Tamanho:** G · **Depende de:** [WU01](WU01-o-modulo-no-piso-do-godot.md) e
-[WU02](WU02-o-windows-provado-num-windows.md) (os jobs do CI que esta ficha copia), [WE01](WE01-a-caixa-unica.md) (a
+[WU02](WU02-o-windows-provado-num-windows.md) (os jobs do CI que esta ficha copia), WE01 (a
 caixa no CI); e da **palavra dela** sobre o macOS entrar no pacote (assinar para o macOS custa uma conta paga de desenvolvedor)
 
 ## Por quê

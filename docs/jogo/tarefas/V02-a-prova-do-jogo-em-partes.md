@@ -10,7 +10,7 @@ tempo brigam por ele na costura, e a esteira não consegue dizer que dois conjun
 ## Ler antes
 
 - [13 — Como uma ficha prova o que fez](../13-arquitetura.md#como-uma-ficha-prova-o-que-fez)
-- [F08 — A paridade](F08-a-paridade.md) e [F09 — A prova visual](F09-a-prova-visual.md) (o que elas deixam na prova)
+- F08 — A paridade e F09 — A prova visual (o que elas deixam na prova)
 
 ## O estado de hoje
 

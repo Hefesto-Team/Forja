@@ -52,7 +52,7 @@ entrar, cada um na sua pasta e **só quando uma ficha pedir**. Os outros não.
 | cenário e objetos | os kits com colormap: Castle, Tower Defense, Graveyard, Factory, Platformer, Pirate, Train, Survival, Fantasy Town, Blaster, Space Station, Prototype, Hexagon, Marble, Coaster, Minigolf, Car, Toy Car, Holiday, Food, Modular Buildings, Building, Modular Dungeon, Modular Cave, Modular Space, Cube Pets, Watercraft, City (Commercial, Industrial, Roads, Suburban) | os de cor sólida (Nature, Space, Racing, Furniture), os de textura própria (Retro Fantasy, Retro Urban), 3D Road Tiles, Brick Kit (peças de montar, fora do tom), os "(Classic)" e o Weapon Pack |
 | interface | UI Pack e UI Pack Sci-fi, só a versão em vetor; Input Prompts, só "Default" e "Vector" | tudo em pixel e em 1-bit |
 | áudio | Interface Sounds, UI Audio, Impact Sounds, Music Jingles, Digital Audio, Sci-fi Sounds | — |
-| fontes | nenhuma: Space Grotesk e JetBrains Mono continuam (o [estudo 03](../estudos/03-o-sistema-visual-do-app-hefesto.md)) | as fontes da Kenney |
+| fontes | nenhuma: Space Grotesk e JetBrains Mono continuam (o estudo 03) | as fontes da Kenney |
 | 2D | nada | os 154 pacotes 2D |
 
 **Os vidros:** alguns modelos do Factory, Mini Market, Mini Arcade, Food,
@@ -78,7 +78,7 @@ documenta). A escala que casa com os bonecos:
 | Modular Dungeon, Cave, Space | grade de 4 m | 0,25× |
 
 O fator vai na tabela `ESCALA_DO_PACOTE` de `godot/scripts/mundo/kit.gd`
-(ficha [G10](tarefas/G10-a-biblioteca-kenney.md)), e `Kit.peca` o aplica
+(ficha G10), e `Kit.peca` o aplica
 sozinho a partir do nome do pacote. O 1,4× do Castle Kit foi conferido na prancha da G10: a porta
 (0,61 m) fica em 1,71 m com o `K = 2,0`, acima do boneco de 1,52 m, então o fator não subiu a 1,5.
 
@@ -166,7 +166,7 @@ e mesmo esses usam kits para todo o resto.
   Mini Characters inteiro tem 13,9 MB; o que entra dele, cerca de 3,5 MB.
 - **O script faz a cópia:** `python3 scripts/importar_kenney.py <pasta> [<pasta>...]`
   (do All-in-1 em `oficina/kenney/`; `--de <zip ou pasta>` de outro lugar; `--lista` mostra a
-  curadoria; ficha [G10](tarefas/G10-a-biblioteca-kenney.md)) copia só o que entra,
+  curadoria; ficha G10) copia só o que entra,
   recusa pacote fora da curadoria, confere o esqueleto dos personagens com
   `scripts/conferir_bonecos.py` (G08), e escreve a linha do pacote em `godot/assets/LEIA-ME.md` e em
   `LICENCAS-DE-TERCEIROS.md` (nome, versão, CC0). Interface e áudio não passam por ele: o som entra
@@ -214,7 +214,7 @@ deles são de outro jogo. A interface da Forja é desenhada em código pelos
 objetos da fita do [06](arte/06-interface-e-texto.md) (a placa de casco, a
 etiqueta, o J-card, o chip, as lâmpadas e a dica de botão), em `Desenho`, nas
 cores do `Tema`. A prova do jogo confere que nenhum arquivo do UI Pack entrou.
-A ficha é a [G11](tarefas/G11-a-interface-com-o-ui-pack.md).
+A ficha é a G11.
 
 Do Input Prompts entraram seis ícones, onde faltava desenho: o botão de mudo e
 os cinco gestos do touchpad (`godot/assets/glifos/mudo.png` e

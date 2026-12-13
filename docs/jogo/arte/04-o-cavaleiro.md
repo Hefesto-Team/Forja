@@ -341,7 +341,7 @@ nenhum pacote de personagem além destes.
 
 ### O elenco da Willow, a exceção
 
-A bruxa, a múmia, o esqueleto e o zumbi da WillowBoxArt ([G18](../tarefas/G18-o-elenco-e-o-cenario-da-willow.md))
+A bruxa, a múmia, o esqueleto e o zumbi da WillowBoxArt (G18)
 são jogador, o esqueleto e o zumbi inclusive. A dona do projeto decidiu em 02/11/2026: ficam no elenco, entram na
 construção, no pré-montado e no sorteio (△), com a mesma regra de não repetir a cabeça de outro lugar; o pré-montado
 ainda evita o arquétipo de outro lugar.

@@ -11,7 +11,7 @@ os documentos que ela manda ler e mais nada.
 **A vibração**, os dois motores, cada um com o seu lado: o forte é o da
 esquerda, o fraco é o da direita. A mão sente o golpe antes do olho. As
 sensações são pedidas pelo nome, sempre por `Forja.sentir(l, nome, ms)`
-([F05](F05-o-haptico-forte.md)); nenhuma sala chama `Forja.vibrar`. A seção
+(F05); nenhuma sala chama `Forja.vibrar`. A seção
 usa as sensações da tabela e mais nada:
 
 | sensação | motores | na seção |
@@ -24,7 +24,7 @@ usa as sensações da tabela e mais nada:
 | `toque`, `acerto`, `perfeito`, `erro` | — | o kit e o coração da bomba |
 
 A barra de luz é a coadjuvante que **vira vida pelo brilho**: sempre a cor
-do lugar, nunca abaixo de 40% de brilho (o piso do [F04](F04-p1-e-o-led.md)
+do lugar, nunca abaixo de 40% de brilho (o piso do F04
 é 30%). O piscar do perfeito e o escurecer do erro são do kit (`_reagir`,
 H08, no máximo 0,5 s); depois dele, o minigame põe de volta o brilho da
 vida. A barra nunca vira bomba nem cor de equipe. As luzinhas de

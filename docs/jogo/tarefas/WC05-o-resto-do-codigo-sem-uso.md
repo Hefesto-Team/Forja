@@ -14,7 +14,7 @@ chamada vira API pública de um pacote. E a G14, que repinta o tema, gastaria tr
 ## Ler antes
 
 - [V07 — O código sem uso](V07-o-codigo-sem-uso.md) (a mesma régua: o que só tem a própria definição sai)
-- [X04 — O pacote do DualSense](X04-o-pacote-do-dualsense.md) e [G14 — A cor e a letra da Fita](G14-a-cor-e-a-letra-da-fita.md)
+- [X04 — O pacote do DualSense](X04-o-pacote-do-dualsense.md) e G14 — A cor e a letra da Fita
 
 ## O estado de hoje (medido em 09/10/2026, `git grep -nw <nome> -- godot tests scripts`)
 
@@ -23,7 +23,7 @@ chamada vira API pública de um pacote. E a G14, que repinta o tema, gastaria tr
   - `:679` `registro_recente(n)`
   - `:750` `med_estado(l)`
   - `:784` `carga_estado(l)`
-  - `:851` `som_encerrar()` (a [H07](H07-o-som-em-todo-evento.md) tirou as chamadas de propósito: devolvê-lo ao
+  - `:851` `som_encerrar()` (a H07 tirou as chamadas de propósito: devolvê-lo ao
     pódio reprovou «○ no pódio, a placa continua aberta»)
   - `:874` `som_plataforma()`
 - `godot/scripts/player.gd:27-27`: `var hp := 100.0` não tem leitor; `var cooldown := 0.0` só é descontado

@@ -109,7 +109,6 @@ def _embrulhar(abre: str, partes: list[str]) -> str:
 
 
 def forma_da_diretiva(c: Comentario, tipo: str) -> str | None:
-    """A forma nua que o comentário guarda, se ele é diretiva; ``None`` se ele sai inteiro."""
     if c.abre == "#" and c.linha == 1 and c.texto.startswith("#!"):
         return c.texto
     if c.abre == "#" and c.linha <= 2 and re.match(r"#.*?coding[:=]\s*[-\w.]+", c.texto):
@@ -548,12 +547,10 @@ LEITORES = {
 
 
 def comentarios(texto: str, tipo: str) -> list[Comentario]:
-    """Os comentários de ``texto`` lidos pelo analisador de ``tipo``."""
     return LEITORES[tipo](texto)
 
 
 def tipo_do_arquivo(rel: str, primeira_linha: str = "") -> str | None:
-    """O tipo pelo sufixo; sem sufixo, pelo ``#!``. ``None``: fora do escopo."""
     if rel.startswith(FORA):
         return None
     nome = rel.rsplit("/", 1)[-1]
@@ -576,7 +573,6 @@ def _primeira_linha(caminho: Path) -> str:
 
 
 def alvos(raiz: Path = RAIZ, arquivos: list[str] | None = None) -> list[tuple[str, str]]:
-    """``(arquivo, tipo)`` de cada arquivo no escopo: os versionados, ou os dados."""
     if arquivos is None:
         feito = subprocess.run(["git", "-C", str(raiz), "ls-files", "-z"], capture_output=True, text=True,
                                check=False)
@@ -605,7 +601,6 @@ class Achado:
 
 
 def achados_do_texto(texto: str, tipo: str, rel: str = "") -> list[Achado]:
-    """Cada comentário de ``texto`` que não é diretiva nua."""
     try:
         lidos = comentarios(texto, tipo)
     except (tokenize.TokenError, SyntaxError, ValueError) as erro:
@@ -640,7 +635,6 @@ def ler_piso(raiz: Path) -> dict[str, int]:
 
 
 def catraca(raiz: Path, aceitar: bool) -> int:
-    """O número de comentários de cada arquivo só desce; o arquivo fora do piso tem piso zero."""
     agora = por_arquivo(varrer(raiz))
     primeiro = aceitar and not (raiz / CADERNO).exists()
     piso = agora if primeiro else ler_piso(raiz)

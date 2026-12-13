@@ -23,7 +23,7 @@ no salão acende. O dragão da seção 9 é o coração da Dissonância.
 ## A estética
 
 Retrofuturismo de fita cassete: monitores CRT, néon sobre metal escuro,
-chiptune e synthwave. O [sistema visual](../estudos/03-o-sistema-visual-do-app-hefesto.md)
+chiptune e synthwave. O sistema visual
 continua: fundo `#21222c`, cada cor de acento com um trabalho só, as quatro
 cores dos lugares.
 

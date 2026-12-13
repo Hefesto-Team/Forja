@@ -1,33 +1,4 @@
 #!/usr/bin/env python3
-"""O portão de arte: o que a tela mostra segue a bíblia de arte.
-
-Lê as regras de scripts/portoes/arte.json (os tokens, as cores dos jogadores,
-as fontes, o tamanho mínimo, as chamadas que levam tamanho) e confere, no
-escopo (godot/scripts, godot/scenes, godot/project.godot):
-
-  1. cor só por token: nenhum `Color("#…")`, `Color(0.1, …)`, `Color8(…)`,
-     `Color.html(…)` nem `Color.WHITE` fora do arquivo de tokens; e, dentro
-     dele, só hex que a bíblia tem;
-  2. só as fontes da bíblia: todo `.ttf`/`.otf` citado, e todo arquivo na
-     pasta das fontes, está na lista;
-  3. o texto mínimo: tamanho literal abaixo do mínimo numa chamada de desenho
-     (pelo índice do argumento), num `font_size` de cena ou numa constante
-     `T_*` do arquivo de tokens;
-  4. as cores dos jogadores só nos jogadores: o hex de um jogador escrito fora
-     do arquivo de tokens, e a cor de jogador pedida por índice literal
-     (`JOGADOR[0]`, `cor_do_lugar(2)`): a cor do P1 usada como enfeite;
-  6. o emissivo com dono: `emission_enabled`, `emission_energy_multiplier` e
-     `emission =` só no arquivo de tokens; `Tema.neon`, `Tema.contorno` e
-     `Tema.emissivo` sempre com o argumento do dono; energia escrita em número
-     acima do teto do dono escrito em texto; o shader do néon ou do contorno
-     montado à mão (docs/jogo/arte/12-portoes.md#6).
-
-MODO: entra em AVISO (não reprova o CI) até a bíblia entrar no jogo pela G14.
-Para virar, ponha "modo": "reprova" em scripts/portoes/arte.json (a ficha
-V08 diz quando). Para testar a régua sem virar: --modo reprova.
-
-Uso: python3 scripts/portoes/arte.py [--raiz DIR] [--regras ARQ] [--modo aviso|reprova]
-"""
 import re
 import sys
 

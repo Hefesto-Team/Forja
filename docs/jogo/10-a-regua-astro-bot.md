@@ -52,7 +52,7 @@ para chegar nele — a sensação nasce na bancada antes de virar minigame,
 ideia sem protótipo não entra, quem faz o movimento faz o háptico, poucos
 materiais de contraste alto, prioridade com reserva de intensidade — está
 no [ADR-008](../adr/008-a-metodologia-astro-bot.md), com a pesquisa em
-[estudo 05](../estudos/05-o-dualsense-do-astro-bot.md).
+estudo 05.
 
 ## Para ir mais fundo
 

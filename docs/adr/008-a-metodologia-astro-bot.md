@@ -7,7 +7,7 @@
 O Forja já tinha a régua Astro Bot (24 lições) e o princípio da feature
 protagonista. O que faltava era o **método**: como a Team Asobi chega àquelas
 sensações, na ordem em que chega. Em 02/10/2026 a pesquisa de
-[estudo 05](../estudos/05-o-dualsense-do-astro-bot.md) juntou o que a Sony e o
+estudo 05 juntou o que a Sony e o
 estúdio dela publicaram abertamente — entrevistas de Nicolas Doucet, a ementa
 da palestra de Masayuki Yamada no GDC 2025, a Famitsu, a CEDEC, o PlayStation
 Blog — mais o código aberto que descreve o aparelho (kernel Linux, SDL).
@@ -60,7 +60,7 @@ não é motivo; "a sala mede silêncio e o alto-falante sujaria a medida" é.
 
 1. **A sensação primeiro, na bancada.** Antes de virar minigame, o efeito
    nasce como experimento isolado em `experimental/`, rodado pelo
-   [Modo bancada](../jogo/tarefas/F01-o-modo-bancada.md). Um efeito por
+   Modo bancada. Um efeito por
    experimento. É o equivalente das 80 demos.
 2. **Ideia sem protótipo não entra.** Se a sensação só existe no texto da
    ficha, a ficha espera. Vale para minigame e para item.
@@ -82,7 +82,7 @@ não é motivo; "a sala mede silêncio e o alto-falante sujaria a medida" é.
 - Não muda o [CONTRATO](../../CONTRATO.md). Gatilho segue só `OFF`,
   `FEEDBACK`, `WEAPON`, `VIBRATION`; nada de Bluetooth `0x31`; nada de MAC.
 - Não vira metalinguagem: a sala continua sem perguntar nada sobre o controle
-  ([F02](../jogo/tarefas/F02-sem-metalinguagem.md)).
+  (F02).
 - Não encosta no SDK da Sony.
 
 ### 4. Uma pergunta fica aberta, de propósito
@@ -116,8 +116,8 @@ o que acontece sem cabo, e o ajuste global de força.
 - **Todo número do DualSense nos nossos documentos é medida nossa, e diz
   isso.** A Sony recusa publicar latência, frequência de ressonância, resposta
   em frequência e curva de força do gatilho — quatro recusas registradas na
-  entrevista do chefe de projeto de periféricos da SIE ([estudo 05, adendo
-  §3](../estudos/05-o-dualsense-do-astro-bot.md)). Faixa que aparecer sem
+  entrevista do chefe de projeto de periféricos da SIE (estudo 05, adendo
+  §3). Faixa que aparecer sem
   rótulo de origem sai do documento.
 - **O teto de frequência do háptico tem fundamento publicado**: o aparelho é
   de banda larga e quem corta o agudo é um filtro em software, porque acima

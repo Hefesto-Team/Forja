@@ -73,7 +73,7 @@ tests/*.sh                 as provas; scripts/*.sh a compilação, o gauntlet, a
 ## O ambiente de uma sessão
 
 Uma sessão nova na nuvem começa sem os pacotes de sistema, sem o módulo e sem
-o Godot. A ficha [F00](tarefas/F00-o-ambiente-da-sessao.md) põe um gancho de
+o Godot. A ficha F00 põe um gancho de
 início de sessão (na configuração da própria sessão, fora do repositório) que
 chama `scripts/preparar_sessao.sh`: ele instala o que falta, baixa o Godot que
 o `scripts/engine.sh` fixa e compila o módulo. Depois dele, a primeira coisa
@@ -470,7 +470,7 @@ porque o `Textures/colormap.png` de um pacote sobrescreveria o do outro. O
 caminho de toda peça sai de `Kit.caminho(nome)`: `"castle-kit/tower-base"`
 vai para `res://assets/kenney/castle-kit/tower-base.glb`; sem pacote no nome,
 vale o `mini-dungeon`; `Kit.escala_do_pacote(nome)` e `ESCALA_DO_PACOTE` dão o fator da pasta, que `Kit.peca` multiplica. A curadoria (o que entra e o que não) é o
-[14](14-os-assets-kenney.md); a importação, a [G10](tarefas/G10-a-biblioteca-kenney.md).
+[14](14-os-assets-kenney.md); a importação, a G10.
 
 ### A coleção — G06
 
@@ -696,7 +696,7 @@ As regras:
 ## As decisões comuns dos minigames — H08
 
 Escritas depois das 45 fichas, para que todas falem a mesma língua. A
-[H08](tarefas/H08-os-acrescimos-do-kit.md) as constrói; toda ficha de
+H08 as constrói; toda ficha de
 minigame depende dela.
 
 **O fim conta em tempo de música.** Com faixa, a `duracao` da FICHA é medida

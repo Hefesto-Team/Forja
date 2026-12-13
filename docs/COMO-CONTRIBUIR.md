@@ -30,7 +30,7 @@ Cada uma nasceu de um defeito real.
 - **O SDK oficial da Sony é sob NDA:** não se usa, não se procura, não se
   reproduz.
 - **A voz das telas** é a do app Hefesto
-  ([estudo 03](estudos/03-o-sistema-visual-do-app-hefesto.md)), com a regra de
+  (estudo 03), com a regra de
   30/09 ([docs/jogo/06](jogo/06-telas-e-fluxo.md#a-voz-do-texto)): todo texto de
   tela começa com maiúscula, e botão se escreve "Botão ✕ (Iniciar)". Nunca na
   tela: "mesa", "uinput", "hidraw", "MAC".
@@ -40,8 +40,7 @@ Cada uma nasceu de um defeito real.
 - **Trabalho novo é uma ficha do [quadro](jogo/tarefas/README.md):** uma sessão
   por ficha, lendo só a ficha e o que ela cita, e o estado dela no quadro
   atualizado no mesmo commit ([os estados](jogo/o-time/a-esteira.md#os-estados-de-uma-ficha),
-  [como trabalhar](jogo/12-como-trabalhar.md)). O mapa das sprints está
-  no [SPRINTS.md](../SPRINTS.md).
+  [como trabalhar](jogo/12-como-trabalhar.md)).
 - Os documentos têm um mapa: [docs/README.md](README.md). Compilar, exportar e
   provar: [docs/DESENVOLVER.md](DESENVOLVER.md).
 - As regras de execução: [jogo/o-time/regras.md](jogo/o-time/regras.md).

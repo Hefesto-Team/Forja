@@ -23,8 +23,6 @@ import zipfile
 
 
 class PacoteRemoto(io.RawIOBase):
-    """O pacote lido por pedaços: cada leitura é um pedido com Range."""
-
     def __init__(self, url: str) -> None:
         super().__init__()
         self.url = url
@@ -64,7 +62,6 @@ class PacoteRemoto(io.RawIOBase):
 
 
 def abrir_pacote(url: str):
-    """O pacote por pedaços quando é remoto; o arquivo direto quando é local."""
     local = url[len("file://"):] if url.startswith("file://") else url
     if os.path.isfile(local):
         return open(local, "rb")

@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Confere um boneco .glb antes de ele entrar no Forja (docs/jogo/arte/04).
-
-    python3 scripts/conferir_bonecos.py                 os character-*.glb de godot/assets/kenney
-    python3 scripts/conferir_bonecos.py <arquivo|pasta>...
-    python3 scripts/conferir_bonecos.py --teste         a prova da mordida
-
-Uma linha por arquivo: PASSOU ou FALHOU e o porquê. Sai com 1 se algum falhou.
-"""
 import json
 import pathlib
 import struct

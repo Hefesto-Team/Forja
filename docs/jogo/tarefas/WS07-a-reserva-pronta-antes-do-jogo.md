@@ -16,7 +16,7 @@ A causa: a síntese mora no `_stream`, que só roda quando alguém pede para toc
 
 ## Ler antes
 
-- [H05 — O pipeline das faixas](H05-o-pipeline-das-faixas.md) (o `tocar_do_zero` e o `mapa`).
+- H05 — O pipeline das faixas (o `tocar_do_zero` e o `mapa`).
 - `godot/scripts/salas/sala_jogo.gd:3` (as três fases: aviso, jogo, fim).
 
 ## O estado de hoje

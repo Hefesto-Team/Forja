@@ -10,7 +10,7 @@ tela em inglês, e passa verde. E a tabela é um arquivo só que 31 fichas edita
 ## Ler antes
 
 - [06 — A voz do texto](../06-telas-e-fluxo.md#a-voz-do-texto)
-- [F07 — A voz nova do texto](F07-a-voz-do-texto.md) (o portão de hoje)
+- F07 — A voz nova do texto (o portão de hoje)
 - [13 — As convenções](../13-arquitetura.md#as-convenções)
 
 ## O estado de hoje

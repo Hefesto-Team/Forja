@@ -295,7 +295,7 @@ Botão △ (Sortear) refaz o sorteio de tudo o que não está travado (□), com
 
 ## O nome
 
-- **O teclado** é o da G09 ([a ficha](../tarefas/G09-o-teclado-do-nome.md#como-se-joga)): a grade 7 × 5, ✕ põe a letra,
+- **O teclado** é o da G09 (a ficha): a grade 7 × 5, ✕ põe a letra,
   ○ apaga, △ sorteia, R1 vai para "Pronto".
 - **O tamanho:** de 2 a 12 letras. Doze cabem na coluna de 432 px nas três fontes em que o nome aparece (a placa, a
   etiqueta, o pódio).
@@ -320,7 +320,7 @@ noite. Quem chega no meio da noite, ou pela primeira vez, monta qualquer cavalei
 | --- | --- | --- |
 | **os riscos** | +1 por minigame vencido com aquele cavaleiro (o vencedor, ou o destaque no coop) | na etiqueta, em Permanent Marker, em grupos de cinco (quatro riscos e um atravessado) |
 | **a gaveta** | o cavaleiro se guarda ao forjar, pela chave do nome; o mesmo nome com peças novas atualiza e mantém os riscos | Botão L1 (Gaveta) na montagem: a lista, com o nome, o arquétipo, as noites e os riscos |
-| **os acabamentos** | Dourado, Cromado e Néon, pela coleção da noite ([G06](../tarefas/G06-o-salao-e-a-colecao.md#o-alvo)); o cavaleiro guarda o que ganhou | no corpo; nenhum muda stat |
+| **os acabamentos** | Dourado, Cromado e Néon, pela coleção da noite (G06); o cavaleiro guarda o que ganhou | no corpo; nenhum muda stat |
 | **os troféus** | os da G06, na vitrine do salão | no salão |
 
 - **A gaveta** guarda até 12 cavaleiros por máquina. Cheia, sai o que está há mais tempo sem jogar. O robô não lê
@@ -413,11 +413,11 @@ Aplicar no jogo é trabalho de ficha, não desta pasta. O que este RPG pede:
 | ficha | o que muda |
 | --- | --- |
 | a montagem (a G13 que o [arte/04](../arte/04-o-cavaleiro.md) cita) | as cinco linhas, a regra dos opostos, a cabeça única, as chaves, a fita de 12 marcas, as marcas do item no VU, a build boa, o pré-montado deste texto; uma classe `Cavaleiro` estática que lê os CSV |
-| [G02](../tarefas/G02-a-construcao-do-cavaleiro.md) | os passos BONECO, ACABAMENTO, PECA e ITEM viram Cabeça, Superior, Inferior e Arma ou amuleto; `NOMES` passa a vir de nomes.csv |
-| [G03](../tarefas/G03-o-item-com-mecanica.md) | o que cada item pede, a liga (a troca some) e o Diapasão em liga no todos contra todos |
-| [G09](../tarefas/G09-o-teclado-do-nome.md) | a maiúscula em cada palavra; o △ sorteia do arquétipo |
-| [G06](../tarefas/G06-o-salao-e-a-colecao.md) | os riscos, a gaveta entre noites, o acabamento que fica com o cavaleiro; auxílios e cadeiras nunca são desbloqueio |
-| [H04](../tarefas/H04-o-kit-do-minigame.md) | os sete ganchos no kit (`Cavaleiro.gancho(lugar, "levantar")`), que todo minigame chama, e a coluna `ganchos` do minigames.csv como lista do que cada um usa |
+| G02 | os passos BONECO, ACABAMENTO, PECA e ITEM viram Cabeça, Superior, Inferior e Arma ou amuleto; `NOMES` passa a vir de nomes.csv |
+| G03 | o que cada item pede, a liga (a troca some) e o Diapasão em liga no todos contra todos |
+| G09 | a maiúscula em cada palavra; o △ sorteia do arquétipo |
+| G06 | os riscos, a gaveta entre noites, o acabamento que fica com o cavaleiro; auxílios e cadeiras nunca são desbloqueio |
+| H04 | os sete ganchos no kit (`Cavaleiro.gancho(lugar, "levantar")`), que todo minigame chama, e a coluna `ganchos` do minigames.csv como lista do que cada um usa |
 
 ## Em aberto
 

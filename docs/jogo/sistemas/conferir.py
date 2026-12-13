@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Confere as tabelas do RPG da Forja e monta um cavaleiro no papel.
-
-Só a biblioteca padrão. Lê os CSV desta pasta, confere que estão coerentes
-e imprime as contas que o README cita. Com argumentos, monta um cavaleiro:
-
-    python3 docs/jogo/sistemas/conferir.py                    (confere e conta)
-    python3 docs/jogo/sistemas/conferir.py male-c female-f male-a martelo
-        (cabeça, superior e inferior pelo personagem; o item pelo id)
-
-Sai com 1 se alguma conferência falhar.
-"""
 import csv
 import itertools
 import os

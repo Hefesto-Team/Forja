@@ -1,6 +1,6 @@
 # WE06 — A linha do tempo de parede volta a ter prova
 
-**Sprint:** W · **Tamanho:** P · **Depende de:** [WE02](WE02-o-kit-no-relogio-do-quadro.md) (o `--acelerado` nas
+**Sprint:** W · **Tamanho:** P · **Depende de:** WE02 (o `--acelerado` nas
 rodadas da prova do jogo e do gauntlet)
 
 Nasceu da WE02: o que ela deixou sem prova.
@@ -20,7 +20,7 @@ gauntlet reprovou com «o t é o relógio de parede (1465.5 s na linha, 1465.0 s
 
 ## Ler antes
 
-- [WE02 — A prova do kit no relógio do quadro](WE02-o-kit-no-relogio-do-quadro.md) («O que foi feito»)
+- WE02 — A prova do kit no relógio do quadro («O que foi feito»)
 - `godot/testes/prova_do_jogo.gd`, `_prova_do_registro_v2` (o «t nunca anda para trás» e o «t é o relógio de parede»)
 - `nativo/godot/forja_controles.cpp`, `ForjaControles::acelerar`
 

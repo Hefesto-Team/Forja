@@ -17,9 +17,9 @@ chaves, a fita das 12, as marcas do item no VU e os sublinhados da build boa. Se
 
 ## Ler antes
 
-- [G13](G13-o-cavaleiro-montavel.md): todos os números desta ficha foram copiados de lá. As seções «A cena», «O som»,
+- G13: todos os números desta ficha foram copiados de lá. As seções «A cena», «O som»,
   «O controle», «A diversão», «O alvo» e «O robô».
-- [G13, «O que foi feito»](G13-o-cavaleiro-montavel.md#o-que-foi-feito-leva-1-as-telas): o que já existe e as
+- G13, «O que foi feito»: o que já existe e as
   escolhas a validar.
 - [05 — as curvas](../arte/05-movimento.md) e [06 — os objetos](../arte/06-interface-e-texto.md).
 

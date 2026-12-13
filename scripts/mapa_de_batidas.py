@@ -53,7 +53,6 @@ def ler_com_ffmpeg(caminho):
 
 
 def envelope(amostras, taxa):
-    """O fluxo de energia a cada PASSO_S: quanto a energia subiu (os ataques)."""
     bloco = max(1, int(taxa * PASSO_S))
     energia = []
     for i in range(0, len(amostras) - bloco, bloco):
@@ -65,7 +64,6 @@ def envelope(amostras, taxa):
 
 
 def melhor_fase(env, periodo_s, ini_s=0.0, fim_s=None):
-    """A fase (s, de 0 ao período) em que a grade de batidas soma mais ataque."""
     n = len(env)
     ini = int(ini_s / PASSO_S)
     fim = n if fim_s is None else min(n, int(fim_s / PASSO_S))
@@ -125,7 +123,6 @@ def escrever(slot, mapa, saida):
 
 
 def cliques(bpm, primeiro_s, segundos, taxa=TAXA):
-    """Uma faixa de mentira: um clique curto em cada tempo, com silêncio antes."""
     a = [0.0] * int(segundos * taxa)
     t = primeiro_s
     while t < segundos:

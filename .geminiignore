@@ -1,0 +1,9 @@
+godot/assets/
+godot/estudos/
+godot/addons/
+third_party/
+docs/devlog/
+docs/imagens/
+*.import
+*.uid
+*.svg

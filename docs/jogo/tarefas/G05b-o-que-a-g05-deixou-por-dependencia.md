@@ -5,7 +5,7 @@ montagem), F09 (a prova visual), as fichas de minigame que pedem `tremer` e `cam
 
 ## Por quê
 
-A [G05](G05-a-camera-dos-quatro.md) entrou na leva 1 com o que se prova sem a máquina dela: a lente em milímetros, os
+A G05 entrou na leva 1 com o que se prova sem a máquina dela: a lente em milímetros, os
 quatro modos, as contas do enquadramento, o tremor em degraus e A Prova no modo grupo. Ficaram de fora as coisas que
 dependem de uma ficha vizinha ou de olho humano na prancha.
 

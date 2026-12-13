@@ -14,7 +14,6 @@ OPCIONAIS = ("so_antes", "so_depois", "iguais")
 
 
 def separar(texto: str):
-    """(linhas do cabeçalho, corpo); cabeçalho None se o arquivo não abre com `---`."""
     linhas = texto.split("\n")
     if not linhas or linhas[0].strip() != "---":
         return None, texto
@@ -25,7 +24,6 @@ def separar(texto: str):
 
 
 def ler(caminho) -> tuple:
-    """(dict do cabeçalho, corpo). Dict vazio se o cabeçalho não existe."""
     texto = Path(caminho).read_text(encoding="utf-8")
     cab, corpo = separar(texto)
     campos = {}

@@ -9,8 +9,8 @@ seção nova da I a Q precisa lembrar das sete, e o que esquece vira um portão 
 
 ## Ler antes
 
-- [H04 — O kit do minigame](H04-o-kit-do-minigame.md) (o `Catalogo` nasce lá)
-- [H08 — Os acréscimos do kit](H08-os-acrescimos-do-kit.md#o-estado-de-hoje) (a partida passa a falar por apelido)
+- H04 — O kit do minigame (o `Catalogo` nasce lá)
+- H08 — Os acréscimos do kit (a partida passa a falar por apelido)
 - [03 — Os 45 minigames](../03-os-45-minigames.md)
 
 ## O estado de hoje
@@ -21,7 +21,7 @@ seção nova da I a Q precisa lembrar das sete, e o que esquece vira um portão 
 - `godot/scripts/mundo/salao.gd:7-16` `PORTOES`: de novo o nome, a seção («Seção 1»), o ícone, a parede.
 - Os nomes aparecem iguais em `partida.gd` e `salao.gd`; a ordem «centelha, viga, molde, impacto, galeria, canto,
   caminhos, voz, prova» aparece em `main.gd:16` e `musica.gd:22`.
-- A [G06](G06-o-salao-e-a-colecao.md) também mexe em `PORTOES`: tira o `sobre` (o hardware) dele e da placa 3D. O
+- A G06 também mexe em `PORTOES`: tira o `sobre` (o hardware) dele e da placa 3D. O
   `Catalogo` não ganha `sobre`. Se a V04 entrar antes da G06, o `sobre` fica em `salao.gd` numa tabela id → sobre,
   que a G06 apaga; se entrar depois, não há `sobre` a levar. As duas mudam `salao.gd`, e a esteira não as solta
   juntas.

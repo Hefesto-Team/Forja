@@ -17,7 +17,7 @@ uma por sessão, e cada uma se basta.
 | Weapon | `GATILHO_ARMA` | `a` o começo da parede (2–7), `b` o fim, `c` a força (1–8) | a pistola, a trava da catapulta |
 | Vibration | `GATILHO_VIBRACAO` | `a` a posição (0–9), `b` a amplitude (1–8), `c` a frequência em Hz (1–255) | a metralhadora de feitiços |
 
-**Só o R2** é do minigame; o L2 é do item ([G03](G03-o-item-com-mecanica.md)).
+**Só o R2** é do minigame; o L2 é do item (G03).
 Nenhuma ficha chama `Forja.gatilhos_off` depois do `montar`. As opções do
 lugar valem por baixo (`Opcoes.ajustar_gatilho`: fraco é metade da força,
 desligado é Off) — e o minigame continua jogável com o gatilho desligado:

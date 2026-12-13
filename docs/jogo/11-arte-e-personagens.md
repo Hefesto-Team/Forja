@@ -80,7 +80,7 @@ Pacotes CC0 da Kenney na mesma linha "mini". O **Mini Characters** tem os
 mesmos sete ossos e as mesmas 32 animações (conferido no arquivo) e, sozinho,
 traz doze bonecos. Quais pacotes entram, como entram e por que os outros
 ficam de fora está em [14 — os assets da Kenney](14-os-assets-kenney.md); a
-importação é a ficha [G10](tarefas/G10-a-biblioteca-kenney.md), que confere
+importação é a ficha G10, que confere
 o esqueleto de cada boneco antes de copiar. Um boneco que não bate não entra,
 porque quebraria todas as salas que tocam animação por nome.
 
@@ -121,6 +121,6 @@ controle, [05](05-haptica-e-controle.md#a-agenda-do-alto-falante)).
 
 ## As tarefas
 
-A ficha [G08](tarefas/G08-a-arte-bonecos-e-coerencia.md) faz o que esta
+A ficha G08 faz o que esta
 página decide: os bonecos das fontes (a) e (b), o contrato para (c) e as
 peças que destoam.

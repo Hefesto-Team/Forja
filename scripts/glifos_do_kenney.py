@@ -29,7 +29,6 @@ SEIS = {
 
 
 def ler_png(caminho):
-    """(largura, altura, linhas RGBA) de um PNG de 8 bits por canal, RGBA ou RGB, sem entrelaçar."""
     dados = Path(caminho).read_bytes()
     if dados[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("%s não é PNG" % caminho)
@@ -94,7 +93,6 @@ def escrever_png(caminho, largura, altura, linhas):
 
 
 def em_branco(linhas):
-    """Todo pixel com alfa > 0 vira branco (o jogo tinge); o alfa fica."""
     saida = []
     for linha in linhas:
         nova = bytearray(linha)
@@ -108,7 +106,6 @@ def em_branco(linhas):
 
 
 def achados_de(caminho):
-    """O que está errado num glifo do jogo (vazio: certo)."""
     if not caminho.is_file():
         return ["%s não existe" % caminho.name]
     try:

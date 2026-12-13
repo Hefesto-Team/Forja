@@ -1,6 +1,6 @@
 # WQ05 — A prova do jogo sai limpa
 
-**Sprint:** W · **Tamanho:** M · **Depende de:** [WQ01](WQ01-os-erros-do-motor-reprovam.md) (o `caixa_julgar` e a
+**Sprint:** W · **Tamanho:** M · **Depende de:** WQ01 (o `caixa_julgar` e a
 lista `tests/erros_esperados.txt`, de onde três linhas saem)
 
 Nasceu da WQ01: o resto que não coube nela.
@@ -15,7 +15,7 @@ volta a tocar no `quit`, por exemplo) passa verde.
 
 ## Ler antes
 
-- [WQ01 — Os erros do motor reprovam a prova](WQ01-os-erros-do-motor-reprovam.md)
+- WQ01 — Os erros do motor reprovam a prova
 - `tests/erros_esperados.txt` (as três linhas da saída e o motivo)
 
 ## O estado de hoje (medido em 09/10/2026, na árvore da WQ01)
@@ -62,7 +62,7 @@ A prova do jogo sai sem nenhum `ERROR:` de «na saída», e as três linhas saem
 - **Não confundir com o som:** o `resources still in use` também é o que o som tocando no `quit` deixa; o
   `--verbose` diz qual é.
 - **A prova do kit** mede no relógio de parede e reprova com a máquina carregada (a
-  [WE02](WE02-o-kit-no-relogio-do-quadro.md)): um vermelho do kit não é desta ficha.
+  WE02): um vermelho do kit não é desta ficha.
 
 ## Não fazer
 

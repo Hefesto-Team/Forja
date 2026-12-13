@@ -1,8 +1,8 @@
 # Y01 — O Forja como banco de prova: a mão de fora e o registro que o banco lê
 
 **Sprint:** Y · **Tamanho:** G · **Estimativa:** 2 a 3 sessões, em duas partes (a mão de fora; o registro) ·
-**Depende de:** [F01](F01-o-modo-bancada.md) (o `--bancada`), [F06](F06-o-registro-v2.md) (o formato `/2`),
-[F08](F08-a-paridade.md) (o robô só age pelo controle). Do lado do Hefesto: a sprint
+**Depende de:** F01 (o `--bancada`), F06 (o formato `/2`),
+F08 (o robô só age pelo controle). Do lado do Hefesto: a sprint
 `O-FORJA-E-O-BANCO-DE-PROVA-DO-HEFESTO-01`, citada abaixo como «o banco».
 
 Veio do plano do Hefesto em 13/10/2026: o que é do Forja saiu de lá e mora aqui. Esta ficha pede ao Forja o que o banco
@@ -25,7 +25,7 @@ Forja. Esta ficha é esse pedido. Se o Forja aceita é decisão do repositório 
 
 - [CONTRATO](../../../CONTRATO.md): o Forja fala DualSense, não Hefesto. A mão de fora não leva `uniq`, endereço nem a
   palavra «Hefesto»; a mão é a pessoa.
-- [F01](F01-o-modo-bancada.md), [F06](F06-o-registro-v2.md) e [F08](F08-a-paridade.md): `--bancada`, o `/2` e o robô só
+- F01, F06 e F08: `--bancada`, o `/2` e o robô só
   pelo controle.
 - [O Forja ao vivo, `13-arquitetura.md`](../13-arquitetura.md), a paridade entre a prova e o jogo.
 - `docs/adr/003-o-gauntlet.md` (o alcance do gauntlet: *«Ele prova o JOGO no CI; o Hefesto se prova na mesa.»*) e

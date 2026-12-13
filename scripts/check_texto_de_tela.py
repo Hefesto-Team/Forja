@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-"""O portão do texto de tela (docs/jogo/06, a voz do texto): toda frase da
-tabela de traduções começa com maiúscula, em português e em inglês."""
 import pathlib, re, sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent

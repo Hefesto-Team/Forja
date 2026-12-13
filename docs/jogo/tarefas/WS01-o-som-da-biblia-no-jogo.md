@@ -21,8 +21,8 @@ que contam o estado errado.
 
 - [03 — O som](../arte/03-som.md): «A voz de cada cavaleiro», «O pio», «O carimbo de cada julgamento», «Os jingles»,
   «O que toca onde», «A mixagem» e «O casamento evento por evento».
-- [H07 — O som em todo evento](H07-o-som-em-todo-evento.md) (o barramento `Musica` e o `_reagir` do kit).
-- [H08 — Os acréscimos do kit](H08-os-acrescimos-do-kit.md) (o `nota_no_falante` e o `textura_no_acerto`).
+- H07 — O som em todo evento (o barramento `Musica` e o `_reagir` do kit).
+- H08 — Os acréscimos do kit (o `nota_no_falante` e o `textura_no_acerto`).
 - [O mapa do áudio](../o-time/o-mapa-do-audio.md) e `docs/jogo/audio/mapa.csv` (os ids e o estado de cada som).
 - A WS02 (a música dona do volume, por camadas e por motivo): todo abaixamento desta ficha passa por ela.
 

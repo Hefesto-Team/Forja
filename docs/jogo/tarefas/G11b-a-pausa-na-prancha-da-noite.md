@@ -5,14 +5,14 @@ visual)
 
 ## Por quê
 
-A [G11](G11-a-interface-com-o-ui-pack.md) entrou com a pausa da fita, a placa e o som dos menus, provados na prova do
+A G11 entrou com a pausa da fita, a placa e o som dos menus, provados na prova do
 jogo. A parte da prova visual ficou de fora: a G11 pede que a pausa não roube tempo da noite e que a prancha mostre o
 J-card da pausa e a barra num quadro de cada sala. Isso mexe na prova visual (`godot/testes/prova_visual.gd`), que é
 de outra frente na leva 1.
 
 ## Ler antes
 
-- [G11, a diversão e as provas](G11-a-interface-com-o-ui-pack.md#a-diversão)
+- G11, a diversão e as provas
 - [06, a pausa](../arte/06-interface-e-texto.md) (o J-card, a barra, o desbota)
 
 ## O estado de hoje

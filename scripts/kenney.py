@@ -43,13 +43,11 @@ TRADUZ = {
 
 
 def nu(texto):
-    """Sem acento, sem caixa, para comparar."""
     return "".join(c for c in unicodedata.normalize("NFD", str(texto).lower())
                    if unicodedata.category(c) != "Mn")
 
 
 def pasta_do_pacote():
-    """A versão mais nova do All-in-1 que estiver em oficina/kenney/."""
     if not OFICINA.is_dir():
         raise SystemExit("o pacote da Kenney não está em %s.\n"
                          "Descompacte o All-in-1 ali (é material bruto, fora do git)." % OFICINA)

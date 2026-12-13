@@ -1,6 +1,6 @@
 # WE03 — O gauntlet no CI
 
-**Sprint:** W · **Tamanho:** M · **Depende de:** [WE01](WE01-a-caixa-unica.md) (a caixa), [V01](V01-a-engine-conferida.md)
+**Sprint:** W · **Tamanho:** M · **Depende de:** WE01 (a caixa), V01
 (o passo único do Godot no CI)
 
 ## Por quê
@@ -21,8 +21,8 @@ vai dividi-la em partes. Se uma mudança deixa um defeito passar, hoje ninguém 
 - `git grep -n gauntlet .github/workflows/forja.yml scripts/ci-local.sh run.sh` não acha nada. O gauntlet só aparece
   como passo à mão: `.github/CONTRIBUTING.md:26`, `.github/PULL_REQUEST_TEMPLATE.md:19` e
   `docs/COMO-CONTRIBUIR.md:56`.
-- [F01](F01-o-modo-bancada.md), linha 348: «`scripts/gauntlet.sh` e `bash tests/prova_de_poucos.sh` ficam com o
-  André». [F08](F08-a-paridade.md), linhas 94 e 152: «Fica para a mão dela ou do André». As duas estão como feitas.
+- F01, linha 348: «`scripts/gauntlet.sh` e `bash tests/prova_de_poucos.sh` ficam com o
+  André». F08, linhas 94 e 152: «Fica para a mão dela ou do André». As duas estão como feitas.
 - A lista do gauntlet (`scripts/gauntlet.sh:11-13`) tem os mesmos 20 defeitos de `nativo/nucleo/simulador.c:53-62`,
   escritos de novo à mão.
 - `scripts/gauntlet.sh:24` engole a falha do import: `"$GODOT" --headless --path "$RAIZ/godot" --import >/dev/null 2>&1 || true`.

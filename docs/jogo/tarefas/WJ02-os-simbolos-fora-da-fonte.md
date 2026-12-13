@@ -17,7 +17,7 @@ letra.
 - [12 — os portões](../arte/12-portoes.md) (o portão 8, `:148-155`: ✕ ◯ △ □ ◀ ▶ ▲ ▼ passam no texto)
 - [V08 — os portões de arte e som reprovam](V08-os-portoes-de-arte-e-som-reprovam.md) (o portão 8 tira o que é
   emoji)
-- [G14 — a cor e a letra da Fita](G14-a-cor-e-a-letra-da-fita.md)
+- G14 — a cor e a letra da Fita
 
 ## O estado de hoje
 

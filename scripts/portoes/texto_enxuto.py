@@ -34,7 +34,7 @@ AJUDA = {
 
 
 class SemBase(Exception):
-    """Falta o portão ou a base do git: o portão não conferiu."""
+    ...
 
 
 def _portao() -> ModuleType:
@@ -60,7 +60,6 @@ class Achado:
 
 
 def docstrings_longas(fonte: str) -> list[tuple[str, int, int]]:
-    """``(nome, linhas, linha do nome)`` de cada docstring acima de ``LIMITE``."""
     try:
         arvore = ast.parse(fonte)
     except SyntaxError:

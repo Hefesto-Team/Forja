@@ -14,7 +14,7 @@ transições, e sem elas a entrada na sala é um corte seco.
 
 - [06 — os objetos](../arte/06-interface-e-texto.md#os-objetos): a troca de etiqueta e as placas que entram.
 - [05 — as curvas](../arte/05-movimento.md): `SAI`, `ENTRA`, `MOLA`, `RETA`.
-- [G04](G04-o-hud-de-cada-jogador.md), seção «A cena», os parágrafos «As placas entram» e «A troca de etiqueta». Os
+- G04, seção «A cena», os parágrafos «As placas entram» e «A troca de etiqueta». Os
   números desta ficha foram copiados de lá.
 
 ## O estado de hoje

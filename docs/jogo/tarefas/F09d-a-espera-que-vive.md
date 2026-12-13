@@ -13,7 +13,7 @@ continua como está (não ganha tolerância por sala); quem muda é a sala.
 
 ## Ler antes
 
-- [F09b — os achados da prova visual](F09b-os-achados-da-prova-visual.md#o-que-foi-feito-leva-1-a-fita), o «O que não curei».
+- F09b — os achados da prova visual, o «O que não curei».
 - [A arquitetura — a prova visual](../13-arquitetura.md#a-prova-visual--f09)
 
 ## O estado de hoje
@@ -29,7 +29,7 @@ metalinguagem:
 - **A Centelha, entre as runas:** a próxima runa se anuncia (o anel cresce ou pulsa na batida até ela chegar).
 - **O Impacto, antes do golpe:** a ameaça se prepara à vista (o golpe carrega na batida).
 - **A Prova, entre as perguntas:** a contagem até a próxima pergunta, na batida.
-- **A espera do controle que cai:** a tela de reconectar da [F09c](F09c-o-controle-que-cai-sozinho.md) respira (a
+- **A espera do controle que cai:** a tela de reconectar da F09c respira (a
   luz do lugar pulsa).
 
 Com o movimento reduzido ligado (G16), o movimento fica menor, mas não some: a prova roda também nesse modo.

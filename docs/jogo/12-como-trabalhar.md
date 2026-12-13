@@ -43,7 +43,7 @@ Uma ficha que cresceu demais vira duas: a sessão para, escreve a segunda
 ficha e põe no quadro.
 
 **Ficha visual** (tela, arte, câmera, HUD, minigame) só vira **feito** depois
-da prova visual (`bash tests/prova_visual.sh`, da [F09](tarefas/F09-a-prova-visual.md))
+da prova visual (`bash tests/prova_visual.sh`, da F09)
 e da prancha olhada. Foto escolhida não fecha ficha: na primeira noite, as
 fotos estavam certas e o jogo não.
 
@@ -83,7 +83,7 @@ André confere.
 
 ## O kit do minigame
 
-A ficha [H04](tarefas/H04-o-kit-do-minigame.md) é a que mais economiza. As
+A ficha H04 é a que mais economiza. As
 salas de hoje repetem de 30 a 60 linhas cada (medido na H04: a raia,
 `_conectado`, `RAIAS`, as guardas de `dica` e `status`). Mais do que as
 linhas, o kit tira as **decisões** da sessão: relógio, julgamento, item,

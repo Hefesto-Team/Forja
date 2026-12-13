@@ -2,8 +2,8 @@
 
 > **No jogo 3D** ([ADR-007](adr/007-o-jogo-e-o-3d-em-godot.md)) este é o desenho
 > de cada sala. Os nomes mudaram em duas: **o Cerco é O Impacto** e **a Cripta
-> é A Voz**. As salas ganham o comportamento abaixo marco a marco (ver
-> [SPRINTS.md](../SPRINTS.md)). A Centelha, A Viga e O Molde (marco 2), O
+> é A Voz**. As salas ganham o comportamento abaixo marco a marco.
+> A Centelha, A Viga e O Molde (marco 2), O
 > Impacto e A Galeria (marco 3), O Canto, Os Caminhos e A Voz (marco 4) e A
 > Prova (marco 5) são o jogo inteiro.
 >

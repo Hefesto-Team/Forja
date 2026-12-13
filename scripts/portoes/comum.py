@@ -1,17 +1,3 @@
-"""O que os portões de scripts/portoes/ dividem: os argumentos, as regras em
-arquivo de dados, a varredura dos arquivos e a saída.
-
-Todo portão aceita:
-    --raiz DIR      a árvore que se confere (padrão: a do repositório)
-    --regras ARQ    o arquivo de regras (padrão: <portão>.json ao lado do script)
-    --modo M        aviso | reprova (padrão: o "modo" do arquivo de regras)
-
-A saída é uma linha por achado, `AVISO <portão>: <caminho>:<linha>: <o quê>`
-no modo aviso e `FAIL <portão>: ...` no modo reprova, e uma linha de resumo
-no fim. O código de saída: 0 sem achado, ou com achado em modo aviso; 1 com
-achado em modo reprova; 2 quando o portão não conseguiu conferir (regras
-ilegíveis, argumento ruim).
-"""
 import argparse
 import json
 import pathlib
@@ -52,7 +38,6 @@ def modo_de(a, r: dict) -> str:
 
 
 def arquivos(raiz: pathlib.Path, escopo, extensoes, ignorar=()):
-    """Os arquivos do escopo (pastas ou arquivos, relativos à raiz), em ordem."""
     vistos = []
     for item in escopo:
         p = raiz / item
@@ -65,8 +50,6 @@ def arquivos(raiz: pathlib.Path, escopo, extensoes, ignorar=()):
 
 
 def args_da_chamada(texto: str, abre: int):
-    """Os argumentos da chamada cujo `(` está em `abre`: uma lista de textos,
-    respeitando parênteses, colchetes, chaves e strings. None se não fecha."""
     nivel, atual, args, i, aspas = 0, [], [], abre + 1, ""
     while i < len(texto):
         c = texto[i]
@@ -99,8 +82,6 @@ def args_da_chamada(texto: str, abre: int):
 
 
 def sem_comentarios(texto: str) -> str:
-    """O texto com cada comentário de GDScript (`#` fora de string até o fim
-    da linha) trocado por espaços: as posições e as linhas não mudam."""
     saida, i, aspas = list(texto), 0, ""
     while i < len(texto):
         c = texto[i]

@@ -10,7 +10,7 @@ O kit é o que deixa escrever um minigame de festa em uma tarde; hoje ele só ex
 
 - [15 — O kit de minigame](../15-os-modulos.md#7-o-kit-de-minigame--forja_minigame)
 - [13 — O kit do minigame](../13-arquitetura.md#o-kit-do-minigame--h04)
-- [H08 — Os acréscimos do kit](H08-os-acrescimos-do-kit.md)
+- H08 — Os acréscimos do kit
 
 ## O estado de hoje
 

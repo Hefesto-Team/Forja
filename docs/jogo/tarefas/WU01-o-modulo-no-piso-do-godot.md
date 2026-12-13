@@ -1,7 +1,7 @@
 # WU01 — O módulo Linux no piso do Godot
 
 **Sprint:** W · **Tamanho:** M · **Depende de:** — (mexe no job Linux do CI; não voar junto com a
-[WE03](WE03-o-gauntlet-no-ci.md) nem a [V01](V01-a-engine-conferida.md) sem combinar o arquivo)
+[WE03](WE03-o-gauntlet-no-ci.md) nem a V01 sem combinar o arquivo)
 
 ## Por quê
 

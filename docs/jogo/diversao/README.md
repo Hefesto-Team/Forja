@@ -21,7 +21,7 @@ com o diretor de arte: onde esta pasta pede algo da arte, o pedido está em
 ## A mesa de teste
 
 Todo teste desta pasta roda numa destas mesas, pela prova visual
-([F09](../tarefas/F09-a-prova-visual.md)), semente 7, sem a bancada.
+(F09), semente 7, sem a bancada.
 
 | mesa | os quatro lugares | para quê |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ pedido ao arquiteto (o tipo, no [13](../13-arquitetura.md)) e ao roteirista
 momento só pela prancha.
 
 **A prancha.** Um quadro de 480 × 270 a cada 2 s de jogo, em grade de 6
-colunas, com a hora embaixo ([F09](../tarefas/F09-a-prova-visual.md#o-alvo)).
+colunas, com a hora embaixo (F09).
 "O quadro de 40 s" é o 21.º da partida daquele minigame. Um momento que dura
 menos de 2 s pode cair entre dois quadros; por isso todo momento de grito
 deixa um **rastro** que fica 2 s ou mais (régua, item 6), e é o rastro que a
@@ -79,7 +79,7 @@ Durante o jogo não há frase na tela. O que ensina é o objeto: ele anuncia o
 tempo antes de pedir (a runa que acende, a prensa que range, a toupeira que
 sobe), e a contagem de 4 batidas mostra o cavaleiro fazendo o gesto no ar.
 
-- **Robô:** a coleta de texto da [F02](../tarefas/F02-sem-metalinguagem.md)
+- **Robô:** a coleta de texto da F02
   na fase de jogo só acha o verbo, os nomes, os P#, os números do placar e o
   julgamento ("Ressonância!", "Afinado", "Quase", as palavras do
   [doc 07](../07-narrativa-e-voz.md#o-vocabulário-do-visor)).
@@ -202,7 +202,7 @@ O cinema já manda: a câmera não corta durante o jogo
    mostra puxado para o centro: a bomba que voa sobe até o meio da tela antes
    de cair.
 3. **O pico abre o quadro, não fecha.** No pico, a câmera de arena recua 10 %
-   (o enquadramento de grupo da [G05](../tarefas/G05-a-camera-dos-quatro.md)
+   (o enquadramento de grupo da G05
    com folga de 1,1) para caber o caos. Push-in só no fim, no resultado.
 4. **A luz aponta o dono do grito.** No quadro do momento de um só (o
    estouro, o esmagado, o congelado), a luz das outras raias cai 30 % por

@@ -9,7 +9,7 @@ O robô que joga pelo simulador e a régua das checagens são o que deixa provar
 ## Ler antes
 
 - [15 — O robô de prova](../15-os-modulos.md#5-o-robô-de-prova--forja_robo)
-- [F08 — A paridade](F08-a-paridade.md)
+- F08 — A paridade
 
 ## O estado de hoje
 

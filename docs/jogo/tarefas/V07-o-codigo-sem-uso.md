@@ -10,7 +10,7 @@ Quatro funções do jogo não têm quem chame (duas só a prova chama): quem lê
 ## Ler antes
 
 - [godot/scripts/alto_falante_do_controle.gd](../../../godot/scripts/alto_falante_do_controle.gd)
-- [F05 — O háptico forte](F05-o-haptico-forte.md) e [F10 — O rumble seco](F10-o-rumble-seco.md) (as que podem
+- F05 — O háptico forte e [F10 — O rumble seco](F10-o-rumble-seco.md) (as que podem
   passar a usar o alto-falante)
 
 ## O estado de hoje
@@ -21,7 +21,7 @@ Quatro funções do jogo não têm quem chame (duas só a prova chama): quem lê
   `godot/testes/prova_do_jogo.gd:471` e `:524` chamam. A `linha_da_hud` devolve frase com minúscula
   («procurando o alto-falante do controle…», «alto-falante: %s»), fora da tabela de traduções.
 - `godot/scripts/player.gd:103` `descricao_do_visual()` também não tem chamada, mas a
-  [G02](G02-a-construcao-do-cavaleiro.md) a usa: fica.
+  G02 a usa: fica.
 
 ## Arquivos que mudam
 

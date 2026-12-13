@@ -17,7 +17,7 @@ A direção do que vem agora: de bancada a jogo. Começa pelo [mapa da pasta](jo
 | documento | o que tem |
 | --- | --- |
 | [O jogo completo](jogo/README.md) | a visão, o mapa e as regras de ouro |
-| [O diagnóstico](jogo/01-diagnostico.md) | o que está errado hoje, com arquivo e linha |
+| O diagnóstico | o que está errado hoje, com arquivo e linha |
 | [Os princípios](jogo/02-principios.md) | as regras de desenho que todo minigame obedece |
 | [Os 45 minigames](jogo/03-os-45-minigames.md) | nove seções, cinco jogos cada |
 | [O ritmo e o áudio](jogo/04-ritmo-e-audio.md) | o relógio de áudio, as janelas, a calibração, as 45 faixas e os jingles |
@@ -51,12 +51,11 @@ A direção do que vem agora: de bancada a jogo. Começa pelo [mapa da pasta](jo
 | [COMO-CONTRIBUIR](COMO-CONTRIBUIR.md) | as regras da casa e os comandos, em uma página |
 | [DESENVOLVER](DESENVOLVER.md) | compilar, exportar, as provas sem aparelho, as fotos, o trailer e o mapa do código |
 | [As decisões](adr/README.md) | uma decisão por arquivo, com o porquê |
-| [Os estudos](estudos/README.md) | o que guiou a cara e o método: o Hefesto por dentro, os manuais de UI para a TV, o sistema visual, o DualSense nos jogos comerciais, o DualSense de Astro Bot |
-| [O checklist do estudo 02](CHECKLIST-DO-ESTUDO-02.md) | os 31 itens de UI para a TV, conferidos tela por tela |
+| Os estudos | o que guiou a cara e o método: o Hefesto por dentro, os manuais de UI para a TV, o sistema visual, o DualSense nos jogos comerciais, o DualSense de Astro Bot |
+| O checklist do estudo 02 | os 31 itens de UI para a TV, conferidos tela por tela |
 
 ## O projeto
 
 | documento | o que tem |
 | --- | --- |
-| [SPRINTS](../SPRINTS.md) | onde o projeto está, o que falta, e o caminho até aqui |
 | [As licenças de terceiros](../LICENCAS-DE-TERCEIROS.md) | cada obra de fora que o jogo usa, com o aviso dela |

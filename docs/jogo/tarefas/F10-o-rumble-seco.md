@@ -14,7 +14,7 @@ lugar.
 ## Ler antes
 
 - [05 — por que o háptico está fraco](../05-haptica-e-controle.md#por-que-o-háptico-está-fraco) e [a força máxima que é legítima](../05-haptica-e-controle.md#a-força-máxima-que-é-legítima)
-- [F05](F05-o-haptico-forte.md) (o experimento `haptico` e as anotações em `experimental/RESULTADOS.md`)
+- F05 (o experimento `haptico` e as anotações em `experimental/RESULTADOS.md`)
 - [CONTRATO](../../../CONTRATO.md)
 
 ## O estado de hoje

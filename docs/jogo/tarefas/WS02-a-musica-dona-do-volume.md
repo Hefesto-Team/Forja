@@ -15,7 +15,7 @@ sua parte.
 
 ## Ler antes
 
-- [H07 — O som em todo evento](H07-o-som-em-todo-evento.md) (o barramento e o `reagir`).
+- H07 — O som em todo evento (o barramento e o `reagir`).
 - [03 — O som, «O que abaixa quando»](../arte/03-som.md#o-que-abaixa-quando) (a tabela de cada motivo).
 - `docs/jogo/tarefas/N1-o-canto.md:919-945` (o `abaixar_a_musica` e o `soltar_a_musica` da N1) e o trecho do
   `_tw_escuta` da P1 (`docs/jogo/tarefas/P1-a-voz.md`, perto da linha 130).

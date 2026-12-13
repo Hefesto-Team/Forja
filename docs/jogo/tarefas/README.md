@@ -16,18 +16,18 @@ Os estados, e o que cada um quer dizer, estão em
 
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
-| [F00](F00-o-ambiente-da-sessao.md) | O ambiente da sessão | P | — | feito |
-| [F01](F01-o-modo-bancada.md) | O Modo bancada | G | F00 | feito |
-| [F02](F02-sem-metalinguagem.md) | Nenhuma frase metalinguística | M | F00, F01 | feito |
-| [F03](F03-todo-minigame-fecha.md) | Todo minigame fecha | M | F00, F01 | feito |
-| [F04](F04-p1-e-o-led.md) | O P1 da tela é o controle P1 | M | F00, F01 | feito |
-| [F05](F05-o-haptico-forte.md) | O háptico forte | G | F00, F01 | feito |
-| [F06](F06-o-registro-v2.md) | O registro v2 | G | F00, F01, F03, F04, F05 | feito |
-| [F07](F07-a-voz-do-texto.md) | A voz nova do texto | M | F00, F02, F03 | feito |
-| [F08](F08-a-paridade.md) | A paridade entre a prova e o jogo | M | F00, F01, F03 | feito |
-| [F09](F09-a-prova-visual.md) | A prova visual | G | F00, F02 (a coleta de texto), F03 (o fim), F08 (o robô só pelo controle) | feito |
-| [F09b](F09b-os-achados-da-prova-visual.md) | Os achados da primeira prova visual | M | F09 | feito |
-| [F09c](F09c-o-controle-que-cai-sozinho.md) | O controle que cai quando se joga sozinho | P | F09b | feito |
+| F00 | O ambiente da sessão | P | — | feito |
+| F01 | O Modo bancada | G | F00 | feito |
+| F02 | Nenhuma frase metalinguística | M | F00, F01 | feito |
+| F03 | Todo minigame fecha | M | F00, F01 | feito |
+| F04 | O P1 da tela é o controle P1 | M | F00, F01 | feito |
+| F05 | O háptico forte | G | F00, F01 | feito |
+| F06 | O registro v2 | G | F00, F01, F03, F04, F05 | feito |
+| F07 | A voz nova do texto | M | F00, F02, F03 | feito |
+| F08 | A paridade entre a prova e o jogo | M | F00, F01, F03 | feito |
+| F09 | A prova visual | G | F00, F02 (a coleta de texto), F03 (o fim), F08 (o robô só pelo controle) | feito |
+| F09b | Os achados da primeira prova visual | M | F09 | feito |
+| F09c | O controle que cai quando se joga sozinho | P | F09b | feito |
 | [F09d](F09d-a-espera-que-vive.md) | A espera que vive | M | F09b, F09c | a fazer |
 | [F10](F10-o-rumble-seco.md) | O rumble seco | G | F05 (a medição do háptico), F06 (o registro) | espera o André (a parte A feita: o roteiro às cegas) |
 
@@ -35,42 +35,42 @@ Os estados, e o que cada um quer dizer, estão em
 
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
-| [G01](G01-titulo-e-introducao.md) | O título e a introdução | M | F00, F04, F07, F08, F09 | feito |
-| [G02](G02-a-construcao-do-cavaleiro.md) | A construção do cavaleiro | G | F00, F04, F05, F06, F07, F08, G01, F09 | feito |
-| [G03](G03-o-item-com-mecanica.md) | O item com mecânica | M | F00, F05, F06, G02, F09 | feito |
-| [G04](G04-o-hud-de-cada-jogador.md) | O HUD de cada jogador | G | F00, F02, F07, F09, G02, G03 | feito |
-| [G05](G05-a-camera-dos-quatro.md) | A câmera dos quatro | M | F00, F09 | feito |
+| G01 | O título e a introdução | M | F00, F04, F07, F08, F09 | feito |
+| G02 | A construção do cavaleiro | G | F00, F04, F05, F06, F07, F08, G01, F09 | feito |
+| G03 | O item com mecânica | M | F00, F05, F06, G02, F09 | feito |
+| G04 | O HUD de cada jogador | G | F00, F02, F07, F09, G02, G03 | feito |
+| G05 | A câmera dos quatro | M | F00, F09 | feito |
 | [G05b](G05b-o-que-a-g05-deixou-por-dependencia.md) | O que a G05 deixou por dependência | P | G01, G06, G13, F09 | a fazer |
-| [G06](G06-o-salao-e-a-colecao.md) | O salão e a coleção | M | F00, G02, F09 | feito |
-| [G07](G07-a-narrativa-leve.md) | A narrativa leve | P | F00, F07, G03, G04, G06, F09 | feito |
-| [G08](G08-a-arte-bonecos-e-coerencia.md) | A arte: bonecos e coerência | G | F00, G01, G02, F09 | feito |
-| [G09](G09-o-teclado-do-nome.md) | O teclado de tela para o nome | M | F00, F07, F08, F09, G02 | feito |
-| [G10](G10-a-biblioteca-kenney.md) | A biblioteca Kenney | G | F00, G08 (a parte A e o `scripts/conferir_bonecos.py`) | feito |
-| [G11](G11-a-interface-com-o-ui-pack.md) | A interface com o UI Pack e os prompts | M | F00, F07, F09, G04, G10 | feito |
-| [G12](G12-a-apresentacao-do-minigame.md) | A apresentação do minigame | M | H04, H06, G08, G11, F07, F09 | feito |
-| [G13](G13-o-cavaleiro-montavel.md) | O cavaleiro montável | G | F00, F07, F09, G02, G10, G14 | feito |
-| [G14](G14-a-cor-e-a-letra-da-fita.md) | A cor e a letra da Fita | M | F00, F09 | feito |
-| [G15](G15-a-luz-o-pos-e-o-brilho-com-dono.md) | A luz, o pós e o brilho com dono | G | F00, F09, G14 | feito |
-| [G16](G16-o-virar-da-fita-e-o-conforto.md) | O virar da fita, o movimento e as reações nas Opções | M | F00, F07, F09, G14 | feito |
+| G06 | O salão e a coleção | M | F00, G02, F09 | feito |
+| G07 | A narrativa leve | P | F00, F07, G03, G04, G06, F09 | feito |
+| G08 | A arte: bonecos e coerência | G | F00, G01, G02, F09 | feito |
+| G09 | O teclado de tela para o nome | M | F00, F07, F08, F09, G02 | feito |
+| G10 | A biblioteca Kenney | G | F00, G08 (a parte A e o `scripts/conferir_bonecos.py`) | feito |
+| G11 | A interface com o UI Pack e os prompts | M | F00, F07, F09, G04, G10 | feito |
+| G12 | A apresentação do minigame | M | H04, H06, G08, G11, F07, F09 | feito |
+| G13 | O cavaleiro montável | G | F00, F07, F09, G02, G10, G14 | feito |
+| G14 | A cor e a letra da Fita | M | F00, F09 | feito |
+| G15 | A luz, o pós e o brilho com dono | G | F00, F09, G14 | feito |
+| G16 | O virar da fita, o movimento e as reações nas Opções | M | F00, F07, F09, G14 | feito |
 | [G16b](G16b-o-que-a-g16-deixou-por-dependencia.md) | O que a G16 deixou por dependência | P | G01, G05, G11, G12 | a fazer |
-| [G14b](G14b-as-cores-de-luz-que-sobraram.md) | As cores de luz que sobraram | P | G14, G15 | feito |
-| [G17](G17-os-retoques-da-partida.md) | Os retoques da partida | P | G11, G16, F09c | feito |
+| G14b | As cores de luz que sobraram | P | G14, G15 | feito |
+| G17 | Os retoques da partida | P | G11, G16, F09c | feito |
 
 ## H — O ritmo, o som e o kit
 
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
-| [H01](H01-o-relogio-de-audio.md) | O relógio de áudio | M | F00 | feito |
-| [H02](H02-as-janelas.md) | As janelas de julgamento | M | F00, H01 | feito |
-| [H03](H03-a-calibracao.md) | A calibração | P | F00, H02 (e G02 para a medida automática — ver "Sem a G02") | feito, sem a medida automática da G02 |
-| [H04](H04-o-kit-do-minigame.md) | O kit do minigame | G | F00, F03, F05, F08, F09, H01, H02 | feito |
-| [H05](H05-o-pipeline-das-faixas.md) | O pipeline das faixas | M | F00, H01 | feito |
-| [H06](H06-os-jingles.md) | Os jingles | P | F00, F03, H01, H04, H05 | feito |
-| [H07](H07-o-som-em-todo-evento.md) | O som em todo evento | G | F00, F05, F06, H04 | feito |
-| [H07b](H07b-um-pio-so-e-o-som-aberto.md) | Um pio só, e o alto-falante do controle aberto | P | H07, G01, G02 | feito |
-| [H08](H08-os-acrescimos-do-kit.md) | Os acréscimos do kit | G | H04, H01, H02, F03, F05, G03 | feito |
-| [H09](H09-o-gerador-da-trilha.md) | O gerador da trilha | M | F00, H05 | feito |
-| [H10](H10-a-bancada-da-trilha.md) | A bancada da trilha | M | H05, H09 | feito |
+| H01 | O relógio de áudio | M | F00 | feito |
+| H02 | As janelas de julgamento | M | F00, H01 | feito |
+| H03 | A calibração | P | F00, H02 (e G02 para a medida automática — ver "Sem a G02") | feito, sem a medida automática da G02 |
+| H04 | O kit do minigame | G | F00, F03, F05, F08, F09, H01, H02 | feito |
+| H05 | O pipeline das faixas | M | F00, H01 | feito |
+| H06 | Os jingles | P | F00, F03, H01, H04, H05 | feito |
+| H07 | O som em todo evento | G | F00, F05, F06, H04 | feito |
+| H07b | Um pio só, e o alto-falante do controle aberto | P | H07, G01, G02 | feito |
+| H08 | Os acréscimos do kit | G | H04, H01, H02, F03, F05, G03 | feito |
+| H09 | O gerador da trilha | M | F00, H05 | feito |
+| H10 | A bancada da trilha | M | H05, H09 | feito |
 
 ## I — [S1 — A Centelha: os cinco minigames](I-a-centelha.md)
 
@@ -181,16 +181,16 @@ que está escrito em dois lugares. São base: vão de **a fazer** direto para **
 
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
-| [V01](V01-a-engine-conferida.md) | A engine conferida, num passo só | P | — | feito |
+| V01 | A engine conferida, num passo só | P | — | feito |
 | [V02](V02-a-prova-do-jogo-em-partes.md) | A prova do jogo em partes | G | F08, F09 | a fazer |
 | [V03](V03-o-texto-de-tela-inteiro.md) | O texto de tela inteiro, e a tabela em partes | G | F07, F08 | a fazer |
 | [V04](V04-as-secoes-num-lugar-so.md) | As seções num lugar só | M | H04, H08, F09 | a fazer |
 | [V05](V05-o-som-pelo-mapa.md) | O Som pelo mapa do áudio | M | H06, H07, o mapa do áudio publicado | a fazer |
-| [V06](V06-as-provas-que-ninguem-roda.md) | As provas que ninguém roda | P | — | feito |
+| V06 | As provas que ninguém roda | P | — | feito |
 | [V07](V07-o-codigo-sem-uso.md) | O código sem uso | P | F05, F10 | a fazer |
 | [V08](V08-os-portoes-de-arte-e-som-reprovam.md) | Os portões de arte e som reprovam | M | a bíblia aprovada (o ESPERA-ELA), a G14, V05, o mapa do áudio com os arquivos | a fazer |
-| [V09](V09-o-codigo-sem-comentario.md) | O código sem comentário | G | — | feito |
-| [V10](V10-o-devlog-com-antes-e-depois.md) | O devlog com antes e depois | M | — | feito |
+| V09 | O código sem comentário | G | — | feito |
+| V10 | O devlog com antes e depois | M | — | feito |
 
 ## X — Os módulos
 
@@ -218,23 +218,23 @@ São base: vão de **a fazer** direto para **em voo**, um trilho por grupo, na o
 
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
-| [WT04](WT04-as-regras-da-casa-no-repositorio.md) | As regras da casa no repositório | P | — | feito |
-| [WT01](WT01-o-ler-antes-pela-ancora.md) | O «Ler antes» pela âncora | M | — | feito |
-| [WT02](WT02-o-codigo-da-ficha-por-script.md) | O código da ficha sai por script | M | — | feito |
-| [WT05](WT05-um-lugar-so-para-os-estados.md) | Um lugar só para os estados da ficha | M | WT04 | feito |
-| [WT02b](WT02b-o-codigo-das-fichas-que-ficaram-sem-marca.md) | O código das fichas que ficaram sem marca | M | WT02 | feito |
+| WT04 | As regras da casa no repositório | P | — | feito |
+| WT01 | O «Ler antes» pela âncora | M | — | feito |
+| WT02 | O código da ficha sai por script | M | — | feito |
+| WT05 | Um lugar só para os estados da ficha | M | WT04 | feito |
+| WT02b | O código das fichas que ficaram sem marca | M | WT02 | feito |
 
 **a-caixa**: as provas que mentem: a caixa única, os erros do motor reprovam, a prova do kit no relógio do quadro (depois da a-varredura, que mexe nos mesmos scripts).
 
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
-| [WE01](WE01-a-caixa-unica.md) | A caixa única das provas | M | — | feito |
-| [WQ02](WQ02-o-x-do-robo-nao-cai-na-tela-seguinte.md) | O ✕ do robô não cai na tela seguinte | P | — | feito |
-| [WQ01](WQ01-os-erros-do-motor-reprovam.md) | Os erros do motor reprovam a prova | M | WE01 | feito |
-| [WQ04](WQ04-o-registro-fica-quando-a-prova-reprova.md) | O registro fica quando a prova reprova | P | WE01 | feito |
-| [WQ03](WQ03-a-prova-recusa-o-modulo-de-outra-fonte.md) | A prova recusa o módulo de outra fonte | P | WE01 | feito |
-| [WE02](WE02-o-kit-no-relogio-do-quadro.md) | A prova do kit no relógio do quadro | M | — | feito |
-| [WT03](WT03-os-portoes-falam-curto.md) | Os portões falam curto | P | — | feito |
+| WE01 | A caixa única das provas | M | — | feito |
+| WQ02 | O ✕ do robô não cai na tela seguinte | P | — | feito |
+| WQ01 | Os erros do motor reprovam a prova | M | WE01 | feito |
+| WQ04 | O registro fica quando a prova reprova | P | WE01 | feito |
+| WQ03 | A prova recusa o módulo de outra fonte | P | WE01 | feito |
+| WE02 | A prova do kit no relógio do quadro | M | — | feito |
+| WT03 | Os portões falam curto | P | — | feito |
 | [WQ05](WQ05-a-prova-do-jogo-sai-limpa.md) | A prova do jogo sai limpa | M | WQ01 | a fazer |
 | [WE06](WE06-a-linha-do-tempo-de-parede-com-prova.md) | A linha do tempo de parede volta a ter prova | P | WE02 | a fazer |
 
@@ -243,8 +243,8 @@ São base: vão de **a fazer** direto para **em voo**, um trilho por grupo, na o
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
 | [WU01](WU01-o-modulo-no-piso-do-godot.md) | O módulo Linux no piso do Godot | M | — | a fazer |
-| [WU03](WU03-a-regra-do-udev-que-cobre-e-avisa.md) | A regra do udev que cobre todo DualSense, e a falta dita | M | — | feito |
-| [WU08](WU08-o-pacote-ensina-o-que-falta.md) | O pacote ensina o que falta | P | WU03 | feito |
+| WU03 | A regra do udev que cobre todo DualSense, e a falta dita | M | — | feito |
+| WU08 | O pacote ensina o que falta | P | WU03 | feito |
 | [WE04](WE04-o-ci-local-com-casa-propria.md) | O CI local com casa própria | M | — | a fazer |
 | [WE05](WE05-o-godot-baixado-num-lugar-so.md) | O Godot baixado num lugar só, também em casa | P | V01 (feita) | a fazer |
 | [WE03](WE03-o-gauntlet-no-ci.md) | O gauntlet no CI | M | WE01 | a fazer |
@@ -315,8 +315,8 @@ história foi em 07/10/2026 e o GitHub já segue o `repositorio.yml`); a Y01 esp
 | ficha | título | tamanho | depende de | estado |
 | --- | --- | --- | --- | --- |
 | [Y01](Y01-o-jogo-como-banco-de-prova.md) | O Forja como banco de prova: a mão de fora e o registro que o banco lê | G | F01, F06, F08 | a fazer |
-| [Y02](Y02-a-historia-sem-rastro.md) | A história sem rastro: os ramos, a reescrita e o chamado | M | — | feito |
-| [Y03](Y03-o-repositorio-nasce-vivo.md) | O repositório nasce vivo: a chamada do `aplicar.py` na Forja | P | Y02 | feito |
+| Y02 | A história sem rastro: os ramos, a reescrita e o chamado | M | — | feito |
+| Y03 | O repositório nasce vivo: a chamada do `aplicar.py` na Forja | P | Y02 | feito |
 
 ## A soma
 
@@ -333,7 +333,7 @@ das seções, S por último.
 
 ## Criar uma ficha nova
 
-Copie uma ficha pronta (a [F01](F01-o-modo-bancada.md) é um bom modelo) e
+Copie uma ficha pronta (a F01 é um bom modelo) e
 mantenha as seções: por quê, ler antes, o estado de hoje (com
 `caminho:linha` e o trecho do código), o alvo (pela
 [arquitetura](../13-arquitetura.md)), passos, armadilhas, não fazer, pronto

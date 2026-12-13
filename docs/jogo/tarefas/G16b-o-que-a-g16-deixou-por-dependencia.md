@@ -5,7 +5,7 @@
 
 ## Por quê
 
-A [G16](G16-o-virar-da-fita-e-o-conforto.md) entrou na leva 1 sem a G01, a G11 e a G12 no chão. Ela fez o núcleo (o virar
+A G16 entrou na leva 1 sem a G01, a G11 e a G12 no chão. Ela fez o núcleo (o virar
 de 4000 ms, o intervalo, o lado B na luz, Movimento, Reações, a lista que desliza) com peças provisórias. Esta ficha
 troca as provisórias pelas de verdade, quando as donas existirem, e fecha os itens da tabela do
 [10](../arte/10-acessibilidade.md#o-movimento-reduzido) que ainda não têm onde morar.

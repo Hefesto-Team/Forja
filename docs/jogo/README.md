@@ -16,7 +16,7 @@ dele.
 
 | documento | o que decide |
 | --- | --- |
-| [01 — O diagnóstico](01-diagnostico.md) | o que está errado hoje, com o arquivo e a linha, e a sprint que resolve |
+| 01 — O diagnóstico | o que está errado hoje, com o arquivo e a linha, e a sprint que resolve |
 | [02 — Os princípios](02-principios.md) | as regras de desenho que todo minigame obedece |
 | [03 — Os 45 minigames](03-os-45-minigames.md) | as nove seções, cinco jogos cada, com premissa, verbo, falha, fim e vencedor |
 | [04 — O ritmo e o áudio](04-ritmo-e-audio.md) | o relógio de áudio, as janelas, a calibração, as 45 faixas, os jingles e os efeitos |
@@ -34,8 +34,7 @@ dele.
 | [15 — Os módulos importáveis](15-os-modulos.md) | as sete peças que outro jogo pode importar: a interface, o que soltar, o pacote e a ordem |
 | [O quadro](tarefas/README.md) | as fichas, na ordem de trabalho, com o estado de cada uma |
 
-As sprints que executam isto estão no topo do [SPRINTS](../../SPRINTS.md),
-da F em diante; o trabalho em si anda pelo [quadro de fichas](tarefas/README.md),
+O trabalho anda pelo [quadro de fichas](tarefas/README.md),
 uma ficha por sessão ([12](12-como-trabalhar.md)).
 
 ## As regras de ouro

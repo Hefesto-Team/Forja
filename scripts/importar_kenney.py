@@ -94,7 +94,6 @@ def lista():
 
 
 def _exato(catalogo, nome):
-    """O pacote do catálogo com este nome (sem acento nem caixa). Devolve (pacote, caminho relativo)."""
     for c in catalogo:
         for p in c["packs"]:
             if kenney.nu(p["name"]) == kenney.nu(nome):
@@ -103,7 +102,6 @@ def _exato(catalogo, nome):
 
 
 def achar_no_diretorio(raiz, nome):
-    """A pasta do pacote dentro de `raiz`: o catálogo, ou a própria pasta, ou uma que tem o nome dele."""
     if (raiz / "assets.json").is_file():
         _pasta, cats = kenney.catalogo(raiz)
         _p, rel = _exato(cats, nome)
@@ -118,7 +116,6 @@ def achar_no_diretorio(raiz, nome):
 
 
 def achar_no_zip(caminho, nome, temp):
-    """Extrai só a pasta do pacote do zip (o All-in-1 tem 1,3 GB) e devolve onde ficou."""
     with zipfile.ZipFile(caminho) as z:
         membros = z.namelist()
         prefixo = None
@@ -160,7 +157,6 @@ def achar_o_pacote(fonte, nome, temp):
 
 
 def versao_do_pacote(pasta_do_pacote):
-    """O número entre parênteses da linha do nome no License.txt: «Mini Characters (1.0)» dá 1.0."""
     lic = pasta_do_pacote / "License.txt"
     if lic.is_file():
         for linha in lic.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -171,7 +167,6 @@ def versao_do_pacote(pasta_do_pacote):
 
 
 def conferir(arquivo):
-    """Roda o conferidor de bonecos no arquivo de origem. Devolve (passou, a linha que ele disse)."""
     r = subprocess.run([sys.executable, str(AQUI / "conferir_bonecos.py"), str(arquivo)],
                        capture_output=True, text=True)
     return r.returncode == 0, (r.stdout.strip().splitlines() or [r.stderr.strip()])[0]
@@ -220,7 +215,6 @@ def importar(pasta, fonte, assets):
 
 
 def _trocar_linha(arquivo, chave, linha, apagar_antes=()):
-    """A linha que contém `chave` vira `linha`; sem ela, entra depois da última linha da tabela (ou da `apagar_antes`)."""
     if not arquivo.is_file():
         return
     linhas = arquivo.read_text(encoding="utf-8").split("\n")

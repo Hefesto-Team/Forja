@@ -10,7 +10,7 @@ em três grafias: o mapa diz uma coisa, o código toca outra, e o portão de som
 ## Ler antes
 
 - [O mapa do áudio](../o-time/o-mapa-do-audio.md) (as colunas e a grafia do id: minúsculas)
-- [H06 — Os jingles](H06-os-jingles.md)
+- H06 — Os jingles
 - [04 — Ritmo e áudio](../04-ritmo-e-audio.md)
 
 ## O estado de hoje

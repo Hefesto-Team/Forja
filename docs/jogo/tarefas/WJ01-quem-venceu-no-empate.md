@@ -14,8 +14,8 @@ cura é uma regra só, que todos leem.
 ## Ler antes
 
 - [13 — o registro v2](../13-arquitetura.md) (a linha `minigame`, `:192`) e o fechamento (`:333`, `:503-508`)
-- [H08 — os acréscimos do kit](H08-os-acrescimos-do-kit.md) (os ganchos do fim, `:365-401`, e o coop, `:762-772`)
-- [G07 — a narrativa leve](G07-a-narrativa-leve.md) (o `vencedor_do_fim`, `:79-82`, e o `_celebrar`, `:446-455`)
+- H08 — os acréscimos do kit (os ganchos do fim, `:365-401`, e o coop, `:762-772`)
+- G07 — a narrativa leve (o `vencedor_do_fim`, `:79-82`, e o `_celebrar`, `:446-455`)
 
 ## O estado de hoje
 

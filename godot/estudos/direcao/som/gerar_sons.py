@@ -1,21 +1,4 @@
 #!/usr/bin/env python3
-"""O gerador de sons da Forja (docs/jogo/arte/03-som.md, «O gerador»).
-
-Só a biblioteca padrão. Toda receita é síntese por código, 48 kHz, mono,
-16 bits, com semente fixa: rodar duas vezes dá os mesmos bytes. Nenhum som
-sai de IA, nenhum som toca: o gerador só escreve arquivos.
-
-    python3 gerar_sons.py                  # os 77 sons da bíblia, WAV e OGG
-    python3 gerar_sons.py --so 'jul_*'     # uma família (padrão do fnmatch)
-    python3 gerar_sons.py --lista          # id, família, duração e pico, sem escrever
-    python3 gerar_sons.py --conferir       # confere os WAV contra o mapa; sai 1 se falhar
-    python3 gerar_sons.py --marcar         # depois de gerar: o mapa diz «gerado» e o caminho
-    python3 gerar_sons.py kenney "Impact Sounds/Audio/impactWood_heavy_000.ogg" carimbo_0 --cru
-
-A saída padrão é esta pasta (godot/estudos/direcao/som/, com .gdignore: o
-Godot não importa nada daqui). A cópia para godot/assets/sons/ é da H11.
-O OGG (libvorbis, q6) sai pelo ffmpeg, se ele existir; o WAV não precisa dele.
-"""
 
 import argparse
 import array
@@ -54,7 +37,6 @@ def semi(s):
 
 
 def biquad(x, tipo, f, q=0.7071, ganho_db=0.0):
-    """Os biquads do RBJ: lp, hp, bp (pico 0 dB) e grave (prateleira, S = 1)."""
     w = TAU * min(f, SR * 0.45) / SR
     cw, sw = math.cos(w), math.sin(w)
     al = sw / (2.0 * q)
@@ -87,8 +69,6 @@ def biquad(x, tipo, f, q=0.7071, ganho_db=0.0):
 
 
 def svf(x, fc, q=0.7071, modo="lp"):
-    """O filtro de estado variável (TPT): o corte pode mudar a cada amostra.
-    fc é um número ou uma função do tempo em segundos."""
     k = 1.0 / q
     ic1 = ic2 = 0.0
     y = [0.0] * len(x)
@@ -131,7 +111,6 @@ def _blep(t, dt):
 
 
 def oscilador(forma, n, freq, largura=0.5, fase=0.0):
-    """freq(t) em Hz. Formas: seno, serra, quadrada, pulso (polyBLEP)."""
     y = [0.0] * n
     p = fase
     for i in range(n):
@@ -157,7 +136,6 @@ def ruido(n, rng):
 
 
 def rosa(n, rng):
-    """O ruído rosa de Paul Kellet."""
     b0 = b1 = b2 = b3 = b4 = b5 = b6 = 0.0
     y = [0.0] * n
     for i in range(n):
@@ -196,8 +174,6 @@ def normalizar(x, alvo=1.0):
 
 
 def envelope(n, ataque=0.005, queda60=None, soltar=0.005):
-    """Ataque linear, queda exponencial (−60 dB em queda60 s) e uma rampa
-    curta no fim, para a nota acabar sem clique."""
     queda60 = queda60 or n / SR
     na, ns = max(1, amostras(ataque)), max(1, amostras(soltar))
     e = [0.0] * n
@@ -217,8 +193,6 @@ def vezes(x, e):
 
 
 def bigorna(f, seg, brilho=1.0, rng=None, ruido_ms=4.0):
-    """A família metal: as seis parciais da bigorna, as altas caindo mais
-    rápido, e 4 ms de ruído no ataque."""
     n = amostras(seg)
     y = [0.0] * n
     for k, (r, a) in enumerate(PARCIAIS):
@@ -245,22 +219,18 @@ def bigorna(f, seg, brilho=1.0, rng=None, ruido_ms=4.0):
 
 
 def martelada(f, seg=0.3, rng=None, brilho=1.0):
-    """A martelada: a bigorna com um baque grave no ataque."""
     y = bigorna(f, seg, brilho, rng)
     b = baque(min(f, 110.0), 0.06)
     return somar(y, b, 0.0, 0.8)
 
 
 def baque(f, seg):
-    """Um baque surdo: um seno que cai uma oitava em 30 ms."""
     n = amostras(seg)
     y = oscilador("seno", n, lambda t: f * (1.0 + math.exp(-t / 0.012)))
     return vezes(y, envelope(n, 0.001, seg, 0.004))
 
 
 def voz(lugar, f, seg, fm=None, queda60=None, ataque=0.005):
-    """A nota no timbre do lugar (03, «A voz de cada cavaleiro»).
-    fm(t) multiplica a frequência (o wow do erro, a fita acelerando)."""
     n = amostras(seg)
     fm = fm or (lambda t: 1.0)
     if lugar == 1:
@@ -286,7 +256,6 @@ def voz(lugar, f, seg, fm=None, queda60=None, ataque=0.005):
 
 
 def acorde_forja(seg, oitava=0, queda60=None):
-    """Dó, Ré, Fá e Sol, cada um na voz do dono."""
     y = vazio(seg)
     for l in (1, 2, 3, 4):
         somar(y, voz(l, NOTA[l] * 2 ** oitava, seg, queda60=queda60), 0.0, 0.25)
@@ -299,7 +268,6 @@ def baixa_brilho(x, f, brilho):
 
 
 def clunk(rng, grave=110.0):
-    """A tecla do deck: o baque do mecanismo e o estalo do plástico."""
     y = vazio(0.12)
     somar(y, baque(grave, 0.08), 0.0, 1.0)
     nr = amostras(0.008)
@@ -310,7 +278,6 @@ def clunk(rng, grave=110.0):
 
 
 def motor(seg, f0, f1, rng, sobe=True):
-    """O motor do deck: um zumbido que acelera (ou para) e o atrito."""
     n = amostras(seg)
     def f(t):
         u = min(1.0, t / seg)
@@ -323,7 +290,6 @@ def motor(seg, f0, f1, rng, sobe=True):
 
 
 def varredura(seg, f0, f1, rng, q=1.4, curva=None):
-    """Uma banda de ruído que corre de f0 a f1 (exponencial)."""
     n = amostras(seg)
     return svf(ruido(n, rng), lambda t: f0 * (f1 / f0) ** min(1.0, t / seg), q, "bp")
 
@@ -344,8 +310,6 @@ def boing(seg, f0=300.0, f1=120.0, vib=12.0, prof=0.06):
 
 
 def fita(x, modo, rng, alvo_db):
-    """03, «O tratamento de fita»: wow, flutter, saturação, corpo, teto,
-    chiado e dropouts. Termina no pico do mapa, com rampas de 3 ms."""
     n = len(x)
     alvo = 10 ** (alvo_db / 20.0)
     if modo == "cru":
@@ -829,7 +793,6 @@ def gravar_mapa(cab, linhas):
 
 
 def conferir(saida):
-    """O formato do 03, cada som do gerador, e cada linha do mapa com arquivo."""
     falhas = []
     cab, linhas = ler_mapa()
     ix = {k: i for i, k in enumerate(cab)}

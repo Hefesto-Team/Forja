@@ -17,7 +17,7 @@ seção, e o silêncio vazou para os minigames.
 
 - [03 — O som, «A música: o que cada seção pede»](../arte/03-som.md#a-música-o-que-cada-seção-pede): «a sala O Canto
   toca sem música», «a sala A Voz toca sem música»; os minigames da seção têm música.
-- [H05 — O pipeline das faixas](H05-o-pipeline-das-faixas.md).
+- H05 — O pipeline das faixas.
 - `docs/jogo/tarefas/P1-a-voz.md:143-147` (a reserva `"sopro"` da S08).
 
 ## O estado de hoje

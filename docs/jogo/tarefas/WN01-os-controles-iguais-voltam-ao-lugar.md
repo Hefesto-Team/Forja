@@ -17,7 +17,7 @@ metades falham.
 - [05 — A identidade P1..P4](../05-haptica-e-controle.md#a-identidade-p1p4) (a regra da volta)
 - [09 — Fora do escopo](../09-fora-do-escopo.md) (identificar por MAC ou `uniq`: vedado) e o `CONTRATO.md:62`
   (o jogador é o lugar 0..3, nunca o MAC nem a ordem do `hidraw`)
-- [F04 — O P1 da tela é o controle P1](F04-p1-e-o-led.md) (onde a reserva e a volta nasceram)
+- F04 — O P1 da tela é o controle P1 (onde a reserva e a volta nasceram)
 
 ## O estado de hoje
 

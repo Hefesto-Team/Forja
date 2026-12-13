@@ -1,6 +1,6 @@
 # ADR-010: o código não tem comentário
 
-**Status:** aceito · **Data:** 2026-10-26 · **Ficha:** [V09](../jogo/tarefas/V09-o-codigo-sem-comentario.md)
+**Status:** aceito · **Data:** 2026-10-26 · **Ficha:** V09
 
 ## Contexto
 

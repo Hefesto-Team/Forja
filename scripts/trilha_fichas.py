@@ -1,19 +1,4 @@
 #!/usr/bin/env python3
-"""A ficha de cada faixa da trilha: de onde ela vem no jogo (ficha H10).
-
-Lê os documentos do jogo — não uma cópia deles — e devolve, por slot, o que
-a faixa tem de acompanhar: a seção, o recurso protagonista da seção, o
-minigame, o verbo da tela, como se joga, como se falha e como termina.
-
-É isto que o modelo de texto recebe para escrever o título e a descrição de
-cada faixa, e é isto que a tela do terminal mostra ao lado dela.
-
-Só a biblioteca padrão.
-
-  python3 scripts/trilha_fichas.py              as 55 fichas, em JSON
-  python3 scripts/trilha_fichas.py MUS_S01_J01  uma só, legível
-  python3 scripts/trilha_fichas.py --prova      confere que os 55 slots acharam ficha
-"""
 import json
 import re
 import sys
@@ -44,7 +29,6 @@ JINGLES = {
 
 
 def _secoes_do_doc(texto):
-    """Os cabeçalhos «## S1 — A Centelha · botões...» e o parágrafo de clima."""
     saida = {}
     padrao = re.compile(r"^## S(\d) — (.+?) · (.+)$", re.M)
     achados = list(padrao.finditer(texto))
@@ -62,7 +46,6 @@ def _secoes_do_doc(texto):
 
 
 def _linhas_da_tabela(texto):
-    """As linhas «| 1 | **O Martelo** | TcT | "Bata!" | ... | `MUS_S01_J01` |»."""
     saida = {}
     for linha in texto.splitlines():
         if not linha.startswith("|") or "MUS_S" not in linha:
@@ -86,7 +69,6 @@ def _linhas_da_tabela(texto):
 
 
 def fichas():
-    """{slot: ficha}, para os 55 slots de trilha_prompts.json."""
     texto = MINIGAMES.read_text(encoding="utf-8")
     secoes = _secoes_do_doc(texto)
     tabela = _linhas_da_tabela(texto)

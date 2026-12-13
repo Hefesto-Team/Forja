@@ -1,26 +1,4 @@
 #!/usr/bin/env python3
-"""A bancada da trilha: a tela do terminal que conduz a geração da OST (H10).
-
-Uma tela só, com os 55 slots à esquerda e, à direita, a ficha da faixa (de que
-minigame ela é, que verbo aparece na tela, como se joga), o título e a
-descrição escritos pelo modelo de texto, e as candidatas já geradas com o
-andamento de cada uma.
-
-O que ela garante, e é por isso que ela existe:
-
-- **Nenhum trabalho se perde.** Tudo é gravado assim que fica pronto: a
-  descrição no `trilha_prompts.json`, as candidatas na pasta de trabalho.
-  Fechar a tela no meio não apaga nada; ao abrir de novo, ela continua.
-- **Dois modelos nunca dividem a placa.** O de texto (Ollama) e o de música
-  (ACE-Step) não cabem juntos nos 8 GB. Antes de gerar som, a tela descarrega
-  o de texto; antes de escrever texto, ela avisa quanto sobra. Ao sair,
-  solta os dois e mostra a memória devolvida.
-- **O controle é seu enquanto escuta.** Refazer, pedir mais esforço, gerar
-  mais candidatas e escolher são botões, com a faixa tocando.
-
-  scripts/trilha_ambiente.sh tela            (o jeito certo: usa o ambiente)
-  oficina/trilha-venv/bin/python scripts/trilha_tui.py
-"""
 import json
 import os
 import shutil

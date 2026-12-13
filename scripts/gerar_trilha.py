@@ -53,18 +53,11 @@ RAMPA_S = 0.005
 
 
 def pasta_de_trabalho():
-    """A pasta das candidatas: `oficina/trilha/` na raiz do repositório.
-
-    Fica junto do resto do material bruto (a `oficina/` inteira está no
-    .gitignore), e nunca no git: WAV de rascunho não entra no repositório.
-    FORJA_TRILHA troca a pasta, para quem quiser o disco noutro lugar.
-    """
     escolhida = os.environ.get("FORJA_TRILHA")
     return Path(escolhida) if escolhida else RAIZ / "oficina" / "trilha"
 
 
 def destino(slot, ost=OST):
-    """O caminho da faixa no jogo — o mesmo que o Musica.caminho(slot) da H05."""
     if slot.startswith("MUS_S") and len(slot) >= 8:
         return Path(ost) / slot[4:7] / (slot + ".ogg")
     if slot.startswith("JIN_"):
@@ -79,7 +72,6 @@ def ler_prompts(caminho=PROMPTS):
 
 
 def slots_do_alvo(faixas, alvo):
-    """"tudo", uma seção ("S01") ou um slot ("MUS_S01_J01")."""
     if alvo == "tudo":
         return list(faixas)
     if alvo in faixas:
@@ -112,7 +104,6 @@ def escrever_wav(caminho, amostras, taxa=TAXA, canais=1):
 
 
 def wav_de_48k_16(caminho):
-    """True se já é WAV de 16 bits a 48 kHz (e dá para ler sem o ffmpeg)."""
     try:
         with wave.open(str(caminho), "rb") as w:
             return w.getsampwidth() == 2 and w.getframerate() == TAXA
@@ -121,7 +112,6 @@ def wav_de_48k_16(caminho):
 
 
 def normalizar(caminho):
-    """A candidata vira WAV de 16 bits a 48 kHz, no lugar."""
     caminho = Path(caminho)
     if wav_de_48k_16(caminho):
         return caminho
@@ -136,7 +126,6 @@ def normalizar(caminho):
 
 
 def cortar_jingle(caminho, bpm, corte_s):
-    """Corta no fim do compasso mais perto de corte_s, com uma rampa no fim."""
     amostras, taxa = ler_wav(str(caminho))
     compasso = 4 * 60.0 / bpm
     compassos = max(1, int(round(corte_s / compasso)))
@@ -150,12 +139,6 @@ def cortar_jingle(caminho, bpm, corte_s):
 
 
 class MotorFalso:
-    """O motor da prova: cliques no BPM do slot, sem rede e sem placa de vídeo.
-
-    A candidata 1 sai no andamento certo; a 2 sai tocada a bpm * 1.003, para
-    o escorrega ser apontado.
-    """
-
     nome = "mentira"
 
     def gerar(self, slot, faixa, n, pasta, aviso=print):
@@ -169,12 +152,6 @@ class MotorFalso:
 
 
 class MotorAceStep:
-    """O ACE-Step 1.5 pelo servidor local de API (python -m acestep.api_server).
-
-    Os nomes dos campos se conferem na versão instalada, em /docs do servidor.
-    Se algum mudou, só esta classe muda.
-    """
-
     nome = MOTOR
 
     passos = 60
@@ -197,7 +174,6 @@ class MotorAceStep:
 
     @staticmethod
     def _desembrulhar(resposta):
-        """O servidor embrulha tudo em {data, code, error}. Aqui só o miolo passa."""
         if isinstance(resposta, dict) and "code" in resposta and "data" in resposta:
             if resposta.get("error"):
                 raise SystemExit("o ACE-Step recusou: %s" % resposta["error"])
@@ -206,14 +182,6 @@ class MotorAceStep:
         return resposta
 
     def _baixar(self, arquivo, caminho):
-        """Traz a candidata para a pasta de trabalho.
-
-        O servidor roda na mesma máquina, então o caminho que ele devolve serve
-        direto — e é o único jeito que funciona: o `/v1/audio` só libera o que
-        está dentro da pasta de resultados dele, e a faixa recém-gerada sai no
-        `.cache/acestep/tmp/`, fora dela (HTTP 403). A busca pela rede fica de
-        reserva, para o dia em que o servidor estiver noutra máquina.
-        """
         local = Path(self._so_o_caminho(arquivo))
         if local.is_file():
             shutil.copyfile(local, caminho)
@@ -231,19 +199,12 @@ class MotorAceStep:
 
     @staticmethod
     def _so_o_caminho(valor):
-        """O servidor às vezes devolve «/v1/audio?path=…» no lugar do caminho."""
         if "path=" in valor:
             pedaco = valor.split("path=", 1)[1].split("&", 1)[0]
             return urllib.parse.unquote(pedaco)
         return valor
 
     def _garantir_modelo(self, aviso=print):
-        """O servidor sobe sem modelo nenhum: a primeira faixa manda carregar.
-
-        Sem isto a tarefa entra na fila e fica lá para sempre (o `/health` diz
-        `models_initialized: false`). Na primeira vez os pesos descem — são
-        vários GB —, por isso a espera própria, longa.
-        """
         try:
             with urllib.request.urlopen(self.url + "/health", timeout=PEDIDO_S) as r:
                 saude = json.loads(r.read().decode("utf-8")).get("data", {})
@@ -259,7 +220,6 @@ class MotorAceStep:
 
     @staticmethod
     def placa_livre_mib():
-        """Quanto sobra na placa agora (None sem nvidia-smi)."""
         try:
             saida = subprocess.run(["nvidia-smi", "--query-gpu=memory.free",
                                     "--format=csv,noheader,nounits"],
@@ -298,7 +258,6 @@ class MotorAceStep:
         return feitos
 
     def _uma_tarefa(self, slot, faixa, lote, semente, pasta, ja_feitas, aviso):
-        """Uma chamada ao servidor; devolve as candidatas que ela trouxe."""
         tom = " ".join(p.capitalize() for p in str(faixa["tom"]).split())
         caption = faixa["prompt"] + " " + self.sufixo
         pedido = {
@@ -338,8 +297,6 @@ class MotorAceStep:
         return saida
 
     def _estado(self, task_id):
-        """(estado, itens) do /query_result — que recebe uma LISTA de task_id e
-        devolve o `result` como TEXTO JSON (api_routes.py: query_result)."""
         resposta = self._post("/query_result", {"task_id_list": [task_id]})
         lista = resposta.get("result", resposta)
         if not isinstance(lista, list):
@@ -359,9 +316,6 @@ class MotorAceStep:
 
 
 def gerar(alvo, n, motor, trabalho, faixas, sufixo, aviso=print):
-    """O `aviso` é por onde a saída passa: print na linha de comando, o
-    registro da tela do terminal na bancada (H10) — nada escreve direto na
-    tela, que o Textual desenha."""
     motor.sufixo = sufixo
     slots = slots_do_alvo(faixas, alvo)
     for slot in slots:
@@ -404,7 +358,6 @@ def gerar(alvo, n, motor, trabalho, faixas, sufixo, aviso=print):
 
 
 def fichas(trabalho):
-    """Todas as candidatas da pasta de trabalho: {slot: [(n, ficha), ...]}."""
     saida = {}
     for pasta in sorted(p for p in trabalho.iterdir() if p.is_dir()):
         candidatas = []
@@ -506,12 +459,6 @@ def escolher(slot, n, trabalho, ost=OST, forcar=False, aviso=print):
 
 
 def em_mp3(origem, slot, trabalho):
-    """Uma cópia em MP3 para escutar fora do jogo, na pasta de trabalho.
-
-    O jogo nunca toca MP3 (o LEIA-ME da trilha: o silêncio que o MP3 põe no
-    começo e no fim quebra o laço e o tempo). Esta cópia é só para o ouvido,
-    e por isso fica em oficina/trilha/mp3/, fora do git.
-    """
     pasta = Path(trabalho) / "mp3"
     pasta.mkdir(parents=True, exist_ok=True)
     alvo = pasta / (slot + ".mp3")

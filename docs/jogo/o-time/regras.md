@@ -30,7 +30,7 @@ e o contrato do controle no [CONTRATO](../../../CONTRATO.md).
 - **Escrever no controle de quem está jogando**, nem no servidor de som da máquina: as provas rodam na caixa, com
   o simulador ([a esteira, «Os limites»](a-esteira.md#os-limites)).
 - **Abrir janela na tela de quem usa a máquina:** o Godot só com `--headless` ou dentro de `xvfb-run`.
-- **`sudo`, `apt` ou `pip` global:** o que o projeto precisa mora dentro dele ([F00](../tarefas/F00-o-ambiente-da-sessao.md)).
+- **`sudo`, `apt` ou `pip` global:** o que o projeto precisa mora dentro dele (F00).
 - **`git add -A`**: o commit leva só os caminhos que a ficha mudou, e nada que outra pessoa deixou na árvore.
 - **`--no-verify`**: o gancho que reprovou está certo até prova em contrário.
 - **`push`, `merge`, `rebase` ou `reset --hard` no lugar de outra pessoa:** a integração e o `main` são de quem

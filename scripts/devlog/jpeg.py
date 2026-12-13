@@ -1,4 +1,3 @@
-"""A medida de um JPEG, lida do cabeçalho, sem biblioteca de imagem."""
 import struct
 
 SOF = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
@@ -9,7 +8,6 @@ def e_jpeg(dados: bytes) -> bool:
 
 
 def medida(dados: bytes):
-    """(largura, altura) de um JPEG, ou None se não for JPEG ou não tiver quadro."""
     if not e_jpeg(dados):
         return None
     i, n = 2, len(dados)

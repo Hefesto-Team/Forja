@@ -239,7 +239,7 @@ func aperta(sim: int, botao: int) -> void
 **Depende de:** `forja_dualsense`.
 
 **O acoplamento a soltar:** o robô só existe dentro do autoload do jogo; a régua só existe dentro da prova. A
-[F08](tarefas/F08-a-paridade.md) já pede que o robô passe só pelo controle, sem atalho no jogo: é a condição para ele
+F08 já pede que o robô passe só pelo controle, sem atalho no jogo: é a condição para ele
 sair. O `_robo` de cada minigame fica no minigame (é o jeito de jogar daquele jogo).
 
 ### 6. A costura das telas — `forja_costura`
@@ -280,7 +280,7 @@ O que todo minigame tem e nenhum repete: a ficha de dados, as raias, quem está 
 julgamento com o item, as notas, as falas, o fechamento, o registro.
 
 **Hoje:** `godot/scripts/salas/sala.gd`, `sala_jogo.gd` (`SalaJogo`, as fases aviso → jogo → fim) e, depois da
-[H04](tarefas/H04-o-kit-do-minigame.md) e da [H08](tarefas/H08-os-acrescimos-do-kit.md), `godot/scripts/minigames/minigame.gd`
+H04 e da H08, `godot/scripts/minigames/minigame.gd`
 (`Minigame`) e `catalogo.gd` (`Catalogo`). A interface está no
 [13](13-arquitetura.md#o-kit-do-minigame--h04).
 

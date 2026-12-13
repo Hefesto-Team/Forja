@@ -37,7 +37,7 @@ fora do repositório.
   prompts de `scripts/trilha_prompts.json` (tirados da tabela do
   [04](../../../docs/jogo/04-ritmo-e-audio.md#as-45-faixas)). O script é o
   `scripts/gerar_trilha.py`
-  ([ficha H09](../../../docs/jogo/tarefas/H09-o-gerador-da-trilha.md)).
+  (ficha H09).
   Não há serviço pago, assinatura nem termo de uso de empresa no meio.
 - **O direito:** música gerada por programa não tem autor pela lei (no Brasil e nos
   EUA, só pessoa é autora), então ninguém é dono dela: nem o Forja, nem o

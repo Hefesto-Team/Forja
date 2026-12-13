@@ -53,7 +53,6 @@ G = _portao()
 
 
 def limpar(texto: str, tipo: str) -> tuple[str, int, int]:
-    """``(texto sem comentário, comentários que saíram, diretivas que ficaram)``."""
     if MARCA in texto:
         raise ValueError("o texto já tem o caractere que marca o corte")
     trocas: list[tuple[int, int, str]] = []
@@ -85,7 +84,6 @@ def limpar(texto: str, tipo: str) -> tuple[str, int, int]:
 
 
 def _arrumar(linha: str) -> str:
-    """A linha que perdeu um comentário e guarda código: sem o espaço que ele deixa."""
     partes = linha.split(MARCA)
     texto = partes[0]
     for resto in partes[1:]:
@@ -103,7 +101,6 @@ def _arrumar(linha: str) -> str:
 
 
 def _juntar_brancas(novo: str, termina_em_quebra: bool) -> str:
-    """Cada bloco de linhas apagadas e brancas vira o maior trecho branco que havia nele."""
     linhas = novo.split("\n")
     saida: list[str] = []
     i = 0
@@ -140,7 +137,7 @@ def _toca_apagada(linhas: list[str], i: int) -> bool:
 
 
 class ProvaFalhou(Exception):
-    """A prova do arquivo não fechou: ele não se grava."""
+    ...
 
 
 def prova_py(antes: str, depois: str, _rel: str) -> None:
@@ -231,7 +228,6 @@ def _sem_trechos(texto: str, trechos: list[tuple[int, int]]) -> str:
 
 
 def js_canonico(codigos: list[str]) -> list[str]:
-    """O programa de cada código, impresso pelo TypeScript sem comentário (ou os tokens, sem ele)."""
     ts = _typescript()
     node = shutil.which("node")
     if ts is None or node is None:

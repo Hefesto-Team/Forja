@@ -130,7 +130,6 @@ def ordenadas(pasta: dict) -> list:
 
 
 def serializar(arvore: dict, va: int) -> bytes:
-    """A árvore em ordem: as pastas, os nomes, as entradas de dado e os dados."""
     pastas, fila = [], [arvore]
     while fila:
         p = fila.pop(0)

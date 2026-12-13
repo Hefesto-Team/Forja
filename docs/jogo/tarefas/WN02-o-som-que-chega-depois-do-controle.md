@@ -12,7 +12,7 @@ de controles ou outra sala de som. Nas seções N e P (o canto, a voz) isso é u
 
 ## Ler antes
 
-- [H07 — O som em todo evento](H07-o-som-em-todo-evento.md) (a placa aberta na entrada, o `_caiu`, e a armadilha
+- H07 — O som em todo evento (a placa aberta na entrada, o `_caiu`, e a armadilha
   «não refazer a cada `pads_mudaram`, corta o pio»)
 - [ADR 006 — O som se acha como um jogo acha](../../adr/006-o-som-se-acha-como-um-jogo-acha.md)
 - [O som chega ao controle](../../COMO-O-SOM-CHEGA-AO-CONTROLE.md)

@@ -16,7 +16,6 @@ MODO = re.compile(r'\bMODE:?="?(0?[0-7]{3})"?')
 
 
 def linhas_de_regra(texto: str):
-    """As linhas de regra (sem comentário nem linha em branco), com o número."""
     for n, linha in enumerate(texto.splitlines(), 1):
         limpa = linha.strip()
         if limpa and not limpa.startswith("#"):

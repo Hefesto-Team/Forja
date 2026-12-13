@@ -1,6 +1,6 @@
 # WF02 — A luz do controle obedece aos Flashes
 
-**Sprint:** W · **Tamanho:** P · **Depende de:** [G15](G15-a-luz-o-pos-e-o-brilho-com-dono.md) (em voo: mexe na
+**Sprint:** W · **Tamanho:** P · **Depende de:** G15 (em voo: mexe na
 `impacto.gd` e na `prova.gd`; esta ficha vai depois da costura dela)
 
 ## Por quê
@@ -15,7 +15,7 @@ palmo do rosto.
 ## Ler antes
 
 - [10 — Acessibilidade, «O piscar»](../arte/10-acessibilidade.md) (as linhas 98-118)
-- [G15](G15-a-luz-o-pos-e-o-brilho-com-dono.md) (o que ela já muda nesses arquivos)
+- G15 (o que ela já muda nesses arquivos)
 
 ## O estado de hoje (medido em 09/10/2026, `85f24c3`)
 

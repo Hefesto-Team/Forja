@@ -37,7 +37,7 @@ a duração e o pico batem e que não há clique no começo nem no fim (`gerar_s
 Uma faixa por minigame (`mus_<slot>`), mais as do título, do salão, da montagem do cavaleiro, do pódio e dos
 créditos. Cada faixa é gerada uma por vez, seguindo a linha dela no mapa (o andamento, o tom, a família, o que a
 bíblia de som pede para a seção) e o pipeline das faixas
-([H05](../tarefas/H05-o-pipeline-das-faixas.md), [H09](../tarefas/H09-o-gerador-da-trilha.md)).
+(H05, H09).
 
 - A geração é mecânica: roda por script, só quando a placa de vídeo está livre, nunca junto com outra coisa pesada.
 - Enquanto a faixa não existe, o minigame toca a trilha sintetizada da seção, e o jogo funciona inteiro sem música

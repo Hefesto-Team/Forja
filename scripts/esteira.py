@@ -1,59 +1,4 @@
 #!/usr/bin/env python3
-"""A esteira: lê o quadro e o ESPERA-ELA e diz, em JSON, o que despachar agora.
-
-É a volta 1 a 3 de docs/jogo/o-time/a-esteira.md, por script: não despacha nada,
-só responde. Quem despacha é o molde de workflow de quem coordena (fora do
-repositório), que lê esta saída.
-
-Lê:
-  docs/jogo/tarefas/README.md     as seções `## <Letra> — <nome>` e as linhas
-                                  `| [COD](ficha.md) | título | tam | depende de | estado |`
-  docs/jogo/o-time/ESPERA-ELA.md  a tabela `| desde | o que ela decide | o que espera |`
-  cada ficha                      a parte `## Arquivos que mudam` (os caminhos em crase)
-
-Os estados são os de docs/jogo/o-time/a-esteira.md, «Os estados de uma ficha» (a lista ESTADOS
-abaixo; tests/prova_da_esteira.sh confere que as duas são iguais): a fazer, enriquecida, pronta,
-em voo (com o conjunto: «em voo (o-controle)»), conferida, jogada, feito, espera o André. Vale o
-começo da célula («feito, sem a parte B»); «fazendo» conta como em voo. Um estado fora da lista
-faz a esteira sair 2, com a ficha e o texto. As bases (--bases, padrão F, H, V, X) vão de «a fazer»
-direto para em voo; as outras seções só saem com toda ficha «pronta».
-
-Uma seção está pronta para despachar quando:
-  1. nenhuma ficha dela está em voo, conferida ou jogada, e alguma ainda não está feita;
-  2. toda ficha não feita está «pronta» (numa base, «a fazer» também vale);
-  3. toda dependência de fora da seção está feita (a de dentro, o conjunto faz em ordem);
-  4. nenhuma linha do ESPERA-ELA a segura (a linha cita a seção ou uma ficha dela, ou espera
-     «o enriquecimento» e a seção não é base e tem ficha «a fazer», ou uma ficha diz
-     «ESPERA-ELA» na coluna «depende de»);
-  5. os arquivos dela não cruzam os de um conjunto em voo.
-Das prontas, saem na ordem do quadro até o limite de conjuntos juntos (--limite, padrão 4,
-contando os em voo), cada uma com arquivos que não cruzam os das já escolhidas; o resto fica
-na fila, com o motivo.
-
-Os arquivos de uma ficha vêm da parte «Arquivos que mudam». Ficha sem essa parte tem os
-arquivos estimados pelos caminhos em crase do resto dela (menos o «Ler antes» e as
-«Provas»), e a saída diz «estimado».
-
-A dependência se lê pelo código da ficha (F04, I1, R) e por «seção I», «seções I a Q» e
-«S5 a S8» (o S<n> do título da seção). O que não se lê assim (G14 fora do quadro, «a bíblia
-aprovada») vai para `dependencias_em_texto`, para conferir à mão: não segura nem solta.
-
-Saída (stdout, JSON):
-  {"prontas_para_despachar": [{"secao", "nome", "base" (sim/não: a seção não espera enriquecimento, e as fichas
-                               dela não têm «A diversão»), "fichas", "caminhos" (das fichas), "arquivos", "estimado"}],
-   "na_fila": [{"secao", "motivo"}],
-   "em_voo": {"<conjunto>": {"secoes", "fichas", "arquivos"}},
-   "espera_ela": [{"desde", "decide", "espera", "segura"}],
-   "bloqueadas": [{"secao", "motivos"}],
-   "dependencias_em_texto": {"<ficha>": "<texto>"}}
-
-Uso: python3 scripts/esteira.py [--raiz DIR] [--bases F,H,V,X] [--limite 4]
-     python3 scripts/esteira.py [--raiz DIR] --marcar <ficha> <estado>
-       troca a última coluna da linha da ficha no quadro (é o que o `scripts/costura.sh --marcar` chama);
-       recusa o estado fora da lista, o nome antigo «fazendo» (que só vale na leitura) e a ficha que o
-       quadro não tem, sem mudar nada.
-rc: 0 leu (ou marcou); 2 não leu o quadro, achou um estado fora da lista, ou recusou o --marcar.
-"""
 import argparse
 import fnmatch
 import json
@@ -64,7 +9,7 @@ from pathlib import Path
 QUADRO = "docs/jogo/tarefas/README.md"
 ESPERA = "docs/jogo/o-time/ESPERA-ELA.md"
 SECAO = re.compile(r"^##\s+([A-Z])\s+—\s+(.+?)\s*$")
-LINHA = re.compile(r"^\|\s*\[([^\]]+)\]\(([^)]+)\)\s*\|(.*)\|\s*$")
+LINHA = re.compile(r"^\|\s*\[?([A-Z][A-Za-z0-9]*)(?:\]\(([^)]+)\))?\s*\|(.*)\|\s*$")
 LINK_MD = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 CRASE = re.compile(r"`([^`\s]+)`")
 PREFIXOS = ("godot/", "scripts/", "tests/", "docs/", "nativo/", "src/", "include/", "cmake/", "tools/",
@@ -75,9 +20,6 @@ NO_AR = {"em voo", "conferida", "jogada"}
 
 
 def estado_de(texto: str):
-    """(estado normalizado, conjunto) de «em voo (o-controle)», «feito, sem…», «fazendo — Ana».
-
-    O estado fora da lista volta como None (com o texto no lugar do conjunto); a célula vazia é «a fazer»."""
     t = texto.strip()
     baixo = t.lower()
     if not baixo:
@@ -116,7 +58,6 @@ def caminhos(texto: str, raiz: Path):
 
 
 def arquivos_da_ficha(arq: Path, raiz: Path):
-    """(caminhos, estimado)."""
     try:
         partes = partes_da_ficha(arq.read_text(encoding="utf-8"))
     except OSError:
@@ -147,9 +88,6 @@ class EstadoDesconhecido(Exception):
 
 
 def ler_quadro(raiz: Path):
-    """[{letra, nome, apelido, fichas: [{codigo, arquivo, titulo, depende, estado, conjunto}]}].
-
-    Levanta EstadoDesconhecido com a lista «FICHA: «texto»» das linhas de estado fora da lista."""
     ruins = []
     secoes, atual = [], None
     for linha in (raiz / QUADRO).read_text(encoding="utf-8").splitlines():
@@ -181,7 +119,6 @@ def ler_quadro(raiz: Path):
 
 
 def marcar(raiz: Path, ficha: str, estado: str) -> int:
-    """Troca a última coluna da linha da ficha no quadro; 2, sem mudar nada, no estado fora da lista."""
     if estado_de(estado)[0] is None or not estado.strip() or "|" in estado or "\n" in estado:
         print(f"esteira: «{estado}» não é estado de ficha; os estados: {', '.join(ESTADOS)} "
               f"(docs/jogo/o-time/a-esteira.md#os-estados-de-uma-ficha)", file=sys.stderr)
@@ -221,7 +158,6 @@ def ler_espera(raiz: Path):
 
 
 def dependencias(texto: str, codigos, por_letra, apelidos):
-    """(códigos de que depende, o que não se leu)."""
     t = re.sub(r"\([^)]*\)", " ", texto)
     deps = []
     ref = lambda x: apelidos.get(x, x if x in por_letra else None)  # noqa: E731
@@ -286,7 +222,7 @@ def main() -> int:
             f["deps"], sobra = dependencias(f["depende"], fichas, por_letra, apelidos)
             if sobra and f["estado"] != "feito":
                 em_texto[f["codigo"]] = sobra
-            f["arquivos"], f["estimado"] = arquivos_da_ficha(pasta / f["arquivo"], raiz)
+            f["arquivos"], f["estimado"] = arquivos_da_ficha(pasta / f["arquivo"], raiz) if f["arquivo"] else ([], False)
 
     em_voo = {}
     for s in secoes:

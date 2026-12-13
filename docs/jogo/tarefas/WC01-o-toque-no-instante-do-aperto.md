@@ -1,6 +1,6 @@
 # WC01 — O toque julgado no instante do aperto
 
-**Sprint:** W · **Tamanho:** M · **Depende de:** H01, H02, H04 (feitas) e [WE02](WE02-o-kit-no-relogio-do-quadro.md)
+**Sprint:** W · **Tamanho:** M · **Depende de:** H01, H02, H04 (feitas) e WE02
 (a prova do kit no relógio do quadro); vai antes da X03 e da X04
 
 ## Por quê
@@ -15,15 +15,15 @@ A calibração absorve a média (meio quadro), mas não o espalhamento: a mesma 
 seguidos só porque um aperto caiu no começo do quadro e o outro no fim. Os 45 minigames vão julgar pelo mesmo
 `julgar_toque`, e cada um herda isso.
 
-A [WE02](WE02-o-kit-no-relogio-do-quadro.md) cura a **prova** do kit (o relógio do quadro na sessão acelerada e a régua
+A WE02 cura a **prova** do kit (o relógio do quadro na sessão acelerada e a régua
 de 70 % de volta). Esta ficha cura o **jogo**: o instante do aperto, que o módulo já tem e joga fora.
 
 ## Ler antes
 
 - [04 — O ritmo e o áudio](../04-ritmo-e-audio.md) (o relógio e as janelas)
-- [H01 — O relógio de áudio](H01-o-relogio-de-audio.md), [H02 — As janelas](H02-as-janelas.md) e
-  [H04 — O kit do minigame](H04-o-kit-do-minigame.md)
-- [WE02 — A prova do kit no relógio do quadro](WE02-o-kit-no-relogio-do-quadro.md)
+- H01 — O relógio de áudio, H02 — As janelas e
+  H04 — O kit do minigame
+- WE02 — A prova do kit no relógio do quadro
 - [13 — O relógio de áudio e o julgamento](../13-arquitetura.md#o-relógio-de-áudio-e-o-julgamento--h01-h02-h03)
 
 ## O estado de hoje (medido em 09/10/2026)
@@ -105,7 +105,7 @@ Todo toque julgado carrega o instante em que aconteceu.
   dois caminhos. O carimbo do simulado não pode cair nessa conta.
 - **A calibração.** O desvio das opções (`tela_opcoes.gd:64`) foi ajustado com o escorregão médio dentro dele (meio
   quadro). Com a cura, quem calibrou à mão pode ver tudo meio quadro adiantado (uns 8 ms a 60 quadros): dizer isso no «O que foi feito» e não
-  mexer no valor gravado de ninguém. A medida automática da [G02](G02-a-construcao-do-cavaleiro.md) (a armadura
+  mexer no valor gravado de ninguém. A medida automática da G02 (a armadura
   forjada a marteladas) tem de usar o mesmo `t_do_aperto`; se a G02 entrar antes, ela troca para ele aqui.
 - **O robô com temperamento** (`--robo=ruim`) às vezes aperta por um temporizador (`forja.gd:835-841`): esse
   aperto não tem mira, e a idade dele é a do bombeamento.

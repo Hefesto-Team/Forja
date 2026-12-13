@@ -1,34 +1,4 @@
 #!/usr/bin/env python3
-"""O código de arquivo inteiro de uma ficha, por script.
-
-Um bloco de código que é um arquivo inteiro diz para onde vai na cerca:
-
-    ```gdscript arquivo=godot/scripts/minigames/s01/marcha.gd
-
-A palavra depois da língua não muda o realce no leitor do repositório. Quando o
-arquivo vem em mais de um bloco (o corpo, a FICHA de «A ficha de dados», o robô de
-«O robô»), cada um leva a mesma marca, e os de fora do corpo levam `parte=N`: o
-arquivo é o bloco sem parte (a parte 1), depois a 2, a 3..., com uma linha em
-branco entre eles. Três modos:
-
-  --escrever   grava cada bloco marcado no seu arquivo, byte a byte (a tabulação e
-               a linha em branco do fim chegam iguais). Recusa caminho fora de
-               godot/, scripts/ e tests/, ou com «..», e então não grava nada.
-               O bloco sem a marca (um trecho) não se toca.
-  --conferir   o diff unificado entre cada bloco marcado e o arquivo de hoje;
-               sai 1 quando algum difere ou falta.
-  --marcar     para cada bloco gdscript de mais de 80 linhas, sem a marca, que
-               começa como arquivo (`extends`, `class_name` ou `@tool`), procura o
-               caminho em crase na prosa logo acima e propõe o `arquivo=`. Só
-               escreve na ficha com --sim. O bloco sem caminho claro é listado,
-               e o bloco com «O arquivo se monta à mão» na prosa logo acima
-               também, sem proposta: a ficha disse que ele não leva a marca.
-
-Saída: 0 ok; 1 diferença (--conferir) ou caminho recusado (--escrever); 2 uso ruim
-ou ficha que não se lê.
-
-Uso: python3 scripts/ficha_codigo.py <ficha.md>... (--escrever | --conferir | --marcar [--sim]) [--raiz DIR]
-"""
 import argparse
 import difflib
 import re
@@ -60,7 +30,6 @@ class Bloco:
 
 
 def blocos(texto: str):
-    """Os blocos de cerca da ficha (só os da coluna zero), com a linha de abrir e a de fechar."""
     linhas = texto.split("\n")
     achou, i = [], 0
     while i < len(linhas):
@@ -83,7 +52,6 @@ def blocos(texto: str):
 
 
 def arquivos(ficha: Path):
-    """[(caminho, texto, [blocos])] dos arquivos que a ficha marca, com as partes na ordem; e os erros."""
     bs, _ = blocos(ler(ficha))
     grupos, erros = {}, []
     for b in bs:
@@ -101,7 +69,6 @@ def arquivos(ficha: Path):
 
 
 def recusa(caminho: str):
-    """O motivo de recusar o caminho, ou None."""
     p = Path(caminho)
     if p.is_absolute() or ".." in p.parts:
         return "caminho absoluto ou com «..»"
@@ -111,7 +78,6 @@ def recusa(caminho: str):
 
 
 def acima(linhas, bloco: Bloco):
-    """As linhas com texto logo acima do bloco, da mais perto para longe (até o bloco anterior ou 8 delas)."""
     vistas, i = 0, bloco.abre - 1
     while i >= 0 and vistas < 8:
         linha = linhas[i]
@@ -124,7 +90,6 @@ def acima(linhas, bloco: Bloco):
 
 
 def proposta(linhas, bloco: Bloco):
-    """O caminho em crase mais perto acima do bloco, ou None."""
     for linha in acima(linhas, bloco):
         achados = list(dict.fromkeys(CAMINHO.findall(linha)))
         if len(achados) == 1:

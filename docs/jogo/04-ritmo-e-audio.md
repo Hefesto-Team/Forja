@@ -29,7 +29,7 @@ t = max(t, _t_anterior)          # o relógio nunca anda para trás
   desligado, para cada toque chegar com o quadro dele.
 - O carimbo do registro passa a ter os dois tempos: o de parede (monotônico,
   do sistema) e o da música. Hoje o `relogio.h` diz que é de parede e não é
-  ([01](01-diagnostico.md#o-ritmo-não-é-medido)).
+  (01).
 
 ## As janelas
 
@@ -215,7 +215,7 @@ pequenos e ligados a uma ação — nunca música, nunca ambiente contínuo.
   mudar a pasta.
 - **A origem:** as faixas são geradas com o ACE-Step 1.5, um modelo aberto
   (MIT), na máquina do André, pelo `scripts/gerar_trilha.py`
-  ([H09](tarefas/H09-o-gerador-da-trilha.md)), com os prompts de
+  (H09), com os prompts de
   `scripts/trilha_prompts.json`. O direito e o fluxo estão no
   [LEIA-ME da trilha](../../godot/assets/ost/LEIA-ME.md#a-origem-e-o-uso).
 - As sessões de produção (projetos de DAW, stems crus, gerações descartadas)

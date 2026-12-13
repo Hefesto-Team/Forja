@@ -16,7 +16,7 @@ da janela PERFEITO inteira num quadro de 50 ms.
 O controle já manda o instante certo. Todo relatório traz o carimbo do sensor, no relógio do próprio controle, e o
 SDL o entrega no evento do sensor, que o módulo já recebe (o giro e o acelerômetro estão ligados). A pesquisa pediu
 isso ([dualsense.md:321](../pesquisa/dualsense.md), «usar o carimbo do sensor… 4 ms a 250 Hz e não do quadro
-16,7 ms»), e a H02 adiou ([H02:195](H02-as-janelas.md)).
+16,7 ms»), e a H02 adiou (H02:195).
 
 ## Ler antes
 

@@ -31,7 +31,7 @@ e os quatro VUs dos stats:
 | **Superior** | um dos 12 troncos superiores | ◀▶, com a mesma fita |
 | **Inferior** | uma das 12 pernas; R1 troca as pernas por uma das quatro cadeiras | ◀▶; a cadeira não muda stat |
 | **Arma ou amuleto** | um dos 6 itens que o corpo alcança | ◀▶; o VU do stat pedido mostra o traço do mínimo e o da liga; o controle deixa sentir o item na hora (o peso no gatilho, o pulso na mão) |
-| **Nome** | o sorteado do arquétipo, ou o teclado de tela | ◀▶ entre os nomes livres; ✕ abre o teclado ([G09](tarefas/G09-o-teclado-do-nome.md)) |
+| **Nome** | o sorteado do arquétipo, ou o teclado de tela | ◀▶ entre os nomes livres; ✕ abre o teclado (G09) |
 
 ▲▼ escolhe a linha. Botão △ (Sortear) sorteia tudo o que não está travado. □ trava a linha para o sorteio. Botão L1
 (Gaveta) abre os cavaleiros guardados. ✕ forja. A tabela inteira dos botões está em
@@ -103,7 +103,7 @@ os auxílios também. O que cresce é a história de cada cavaleiro e da mesa:
 - **os riscos**: cada minigame vencido com o cavaleiro põe um risco de caneta na etiqueta dele, em grupos de cinco;
 - **a gaveta**: o cavaleiro se guarda ao forjar, pelo nome, e volta em outra noite pelo Botão L1 (Gaveta), com os
   riscos; o começo continua sendo o pré-montado;
-- **os acabamentos**: dourado, cromado e néon, ganhos na noite ([G06](tarefas/G06-o-salao-e-a-colecao.md)); o
+- **os acabamentos**: dourado, cromado e néon, ganhos na noite (G06); o
   cavaleiro guarda o que ganhou;
 - **os troféus**: na vitrine do salão.
 

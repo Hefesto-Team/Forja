@@ -1,6 +1,6 @@
 # WE05 — O Godot baixado num lugar só, também em casa
 
-**Sprint:** W · **Tamanho:** P · **Depende de:** [V01](V01-a-engine-conferida.md) (a soma no `forja_baixar_engine`)
+**Sprint:** W · **Tamanho:** P · **Depende de:** V01 (a soma no `forja_baixar_engine`)
 
 ## Por quê
 
@@ -10,9 +10,9 @@ o `scripts/exportar.sh` têm cada um a própria cópia, e sem esta ficha ficaria
 
 ## Ler antes
 
-- [V01 — A engine conferida](V01-a-engine-conferida.md)
+- V01 — A engine conferida
 - [scripts/engine.sh](../../../scripts/engine.sh) (o `forja_baixar_engine`)
-- [F00](F00-o-ambiente-da-sessao.md), linhas 109-112 (onde o defeito foi anotado e ficou sem ficha)
+- F00, linhas 109-112 (onde o defeito foi anotado e ficou sem ficha)
 
 ## O estado de hoje
 
@@ -66,7 +66,7 @@ Clonar o repositório numa pasta nova e rodar `./run-local.sh`: o Godot baixa, c
 
 ## Ao terminar
 
-Pôr a linha da WE05 no [quadro](README.md) como **feito**, com o commit, e na [F00](F00-o-ambiente-da-sessao.md)
+Pôr a linha da WE05 no [quadro](README.md) como **feito**, com o commit, e na F00
 trocar o «Anotado, não mexido» por um apontador para esta ficha.
 
 ## O que foi feito (leva 1, a-entrega)

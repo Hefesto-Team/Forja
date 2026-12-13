@@ -29,7 +29,6 @@ CERCA = re.compile(r"^\s*(```|~~~)")
 
 
 def ancora(titulo: str) -> str:
-    """A âncora que o GitHub dá a um título (sem o sufixo de repetição)."""
     texto = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", titulo)
     texto = texto.strip().lower()
     texto = re.sub(r"[^\w\- ]", "", texto)
@@ -37,7 +36,6 @@ def ancora(titulo: str) -> str:
 
 
 def titulos(texto: str):
-    """[(nível, âncora, n.º da linha)] dos títulos fora dos blocos de código, com o sufixo do repetido."""
     achou, vistos, dentro = [], {}, False
     for n, linha in enumerate(texto.splitlines()):
         if CERCA.match(linha):
@@ -56,7 +54,6 @@ def titulos(texto: str):
 
 
 def secao(texto: str, alvo: str):
-    """O texto da seção da âncora `alvo`, ou None quando ela não existe."""
     alvo = alvo.lower()
     linhas = texto.splitlines()
     lista = titulos(texto)
@@ -73,7 +70,6 @@ def secao(texto: str, alvo: str):
 
 
 def corpo_do_ler_antes(texto: str):
-    """O corpo da seção «Ler antes» da ficha (até o próximo `## `), ou None."""
     dentro, corpo = False, []
     for linha in texto.splitlines():
         if linha.startswith("## "):
@@ -87,7 +83,6 @@ def corpo_do_ler_antes(texto: str):
 
 
 def links(texto: str):
-    """Os links relativos do «Ler antes» (o endereço da rede não conta)."""
     corpo = corpo_do_ler_antes(texto)
     if corpo is None:
         return None
@@ -95,14 +90,12 @@ def links(texto: str):
 
 
 def resolver(ficha: Path, link: str):
-    """(caminho, âncora ou "") de um link relativo à pasta da ficha."""
     caminho, _, anc = link.partition("#")
     alvo = (ficha.parent / caminho) if caminho else ficha
     return alvo, anc
 
 
 def partes(ficha: Path):
-    """[(link, caminho, âncora, texto ou None)] do «Ler antes»; None no texto é o que não casou."""
     lista = links(ficha.read_text(encoding="utf-8"))
     if lista is None:
         return None

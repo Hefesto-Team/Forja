@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""A prova do importador da Kenney (ficha G10): monta um zip de mentira com a estrutura do All-in-1 e confere.
-
-    python3 scripts/testes/prova_importar.py
-
-O boneco que passa é uma cópia do character-male-a.glb do All-in-1 de oficina/kenney/; os dois que reprovam são
-ele com o JSON do glTF editado aqui (o nó `head` renomeado; a animação `emote-yes` renomeada). Sem o All-in-1 na
-máquina, diz «sem o All-in-1» e sai com 0.
-"""
 import json
 import struct
 import subprocess
