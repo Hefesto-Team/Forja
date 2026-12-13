@@ -21,7 +21,7 @@ binário (`scripts/licencas.gd`).
 | Mini Dungeon 2.0 (`kenney/mini-dungeon/`) | Kenney (www.kenney.nl) | CC0 1.0 |
 | Mini Dungeon 2.0 (`kenney/mini-dungeon-personagens/`) | Kenney (www.kenney.nl) | CC0 1.0 |
 | Input Prompts (`glifos/mudo.png`, `glifos/touchpad_*.png`) | Kenney (www.kenney.nl) | CC0 1.0 |
-| Free Halloween Pack 1.0 e Halloween Characters (`willow/`) | WillowBoxArt (CGTrader) | a confirmar (sem texto no pacote; CGTrader: a da listagem) |
+| Free Halloween Pack 1.0 e Halloween Characters (`willow/`) | WillowBoxArt (CGTrader) | uso e publicação autorizados (confirmado por quem mantém o projeto em 12/12/2026; o pacote vem sem texto de licença) |
 | o desenho do DualSense, os glifos e o logo | o app Hefesto | MIT |
 | a trilha (`godot/assets/ost/`) | gerada com o ACE-Step 1.5 (github.com/ace-step/ACE-Step-1.5), na máquina do Forja | o modelo é MIT; a música gerada por programa não tem autor e segue com o jogo |
 
