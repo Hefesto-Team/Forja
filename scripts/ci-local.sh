@@ -48,6 +48,7 @@ ROLA|gauntlet|completo
 FORA-DE-CASA|release|publica: `gh release create` no servidor, e só roda em tag (`if: startsWith(github.ref, 'refs/tags/')`). Nada sai desta casa para o GitHub.
 FORA-DE-CASA|area|rotulos.yml: roda em `pull_request_target` e escreve o rótulo no PR pela API do GitHub (`pull-requests: write`); em casa não há PR nem servidor para receber o rótulo.
 FORA-DE-CASA|roteiro|rotulos.yml: roda no evento `issues` e escreve no quadro Roteiro da organização com o segredo `ROTEIRO_TOKEN`; em casa não há issue nem o segredo.
+FORA-DE-CASA|enxuto|enxuto.yml: chama o conserto do repositório do Hefesto e grava no ramo do PR pela API do GitHub; em casa quem conserta é o gancho de commit.
 FIM_DA_TABELA
 )"
 
